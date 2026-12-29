@@ -14,6 +14,7 @@
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol>
     <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"></path></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"></path></symbol>
   </svg>
 
   <nav aria-label="Páginas del diseño">
@@ -32,7 +33,8 @@
       <h2>Con contenido</h2>
       <p class="note">Clave guardada y comprobada.</p>
       <div class="app">
-        <div class="titlebar">Ecta</div>
+        <div class="amb" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><svg class="dial" viewBox="0 0 720 720"><circle cx="360" cy="360" r="329" stroke-width="22" stroke-dasharray="1.5 21.47"></circle><circle cx="360" cy="360" r="320" stroke-width="40" stroke-dasharray="4 107.7"></circle><circle cx="360" cy="360" r="262" stroke-width="2"></circle></svg></div>
+        <div class="titlebar"><span class="logo" aria-hidden="true"></span>Ecta<span class="wc" aria-hidden="true"><i>&#x2013;</i><i>&#x25A1;</i><i>&#x2715;</i></span></div>
         <div class="bar">
           <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
           <strong>Ajustes</strong>
@@ -140,7 +142,8 @@
       <h2>Vacío</h2>
       <p class="note">No hay clave guardada: la aplicación se abre aquí.</p>
       <div class="app">
-        <div class="titlebar">Ecta</div>
+        <div class="amb" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><svg class="dial" viewBox="0 0 720 720"><circle cx="360" cy="360" r="329" stroke-width="22" stroke-dasharray="1.5 21.47"></circle><circle cx="360" cy="360" r="320" stroke-width="40" stroke-dasharray="4 107.7"></circle><circle cx="360" cy="360" r="262" stroke-width="2"></circle></svg></div>
+        <div class="titlebar"><span class="logo" aria-hidden="true"></span>Ecta<span class="wc" aria-hidden="true"><i>&#x2013;</i><i>&#x25A1;</i><i>&#x2715;</i></span></div>
         <div class="bar">
           <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
           <strong>Ajustes</strong>
@@ -206,7 +209,7 @@
       <div class="area">
         <div class="card">
           <h3>Clave del proveedor de IA</h3>
-          <div class="alert" role="alert">
+          <div class="alert" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg>
             <p>El proveedor rechazó la clave. No se guardó.</p>
             <p>Revise la clave y vuelva a guardarla.</p>
           </div>
@@ -218,7 +221,7 @@
       <div class="area">
         <div class="card">
           <h3>Clave del proveedor de IA</h3>
-          <div class="alert" role="alert">
+          <div class="alert" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg>
             <p>No se guardó la clave.</p>
             <p>El Administrador de credenciales de Windows no permitió guardarla.</p>
           </div>

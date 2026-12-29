@@ -6,11 +6,11 @@ One row for every HTML page in `docs/design/`. `Status` is `pending` or `approve
 
 | Page | Status | Approved by | Approved on |
 | :--- | :--- | :--- | :--- |
-| `index.html` | pending | N/A | N/A |
-| `design-choices.html` | pending | N/A | N/A |
-| `screens/chat.html` | pending | N/A | N/A |
-| `screens/ajustes.html` | pending | N/A | N/A |
-| `screens/manual.html` | pending | N/A | N/A |
+| `index.html` | approved | gamug | 2026-12-29 |
+| `design-choices.html` | approved | gamug | 2026-12-29 |
+| `screens/chat.html` | approved | gamug | 2026-12-29 |
+| `screens/ajustes.html` | approved | gamug | 2026-12-29 |
+| `screens/manual.html` | approved | gamug | 2026-12-29 |
 
 ## Answers
 
@@ -79,3 +79,10 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 59 | 2026-12-29 | What shows when a cited manual PDF is missing from the laptop? (settles row 54) | That the manual file is not on this computer and to contact the project owner; the cited passage stays visible. | Manual |
 | 60 | 2026-12-29 | What happens when a key is saved and the provider does not answer? (settles row 55) | It is saved and marked as not checked, as with no internet. | Settings |
 | 61 | 2026-12-29 | Approval of the draft pages, asked before the open points were put one by one | The user approved the draft ("I approve it, proceed"). The pages stay as drawn, including the minimum drawn where no answer settled a point; nothing further is added for those points. The approval table is filled in `TASK-020`, and a page the reviews change is shown again first. This approval closes the open rows 53 and 56. | All screens |
+| 62 | 2026-12-29 | Approval of the merged draft pages | Rejected for their look; this replaces the approval in row 61. The user asked: "redesign it to make it MORE visually atractive and beautiful", naming the oversized, unstyled "Eliminar" button. Every page stays `pending` and is shown again. | All screens |
+| 63 | 2026-12-29 | Three restyled versions of the chat screen (spec sheet, soft chat, workshop sign) | None picked. The user asked: "Please provide a better look an feel for the interface designed. Set it a modern design, maybe with screen translucid, that make it a great aspect." | All screens |
+| 64 | 2026-12-29 | Translucent version of the chat screen: frosted-glass panels over blue light with a faint tachometer dial, inside the app window | Accepted: "the design is even better than I thougt, proceed now with the change". Applies to every page, with what the mockup added: a second line (the first question, or "Sin motocicleta") and an icon for each conversation, "Manual de taller" on the cited-page card, the start screen heading with motorcycles grouped by brand, and "Eliminar" only on the selected, pointed or focused conversation. The desktop does not show through the window. | All screens |
+| 65 | 2026-12-29 | Do you approve all five pages (overview, design choices, chat, settings and manual), and should the report include the motorcycle and question? (asked after the restyled pages were shown) | All five restyled pages are approved: "Looks great, continue". | All screens |
+| 66 | 2026-12-29 | Should the downloaded report name the motorcycle and the question? | Asked with the approval in row 65 and not answered. The report stays as drawn (answer, citations, safety notice); open for `WI-018`. | Chat |
+| 67 | 2026-12-29 | For the record, no new question: two changes in the pages approved in row 65 | In `chat.html`, "Su pregunta" is a placeholder with the same accessible name instead of a visible label. The start screen heading "¿En qué motocicleta está trabajando?" and the sentence "Pregunte por especificaciones, procedimientos o fallas. Nombre la motocicleta en la pregunta." replace the earlier introduction: "Ecta", "Respondo preguntas con los manuales de taller y le muestro el archivo y la página." and "Escriba su pregunta con la marca y el modelo." | Chat |
+| 68 | 2026-12-29 | For the record, no new question: where the open question of row 66 belongs | Row 66's open question belongs to `WI-019`, which builds the report. | Chat |

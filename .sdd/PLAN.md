@@ -99,7 +99,7 @@ Each design record (architecture, contracts, risks, verification) and its tasks 
 **Depends on:** WI-006  
 **Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** design  
-**Status:** in progress
+**Status:** done
 
 Design the screens with the user in `docs/design/`: collect the UX stories, hold the design session, build the pages, and get the user's approval. This Work Item writes no interface code.
 
@@ -305,6 +305,10 @@ Also delivers: the interface is in Spanish and English, and a settings screen wh
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
 
+Also delivers: each conversation's "Eliminar" button has an accessible name that includes the conversation title, and the chosen option in Ajustes stays visibly selected under Windows contrast themes (forced colours), not by colour alone.
+
+Also delivers: a check that the blurred panels stay smooth on the workshop laptop while an answer is arriving; the approved opaque panels are the fallback.
+
 ### WI-019 — Reports, coverage and Windows installer
 
 **Parent:** FR-009  
@@ -323,6 +327,8 @@ The installer ships every runtime dependency (`adr-011`): PDFium, Tesseract with
 Also delivers: the Catena-X CC-BY-4.0 attribution shown in the app.
 
 Also delivers: user input is never used as a report file name.
+
+Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
 
 ## Planning rules
 

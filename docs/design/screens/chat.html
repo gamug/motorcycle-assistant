@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="sdd-covers" content="US-001 US-002 US-003 US-006 FR-003 FR-005 FR-006 FR-007 FR-008 FR-009 FR-010 FR-011 FR-012 FR-022 FR-024 FR-025 FR-026 AC-FR003-01 AC-FR003-02 AC-FR005-01 AC-FR005-02 AC-FR005-03 AC-FR006-01 AC-FR007-01 AC-FR007-02 AC-FR008-01 AC-FR009-01 AC-FR010-01 AC-FR011-01 AC-FR012-01 AC-FR012-02 AC-FR022-01 AC-FR024-01 AC-FR024-02 AC-FR025-01 AC-FR026-01">
+  <title>Ecta: Chat</title>
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"></path></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"></path></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"></path></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"></circle><circle cx="18" cy="16" r="3.5"></circle><path d="M6 16l4-6h5l3 6M13 7h3l1 3"></path></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+  </svg>
+
+  <nav aria-label="Páginas del diseño">
+    <a href="../index.html">Todas las pantallas</a>
+    <a href="#filled">Con contenido</a>
+    <a href="#empty">Vacío</a>
+    <a href="#loading">Cargando</a>
+    <a href="#error">Error</a>
+    <label><input type="checkbox" id="modo-claro"> Ver en modo claro</label>
+  </nav>
+  <main>
+    <h1>Chat</h1>
+    <p class="note">Marcas, modelos, manuales y valores inventados. Los recuadros de ancho completo son la ventana a 1366×768; los demás muestran solo la columna de la conversación.</p>
+
+    <section id="filled">
+      <h2>Con contenido</h2>
+
+      <p class="note">Respuesta completa. La cita 1 está seleccionada y muestra su pasaje; pasar el ratón por una cita muestra lo mismo.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="cols">
+          <aside class="side">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg>Nueva conversación</button>
+            <ul>
+              <li class="current"><span>Norvik Trail 250</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+              <li><span>Kestrel Sport 400</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+              <li><span>¿Qué aceite lleva la horquilla?</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+            </ul>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ajustes</button>
+          </aside>
+          <div class="pane">
+            <div class="bar">Motocicleta: <strong>Norvik Trail 250</strong></div>
+            <div class="view">
+              <div class="msg">
+                <div class="marker">Norvik Trail 250</div>
+                <div><p class="question">¿Cuál es el par de apriete del eje delantero de la Norvik Trail 250?</p></div>
+              </div>
+              <div class="msg">
+                <div class="marker">Ecta</div>
+                <div>
+                  <p>El eje delantero se aprieta a 58 N·m.<button type="button" class="cite" aria-label="Cita 1" aria-expanded="true">1</button></p>
+                  <p>Después, apriete los tornillos de la horquilla a 22 N·m.<button type="button" class="cite" aria-label="Cita 2">2</button></p>
+                  <blockquote>«Eje delantero: apretar a 58 N·m.» — norvik-trail-250-taller.pdf, página 41</blockquote>
+                  <ul class="sources">
+                    <li><span>1. norvik-trail-250-taller.pdf, página 41</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li>
+                    <li><span>2. norvik-trail-250-taller.pdf, página 43. Página leída con OCR: compruebe el valor en la página.</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li>
+                  </ul>
+                  <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+                  <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+                </div>
+              </div>
+            </div>
+            <div class="composer">
+              <label>Su pregunta<textarea rows="2"></textarea></label>
+              <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="seguimiento">Pregunta sin motocicleta (se mantiene la anterior) y cambio de motocicleta en la misma conversación.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Norvik Trail 250</div><div><p class="question">¿Y el eje trasero?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>El eje trasero se aprieta a 92 N·m.<button type="button" class="cite" aria-label="Cita 1">1</button></p>
+          <ul class="sources"><li><span>1. norvik-trail-250-taller.pdf, página 58</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li></ul>
+          <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+        </div></div>
+        <div class="msg"><div class="marker">Lumo Cargo 150</div><div><p class="question">En la Lumo Cargo 150, ¿cuánto aceite de motor lleva?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>El motor lleva 1,1 L de aceite.<button type="button" class="cite" aria-label="Cita 1">1</button></p>
+          <ul class="sources"><li><span>1. lumo-cargo-150-taller.pdf, página 17</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li></ul>
+          <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+        </div></div>
+      </div>
+
+      <p class="note" id="omitida">Una parte no pasó la comprobación de la cita.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>Drene el aceite con el motor tibio.<button type="button" class="cite" aria-label="Cita 1">1</button></p>
+          <p class="warning">Se omitió una parte de la respuesta porque su cita no se pudo comprobar.</p>
+          <ul class="sources"><li><span>1. norvik-trail-250-taller.pdf, página 22</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li></ul>
+          <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+        </div></div>
+      </div>
+
+      <p class="note" id="elegir">Varias motocicletas coinciden: Ecta espera la elección. Escribir el nombre también sirve.</p>
+      <div class="area">
+        <div class="msg"><div class="marker"></div><div><p class="question">¿Qué holgura de válvulas tiene la Kestrel Sport?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>¿De qué motocicleta se trata?</p>
+          <div class="row">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-moto"></use></svg>Kestrel Sport 400</button>
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-moto"></use></svg>Kestrel Sport 400 R</button>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg>Ninguna de estas</button>
+          </div>
+        </div></div>
+      </div>
+      <p class="note" id="elegido">Tras elegir «Kestrel Sport 400», Ecta responde la pregunta original, sin escribirla de nuevo.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Kestrel Sport 400</div><div><p class="question">¿Qué holgura de válvulas tiene la Kestrel Sport?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>Con el motor frío, la holgura de admisión es de 0,10 mm.<button type="button" class="cite" aria-label="Cita 1">1</button></p>
+          <ul class="sources"><li><span>1. kestrel-sport-400-taller.pdf, página 64</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li></ul>
+          <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+        </div></div>
+      </div>
+
+      <p class="note" id="sin-manual">«Ninguna de estas», o ninguna opción que ofrecer.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>No tengo el manual de esa motocicleta, así que no puedo darle valores.</p>
+          <p>Motocicletas disponibles:</p>
+          <ul><li>Kestrel: Sport 400, Sport 400 R</li><li>Lumo: Cargo 150</li><li>Norvik: Trail 250, Urban 125</li></ul>
+        </div></div>
+      </div>
+
+      <p class="note" id="no-encontrado">La información no está en los manuales.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Norvik Trail 250</div><div><p class="question">¿Cómo se calibra la alarma?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div><p>No encontré esa información en los manuales de esta motocicleta.</p></div></div>
+      </div>
+
+      <p class="note" id="ajena">Pregunta ajena a las motocicletas.</p>
+      <div class="area">
+        <div class="msg"><div class="marker"></div><div><p class="question">¿Quién ganó el partido de ayer?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div><p>Disculpe, solo puedo ayudar con preguntas sobre motocicletas. ¿Qué necesita saber de una motocicleta?</p></div></div>
+      </div>
+
+      <p class="note" id="cobertura">Saludo o pregunta sobre la cobertura.</p>
+      <div class="area">
+        <div class="msg"><div class="marker"></div><div><p class="question">Hola, ¿qué motos cubre?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>Respondo preguntas con los manuales de taller y le muestro el archivo y la página.</p>
+          <p>Motocicletas disponibles:</p>
+          <ul><li>Kestrel: Sport 400, Sport 400 R</li><li>Lumo: Cargo 150</li><li>Norvik: Trail 250, Urban 125</li></ul>
+        </div></div>
+      </div>
+
+      <p class="note" id="guardado">Después de guardar el informe en la ventana de guardado de Windows.</p>
+      <div class="area">
+        <div class="row">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Descargar informe</button>
+          <span role="status">Informe guardado.</span>
+        </div>
+        <p class="note">Nombre de archivo propuesto por la ventana: 2026-12-29-norvik-trail-250.html</p>
+      </div>
+
+      <p class="note" id="informe">El informe descargado, abierto en el navegador: solo la respuesta, las citas y el aviso.</p>
+      <div class="area">
+        <p>El eje delantero se aprieta a 58 N·m. [1]</p>
+        <p>Después, apriete los tornillos de la horquilla a 22 N·m. [2]</p>
+        <p>1. norvik-trail-250-taller.pdf, página 41<br>2. norvik-trail-250-taller.pdf, página 43. Página leída con OCR: compruebe el valor en la página.</p>
+        <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+      </div>
+
+      <p class="note" id="eliminar">Al pulsar «Eliminar» en una conversación.</p>
+      <div class="area">
+        <div class="dialog" role="alertdialog" aria-label="Eliminar conversación">
+          <p>¿Eliminar la conversación «Kestrel Sport 400»? No se puede deshacer.</p>
+          <div class="row">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg>Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="ingles">En inglés: pantalla, respuesta e informe en inglés; el pasaje citado queda en el idioma del manual (aquí, español).</p>
+      <div class="area" lang="en">
+        <div class="bar">Motorcycle: <strong>Norvik Trail 250</strong></div>
+        <div class="msg"><div class="marker">Norvik Trail 250</div><div><p class="question">What is the front axle torque?</p></div></div>
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>Tighten the front axle to 58 N·m.<button type="button" class="cite" aria-label="Citation 1">1</button></p>
+          <blockquote><span lang="es">«Eje delantero: apretar a 58 N·m.»</span> — norvik-trail-250-taller.pdf, page 41</blockquote>
+          <ul class="sources"><li><span>1. norvik-trail-250-taller.pdf, page 41</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Open page</button></li></ul>
+          <p class="safety">Check the values in the manual before working on the motorcycle.</p>
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Download report</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="empty">
+      <h2>Vacío</h2>
+
+      <p class="note">Conversación nueva.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="cols">
+          <aside class="side">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg>Nueva conversación</button>
+            <ul></ul>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ajustes</button>
+          </aside>
+          <div class="pane">
+            <div class="view">
+              <h3>Ecta</h3>
+              <p>Respondo preguntas con los manuales de taller y le muestro el archivo y la página.</p>
+              <p>Escriba su pregunta con la marca y el modelo.</p>
+              <p>Motocicletas disponibles:</p>
+              <ul><li>Kestrel: Sport 400, Sport 400 R</li><li>Lumo: Cargo 150</li><li>Norvik: Trail 250, Urban 125</li></ul>
+            </div>
+            <div class="composer">
+              <label>Su pregunta<textarea rows="2"></textarea></label>
+              <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="sin-manuales">Todavía no hay manuales cargados: la caja de preguntas está desactivada.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="cols">
+          <aside class="side">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg>Nueva conversación</button>
+            <ul></ul>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ajustes</button>
+          </aside>
+          <div class="pane">
+            <div class="view">
+              <h3>Todavía no hay manuales cargados</h3>
+              <p>Comuníquese con el responsable del proyecto.</p>
+            </div>
+            <div class="composer">
+              <label>Su pregunta<textarea rows="2" disabled></textarea></label>
+              <button type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading">
+      <h2>Cargando</h2>
+
+      <p class="note">Una línea muestra el paso actual y va cambiando. Todavía no hay ninguna parte comprobada.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="cols">
+          <aside class="side">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg>Nueva conversación</button>
+            <ul>
+              <li class="current"><span>Norvik Trail 250</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+              <li><span>Kestrel Sport 400</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+            </ul>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ajustes</button>
+          </aside>
+          <div class="pane">
+            <div class="bar">Motocicleta: <strong>Norvik Trail 250</strong></div>
+            <div class="view">
+              <div class="msg"><div class="marker">Norvik Trail 250</div><div><p class="question">¿Cuál es el par de apriete del eje delantero?</p></div></div>
+              <div class="msg"><div class="marker">Ecta</div><div><p class="step" role="status">Buscando en los manuales…</p></div></div>
+            </div>
+            <div class="composer">
+              <label>Su pregunta<textarea rows="2"></textarea></label>
+              <button type="button"><svg class="i" aria-hidden="true"><use href="#i-stop"></use></svg>Detener</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="parcial">La primera parte comprobada ya se ve; la respuesta sigue. Todavía sin botón de informe.</p>
+      <div class="area">
+        <div class="msg"><div class="marker">Ecta</div><div>
+          <p>El eje delantero se aprieta a 58 N·m.<button type="button" class="cite" aria-label="Cita 1">1</button></p>
+          <ul class="sources"><li><span>1. norvik-trail-250-taller.pdf, página 41</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-page"></use></svg>Abrir página</button></li></ul>
+          <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+          <p class="step" role="status">Comprobando las citas…</p>
+        </div></div>
+        <div class="row"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-stop"></use></svg>Detener</button></div>
+      </div>
+
+      <p class="note">Los pasos, uno a la vez: «Identificando la motocicleta…», «Buscando en los manuales…», «Redactando la respuesta…», «Comprobando las citas…».</p>
+    </section>
+
+    <section id="error">
+      <h2>Error</h2>
+      <p class="note">Si una respuesta se corta, las partes ya mostradas se quitan y queda solo el motivo.</p>
+
+      <p class="note">Sin conexión a internet.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="cols">
+          <aside class="side">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"></use></svg>Nueva conversación</button>
+            <ul>
+              <li class="current"><span>Norvik Trail 250</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+              <li><span>Kestrel Sport 400</span><button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button></li>
+            </ul>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ajustes</button>
+          </aside>
+          <div class="pane">
+            <div class="bar">Motocicleta: <strong>Norvik Trail 250</strong></div>
+            <div class="view">
+              <div class="msg"><div class="marker">Norvik Trail 250</div><div><p class="question">¿Cuál es el par de apriete del eje delantero?</p></div></div>
+              <div class="msg"><div class="marker">Ecta</div><div>
+                <div class="alert" role="alert">
+                  <p>No hay conexión a internet.</p>
+                  <p>Revise la conexión y vuelva a intentarlo.</p>
+                  <button type="button"><svg class="i" aria-hidden="true"><use href="#i-retry"></use></svg>Reintentar</button>
+                </div>
+              </div></div>
+            </div>
+            <div class="composer">
+              <label>Su pregunta<textarea rows="2"></textarea></label>
+              <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="sin-respuesta">El servicio no responde.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>El servicio de inteligencia artificial no responde.</p>
+          <p>Espere un momento y vuelva a intentarlo.</p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-retry"></use></svg>Reintentar</button>
+        </div>
+      </div>
+
+      <p class="note" id="sin-clave">Falta la clave.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>Falta la clave del proveedor de IA.</p>
+          <p>Guárdela en Ajustes.</p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ir a Ajustes</button>
+        </div>
+      </div>
+
+      <p class="note" id="clave-rechazada">Clave rechazada.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>El proveedor rechazó la clave.</p>
+          <p>Reemplácela en Ajustes.</p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-gear"></use></svg>Ir a Ajustes</button>
+        </div>
+      </div>
+
+      <p class="note" id="detenida">El mecánico pulsó «Detener».</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>Respuesta detenida.</p>
+          <p>Usted detuvo la respuesta, por eso se quitó.</p>
+        </div>
+      </div>
+
+      <p class="note" id="indice">El índice de los manuales no se puede consultar.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>No se puede consultar el índice de los manuales.</p>
+          <p>Comuníquese con el responsable del proyecto.</p>
+        </div>
+      </div>
+
+      <p class="note" id="incompatible">El índice se creó con otra configuración.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>No se puede consultar el índice de los manuales.</p>
+          <p>Se creó con un modelo o una compresión distintos de los configurados. Comuníquese con el responsable del proyecto.</p>
+        </div>
+      </div>
+
+      <p class="note" id="informe-error">El informe no se pudo guardar.</p>
+      <div class="area">
+        <div class="alert" role="alert">
+          <p>No se pudo guardar el informe.</p>
+          <p>Windows no permitió escribir en esa carpeta.</p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-down"></use></svg>Guardar en otro lugar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

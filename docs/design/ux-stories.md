@@ -2,7 +2,7 @@
 
 The user stories that have an interface. `US-001` to `US-003` come from [`docs/PRODUCT.md`](../PRODUCT.md); `US-005` was found later, for `FR-023`; `US-006` was found in the design session, for `FR-026`. Cards are copied from `docs/PRODUCT.md`, except `US-005` and `US-006`. Requirements and acceptance criteria are in [`.sdd/SPEC.md`](../../.sdd/SPEC.md).
 
-"Settled by answers" gives the rows of [`docs/design/decisions.md`](decisions.md) that settle an item. "Open for TASK-019" marks what is left for the page work.
+"Settled by answers" gives the rows of [`docs/design/decisions.md`](decisions.md) that settle an item.
 
 ## `US-001` — Get a Cited Answer
 
@@ -18,12 +18,11 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   6. The conversation is kept after the app closes, and the mechanic can delete it with a confirmation.
   7. The mechanic can open the cited page on the Manual screen and return to the chat.
 
-  Settled by answers 3, 6, 7, 10, 11, 12, 15, 16, 17, 18 and 25 in `decisions.md`. Open for TASK-019:
-  - The Spanish wording of each step.
+  Settled by answers 3, 6, 7, 10, 11, 12, 15, 16, 17, 18 and 25 in `decisions.md`. The Spanish wording of each step is settled by answers 56 and 61.
 - **When something goes wrong**: An ambiguous or unknown motorcycle, information not found, an unrelated question, a failing service and a mismatched index are in `US-002`.
 
   Settled by answers 6, 13, 14 and 19 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html), [`manual.html`](screens/manual.html)
 
 ## `US-002` — Be Told When the System Cannot Answer
 
@@ -35,15 +34,13 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   - **Not covered**: when no passage passes the relevance threshold, the mechanic is told that the manuals do not cover it, and gets no technical values.
   - **Unrelated question**: when the question is not about motorcycles, the system politely declines and invites a motorcycle question.
 
-  Settled by answers 6, 8 and 9 in `decisions.md`. Open for TASK-019:
-  - What the mechanic sees after choosing a candidate.
-  - The Spanish wording of each message.
+  Settled by answers 6, 8 and 9 in `decisions.md`. What the mechanic sees after choosing a candidate is settled by answer 58, and the Spanish wording of each message by answers 56 and 61.
 - **When something goes wrong**:
   - **Service failure or no internet**: after the retries, the cause is logged and the mechanic sees an error message that says what happened.
   - **Index mismatch**: when the stored vectors were made with a different embedding model or quantization than the configured one, they are not searched, and the mechanic is told why.
 
   Settled by answers 20 and 21 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html)
 
 ## `US-003` — See Coverage and Keep the Report
 
@@ -56,7 +53,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 
   Settled by answers 22, 23 and 26 in `decisions.md`. User input is never used as a file name.
 - **When something goes wrong**: Unrelated questions and service failures are in `US-002`. Settled by answers 24 and 27 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html)
 
 ## `US-005` — Enter the Provider Keys
 
@@ -68,10 +65,9 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   2. The mechanic saves it.
   3. The key is stored in Windows Credential Manager.
 
-  Settled by answers 4, 5, 28, 29 and 30 in `decisions.md`. Open for TASK-019:
-  - The Spanish labels of the keys.
+  Settled by answers 4, 5, 28, 29 and 30 in `decisions.md`. The Spanish labels of the keys are settled by answers 56 and 61.
 - **When something goes wrong**: Settled by answers 20, 29 and 30 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`ajustes.html`](screens/ajustes.html)
 
 ## `US-006` — Choose Language and Display
 
@@ -79,7 +75,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 - **Requirements**: `FR-026`
 - **Acceptance criteria**: `AC-FR026-01`, `AC-FR026-02`
 - **Settled by answers**: 32 to 35 and 43 to 46 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`ajustes.html`](screens/ajustes.html), [`chat.html`](screens/chat.html)
 
 ## Without a story
 

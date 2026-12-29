@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="sdd-covers" content="US-005 US-006 FR-023 FR-026 AC-FR023-01 AC-FR023-02 AC-FR023-03 AC-FR023-04 AC-FR026-01 AC-FR026-02">
+  <title>Ecta: Ajustes</title>
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"></path></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"></path></symbol>
+  </svg>
+
+  <nav aria-label="Páginas del diseño">
+    <a href="../index.html">Todas las pantallas</a>
+    <a href="#filled">Con contenido</a>
+    <a href="#empty">Vacío</a>
+    <a href="#loading">Cargando</a>
+    <a href="#error">Error</a>
+    <label><input type="checkbox" id="modo-claro"> Ver en modo claro</label>
+  </nav>
+  <main>
+    <h1>Ajustes</h1>
+    <p class="note">La clave nunca se muestra después de guardarla. El idioma, el modo, el tamaño del texto y el espaciado se recuerdan al cerrar la aplicación.</p>
+
+    <section id="filled">
+      <h2>Con contenido</h2>
+      <p class="note">Clave guardada y comprobada.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
+          <strong>Ajustes</strong>
+        </div>
+        <div class="view">
+          <div class="grid">
+            <div>
+              <div class="card">
+                <h3>Clave del proveedor de IA</h3>
+                <p role="status">Hay una clave guardada.</p>
+                <div class="row">
+                  <button type="button"><svg class="i" aria-hidden="true"><use href="#i-swap"></use></svg>Reemplazar clave</button>
+                  <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Quitar clave</button>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Acerca de</h3>
+                <p>Ecta usa la ontología de Catena-X, con licencia CC BY 4.0.</p>
+              </div>
+            </div>
+            <div>
+              <fieldset>
+                <legend>Idioma</legend>
+                <label><input type="radio" name="idioma" checked> Español</label>
+                <label lang="en"><input type="radio" name="idioma"> English</label>
+              </fieldset>
+              <fieldset>
+                <legend>Modo</legend>
+                <label><input type="radio" name="modo" checked> Oscuro</label>
+                <label><input type="radio" name="modo"> Claro</label>
+              </fieldset>
+              <fieldset>
+                <legend>Tamaño del texto</legend>
+                <label><input type="radio" name="tamano"> Normal</label>
+                <label><input type="radio" name="tamano" checked> Grande</label>
+                <label><input type="radio" name="tamano"> Muy grande</label>
+              </fieldset>
+              <fieldset>
+                <legend>Espaciado</legend>
+                <label><input type="radio" name="espaciado" checked> Cómodo</label>
+                <label><input type="radio" name="espaciado"> Compacto</label>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="sin-comprobar">Guardada sin comprobar: no había internet o el servicio no respondió.</p>
+      <div class="area">
+        <div class="card">
+          <h3>Clave del proveedor de IA</h3>
+          <p role="status">Hay una clave guardada, sin comprobar.</p>
+          <div class="row">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-swap"></use></svg>Reemplazar clave</button>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Quitar clave</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="reemplazar">Al pulsar «Reemplazar clave».</p>
+      <div class="area">
+        <div class="card">
+          <h3>Clave del proveedor de IA</h3>
+          <p><label>Clave nueva<input type="password"></label></p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-save"></use></svg>Guardar clave</button>
+        </div>
+      </div>
+
+      <p class="note" id="ingles">Con «English» elegido.</p>
+      <div class="area" lang="en">
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Back to chat</button>
+          <strong>Settings</strong>
+        </div>
+        <div class="card">
+          <h3>AI provider key</h3>
+          <p>A key is saved.</p>
+          <div class="row">
+            <button type="button"><svg class="i" aria-hidden="true"><use href="#i-swap"></use></svg>Replace key</button>
+            <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Remove key</button>
+          </div>
+        </div>
+        <fieldset><legend>Language</legend>
+          <label lang="es"><input type="radio" name="idioma-en"> Español</label>
+          <label><input type="radio" name="idioma-en" checked> English</label>
+        </fieldset>
+        <fieldset><legend>Mode</legend>
+          <label><input type="radio" name="modo-en" checked> Dark</label>
+          <label><input type="radio" name="modo-en"> Light</label>
+        </fieldset>
+        <fieldset><legend>Text size</legend>
+          <label><input type="radio" name="tamano-en"> Normal</label>
+          <label><input type="radio" name="tamano-en" checked> Large</label>
+          <label><input type="radio" name="tamano-en"> Very large</label>
+        </fieldset>
+        <fieldset><legend>Spacing</legend>
+          <label><input type="radio" name="espaciado-en" checked> Comfortable</label>
+          <label><input type="radio" name="espaciado-en"> Compact</label>
+        </fieldset>
+        <div class="card"><h3>About</h3><p>Ecta uses the Catena-X ontology, licensed under CC BY 4.0.</p></div>
+      </div>
+    </section>
+
+    <section id="empty">
+      <h2>Vacío</h2>
+      <p class="note">No hay clave guardada: la aplicación se abre aquí.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
+          <strong>Ajustes</strong>
+        </div>
+        <div class="view">
+          <div class="grid">
+            <div>
+              <div class="card">
+                <h3>Clave del proveedor de IA</h3>
+                <p role="status">Falta la clave del proveedor de IA. Escríbala y guárdela para que Ecta pueda responder.</p>
+                <p><label>Clave<input type="password"></label></p>
+                <button type="button"><svg class="i" aria-hidden="true"><use href="#i-save"></use></svg>Guardar clave</button>
+              </div>
+              <div class="card">
+                <h3>Acerca de</h3>
+                <p>Ecta usa la ontología de Catena-X, con licencia CC BY 4.0.</p>
+              </div>
+            </div>
+            <div>
+              <fieldset>
+                <legend>Idioma</legend>
+                <label><input type="radio" name="idioma-v" checked> Español</label>
+                <label lang="en"><input type="radio" name="idioma-v"> English</label>
+              </fieldset>
+              <fieldset>
+                <legend>Modo</legend>
+                <label><input type="radio" name="modo-v" checked> Oscuro</label>
+                <label><input type="radio" name="modo-v"> Claro</label>
+              </fieldset>
+              <fieldset>
+                <legend>Tamaño del texto</legend>
+                <label><input type="radio" name="tamano-v"> Normal</label>
+                <label><input type="radio" name="tamano-v" checked> Grande</label>
+                <label><input type="radio" name="tamano-v"> Muy grande</label>
+              </fieldset>
+              <fieldset>
+                <legend>Espaciado</legend>
+                <label><input type="radio" name="espaciado-v" checked> Cómodo</label>
+                <label><input type="radio" name="espaciado-v"> Compacto</label>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading">
+      <h2>Cargando</h2>
+      <p class="note">Mientras se comprueba la clave con una llamada de prueba.</p>
+      <div class="area">
+        <div class="card">
+          <h3>Clave del proveedor de IA</h3>
+          <p><label>Clave<input type="password" value="clave-inventada" disabled></label></p>
+          <p class="step" role="status">Comprobando la clave…</p>
+          <button type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-save"></use></svg>Guardar clave</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="error">
+      <h2>Error</h2>
+      <p class="note">El proveedor rechazó la clave: no se guarda.</p>
+      <div class="area">
+        <div class="card">
+          <h3>Clave del proveedor de IA</h3>
+          <div class="alert" role="alert">
+            <p>El proveedor rechazó la clave. No se guardó.</p>
+            <p>Revise la clave y vuelva a guardarla.</p>
+          </div>
+          <p><label>Clave<input type="password" value="clave-inventada"></label></p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-save"></use></svg>Guardar clave</button>
+        </div>
+      </div>
+      <p class="note" id="no-se-guardo">Windows no permitió guardar la clave: lo escrito se conserva.</p>
+      <div class="area">
+        <div class="card">
+          <h3>Clave del proveedor de IA</h3>
+          <div class="alert" role="alert">
+            <p>No se guardó la clave.</p>
+            <p>El Administrador de credenciales de Windows no permitió guardarla.</p>
+          </div>
+          <p><label>Clave<input type="password" value="clave-inventada"></label></p>
+          <button type="button"><svg class="i" aria-hidden="true"><use href="#i-retry"></use></svg>Reintentar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -8,6 +8,9 @@ One row for every HTML page in `docs/design/`. `Status` is `pending` or `approve
 | :--- | :--- | :--- | :--- |
 | `index.html` | pending | N/A | N/A |
 | `design-choices.html` | pending | N/A | N/A |
+| `screens/chat.html` | pending | N/A | N/A |
+| `screens/ajustes.html` | pending | N/A | N/A |
+| `screens/manual.html` | pending | N/A | N/A |
 
 ## Answers
 
@@ -72,3 +75,7 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 55 | 2026-12-29 | Open for TASK-019: what happens when a key is saved while the provider does not answer | Open; asked with the page. | Settings |
 | 56 | 2026-12-29 | Open for TASK-019: the Spanish wording of steps and messages, and the English fixed texts, including the safety notice | Open; approved with the pages. | All screens |
 | 57 | 2026-12-29 | Where do the index vectors live? (raised by the user in the session, for `WI-013`) | The local database comes before the cloud option. The user asked whether Parquet files per brand with the vectors, built from a Hugging Face database, could be consumed to create it. Where those files live is open. | None |
+| 58 | 2026-12-29 | What happens after the mechanic picks a motorcycle from the buttons? | The original question is answered for it at once, with no retyping. | Chat |
+| 59 | 2026-12-29 | What shows when a cited manual PDF is missing from the laptop? (settles row 54) | That the manual file is not on this computer and to contact the project owner; the cited passage stays visible. | Manual |
+| 60 | 2026-12-29 | What happens when a key is saved and the provider does not answer? (settles row 55) | It is saved and marked as not checked, as with no internet. | Settings |
+| 61 | 2026-12-29 | Approval of the draft pages, asked before the open points were put one by one | The user approved the draft ("I approve it, proceed"). The pages stay as drawn, including the minimum drawn where no answer settled a point; nothing further is added for those points. The approval table is filled in `TASK-020`, and a page the reviews change is shown again first. This approval closes the open rows 53 and 56. | All screens |

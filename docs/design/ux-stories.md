@@ -69,7 +69,9 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   - How the capabilities and the list of brands and models are presented.
   - The report's format and file name, where it is saved, and what else it holds. User input is never used as a file name.
   - What the mechanic sees after a download.
-- **When something goes wrong**: Open for TASK-018:
+- **When something goes wrong**: No document states a failure case for coverage or the report.
+
+  Open for TASK-018:
   - What the mechanic sees when no motorcycle is available yet.
   - What the mechanic sees when the report cannot be saved.
 - **Screens**: `pending`
@@ -94,3 +96,11 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   - Whether a key is checked when it is saved, and what the mechanic sees when it is wrong.
   - What the mechanic sees when asking a question with a key missing or rejected by the provider.
 - **Screens**: `pending`
+
+## Open for TASK-018 without a story
+
+These have no requirement ID. What, if anything, the mechanic sees of each is open:
+
+- The Catena-X CC-BY-4.0 attribution.
+- The database backup.
+- The cost per question.

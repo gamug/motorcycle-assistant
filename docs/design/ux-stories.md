@@ -15,6 +15,8 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   3. Each technical statement in the answer cites a file and page.
   4. In a follow-up question, the mechanic may omit the motorcycle: the one from the same conversation is reused.
   5. With two conversations open, neither shows the other's text, context or downloads.
+  6. The conversation is kept after the app closes, and the mechanic can delete it with a confirmation.
+  7. The mechanic can open the cited page on the Manual screen and return to the chat.
 
   Settled by answers 3, 6, 7, 10, 11, 12, 15, 16, 17, 18 and 25 in `decisions.md`. Open for TASK-019:
   - The Spanish wording of each step.
@@ -50,7 +52,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 - **Acceptance criteria**: `AC-FR009-01`, `AC-FR010-01`
 - **Main flow**:
   - **Coverage**: the mechanic greets the assistant or asks what it covers, and sees its capabilities and the available brands and models.
-  - **Report**: when an answer is completed, it is offered as a downloadable report. The report the mechanic downloads holds the answer and its citations.
+  - **Report**: when an answer is completed, it is offered as a downloadable report. The report the mechanic downloads holds the answer, its citations and the safety notice.
 
   Settled by answers 22, 23 and 26 in `decisions.md`. User input is never used as a file name.
 - **When something goes wrong**: Unrelated questions and service failures are in `US-002`. Settled by answers 24 and 27 in `decisions.md`.

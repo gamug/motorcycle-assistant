@@ -112,14 +112,14 @@ The design is in Spanish and includes a settings screen where the provider keys 
 Scope
 - Output is limited to `docs/design/`, the `.sdd/SPEC.md` changes that an answer requires, and status updates. No interface code, library, font file or outside service is added.
 - TASK-017 sets up the folder and the stories, TASK-018 holds the session, TASK-019 owns the pages, TASK-020 gets the approvals and closes the Work Item. TASK-018 uses text sketches only; a question that a sketch cannot settle is recorded as open and asked again in TASK-019 with the page.
-- The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023.
+- The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023, and `FR-024` to `FR-026` from the design session.
 - The safety notice, Catena-X attribution, cost display and follow-up question have no requirement ID. The session decides what the user sees of each; an answer that changes required behavior also updates `.sdd/SPEC.md`.
 - FR-023 was added after discovery, so no story in `docs/PRODUCT.md` names it. Its story is `US-005`, which TASK-017 writes in `docs/design/ux-stories.md`, as step 1 of the design guide provides for a story found later.
 
 Contracts
 - Pages are static HTML that open from disk without a build step or a network connection. Styles come only from `design.css`; there are no remote fonts, scripts or images.
 - Pages are drawn in Spanish, with `lang="es"`; `design-choices.html` lists every fixed text in Spanish and English for approval. `ux-stories.md` and `decisions.md` are in English, like the other project documents, and quote Spanish interface text exactly.
-Every page can be viewed in dark and light mode with a switch made in CSS; `design-choices.html` shows the three text sizes and both spacings.
+- Every page can be viewed in dark and light mode with a switch made in CSS; `design-choices.html` shows the three text sizes and both spacings.
 - Every screen view has the sections `empty`, `loading`, `error` and `filled`. A state the screen cannot have is named with the reason. Variants such as candidate choice, not found, no internet and index mismatch are drawn inside the state they belong to.
 - `sdd-covers` lists only IDs the page really shows. The template's sample IDs are replaced.
 - Examples use invented brands, models, manuals and values. No real manual text, key or link appears.
@@ -183,7 +183,7 @@ Build the versioned catalog from a draft generated from `brand.json`, review it,
 
 Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and a report. Usage rights of the manuals are confirmed first.
 
-Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop.
+Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs an amendment to `adr-007` and the constitution.
 
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 
@@ -284,7 +284,7 @@ Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and pass
 
 Also delivers: answers are in the chosen language, and the cost per question is measured and reported.
 
-Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first token within 5 s, full answer within 30 s, 95th percentile) are measured.
+Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 
 Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
 
@@ -297,7 +297,7 @@ Open question for the owner, to settle in the planning pull request: does the so
 **Interface work:** code  
 **Status:** pending
 
-Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages.
+Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages. The report part of `AC-FR026-01` is met in WI-019. Also checks keyboard-only use, WCAG AA contrast in both modes and 200% zoom.
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
 
@@ -314,7 +314,7 @@ Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of 
 **Interface work:** code  
 **Status:** pending
 
-Downloadable report, capability and coverage listing, and the Windows installer.
+Downloadable report, capability and coverage listing, and the Windows installer. Also checks keyboard-only use, WCAG AA contrast in both modes and 200% zoom.
 
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
 

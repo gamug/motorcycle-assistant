@@ -1,0 +1,13 @@
+[package]
+name = "ecta-testkit"
+description = "In-memory implementations and contract test suites of Ecta. Only a dev-dependency."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ecta-core.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }

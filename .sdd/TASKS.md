@@ -45,7 +45,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-023 — Add the storage traits with in-memory and SQLite implementations
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-008
 - **Depends on:** TASK-021
 - **Acceptance criteria:** AC-FR020-01

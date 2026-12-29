@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ecta-core"]
+members = ["crates/ecta-core", "crates/ecta-storage-sqlite", "crates/ecta-testkit"]
 resolver = "3"
 
 [workspace.package]
@@ -10,8 +10,18 @@ publish = false
 
 # Shared versions; Cargo.lock holds the exact ones. Libraries need an Accepted ADR.
 [workspace.dependencies]
+ecta-core = { path = "crates/ecta-core" }
+ecta-testkit = { path = "crates/ecta-testkit" }
 indicatif = "0.18.6" # adr-010, for the shared progress helper
 serde = "1.0.230"
 serde_json = "1.0.157"
+# adr-005. SQLite is compiled from the sources that sqlx brings.
+sqlx = { version = "0.9.1", default-features = false, features = [
+    "macros",
+    "migrate",
+    "runtime-tokio",
+    "sqlite-bundled",
+] }
 tempfile = "3.27.0" # tests only
 thiserror = "2.0.27"
+tokio = "1.55.1" # adr-013

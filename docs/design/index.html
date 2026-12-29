@@ -1,25 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Project name]: interface design</title>
+  <title>Ecta: diseño de la interfaz</title>
   <link rel="stylesheet" href="design.css">
 </head>
 <body>
+  <nav aria-label="Páginas del diseño">
+    <a href="design-choices.html">Decisiones de diseño</a>
+    <label><input type="checkbox" id="modo-claro"> Ver en modo claro</label>
+  </nav>
   <main>
-    <h1>[Project name]: interface design</h1>
-    <p><a href="design-choices.html">Design choices</a></p>
-    <h2>Screens</h2>
+    <h1>Ecta: diseño de la interfaz</h1>
+    <p><a href="design-choices.html">Decisiones de diseño</a>: colores, texto, espaciado, componentes y todos los textos fijos.</p>
+    <h2>Pantallas</h2>
     <ul>
-      <li><a href="screens/screen.html">[Screen name]</a>: [what it is for]</li>
+      <li><a href="screens/chat.html">Chat</a>: preguntar, leer la respuesta citada y gestionar conversaciones.</li>
+      <li><a href="screens/ajustes.html">Ajustes</a>: la clave del proveedor, el idioma y la apariencia.</li>
+      <li><a href="screens/manual.html">Manual</a>: ver la página citada.</li>
     </ul>
-    <h2>Flows</h2>
-    <h3>[Flow name]</h3>
+    <h2>Recorridos</h2>
+    <h3>Primer arranque</h3>
     <ol>
-      <li><a href="screens/screen.html#empty">[First step]</a></li>
-      <li><a href="screens/screen.html#loading">[Next step]</a></li>
-      <li><a href="screens/screen.html#filled">[Last step]</a></li>
+      <li><a href="screens/ajustes.html#empty">Ecta se abre en Ajustes porque falta la clave</a></li>
+      <li><a href="screens/ajustes.html#loading">Se comprueba la clave</a></li>
+      <li><a href="screens/ajustes.html#filled">La clave queda guardada</a></li>
+      <li><a href="screens/chat.html#empty">Volver al chat: conversación nueva</a></li>
+    </ol>
+    <h3>Preguntar y comprobar la cita</h3>
+    <ol>
+      <li><a href="screens/chat.html#empty">Conversación nueva</a></li>
+      <li><a href="screens/chat.html#loading">Paso actual</a></li>
+      <li><a href="screens/chat.html#parcial">Primera parte comprobada</a></li>
+      <li><a href="screens/chat.html#filled">Respuesta completa con citas</a></li>
+      <li><a href="screens/manual.html#loading">Abrir la página citada</a></li>
+      <li><a href="screens/manual.html#filled">La página del manual</a></li>
+      <li><a href="screens/chat.html#seguimiento">Volver y hacer otra pregunta</a></li>
+    </ol>
+    <h3>Motocicleta dudosa o sin manual</h3>
+    <ol>
+      <li><a href="screens/chat.html#elegir">Elegir la motocicleta</a></li>
+      <li><a href="screens/chat.html#elegir">Respuesta a la pregunta original</a></li>
+      <li><a href="screens/chat.html#sin-manual">Ninguna sirve: no hay manual</a></li>
+    </ol>
+    <h3>Cuando Ecta no puede responder</h3>
+    <ol>
+      <li><a href="screens/chat.html#no-encontrado">No está en los manuales</a></li>
+      <li><a href="screens/chat.html#ajena">Pregunta ajena</a></li>
+      <li><a href="screens/chat.html#omitida">Una parte omitida</a></li>
+      <li><a href="screens/chat.html#detenida">Respuesta detenida</a></li>
+      <li><a href="screens/chat.html#error">Sin internet</a></li>
+      <li><a href="screens/chat.html#sin-respuesta">El servicio no responde</a></li>
+      <li><a href="screens/chat.html#sin-clave">Falta la clave</a></li>
+      <li><a href="screens/chat.html#clave-rechazada">Clave rechazada</a></li>
+      <li><a href="screens/chat.html#indice">El índice no se puede consultar</a></li>
+      <li><a href="screens/chat.html#incompatible">El índice no es compatible</a></li>
+      <li><a href="screens/chat.html#sin-manuales">No hay manuales cargados</a></li>
+      <li><a href="screens/manual.html#error">Falta el PDF del manual</a></li>
+    </ol>
+    <h3>Cobertura e informe</h3>
+    <ol>
+      <li><a href="screens/chat.html#cobertura">Preguntar qué cubre</a></li>
+      <li><a href="screens/chat.html#filled">Descargar el informe</a></li>
+      <li><a href="screens/chat.html#guardado">Informe guardado</a></li>
+      <li><a href="screens/chat.html#informe">El informe</a></li>
+      <li><a href="screens/chat.html#informe-error">No se pudo guardar</a></li>
+    </ol>
+    <h3>Eliminar una conversación</h3>
+    <ol>
+      <li><a href="screens/chat.html#filled">Pulsar «Eliminar»</a></li>
+      <li><a href="screens/chat.html#eliminar">Confirmar</a></li>
+    </ol>
+    <h3>Clave: cambios y problemas</h3>
+    <ol>
+      <li><a href="screens/ajustes.html#reemplazar">Reemplazar la clave</a></li>
+      <li><a href="screens/ajustes.html#error">Clave rechazada</a></li>
+      <li><a href="screens/ajustes.html#no-se-guardo">No se pudo guardar</a></li>
+      <li><a href="screens/ajustes.html#sin-comprobar">Guardada sin comprobar</a></li>
+    </ol>
+    <h3>Idioma y apariencia</h3>
+    <ol>
+      <li><a href="screens/ajustes.html#filled">Elegir en Ajustes</a></li>
+      <li><a href="screens/ajustes.html#ingles">Ajustes en inglés</a></li>
+      <li><a href="screens/chat.html#ingles">Chat en inglés</a></li>
     </ol>
   </main>
 </body>

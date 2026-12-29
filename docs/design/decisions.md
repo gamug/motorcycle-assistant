@@ -8,6 +8,9 @@ One row for every HTML page in `docs/design/`. `Status` is `pending` or `approve
 | :--- | :--- | :--- | :--- |
 | `index.html` | pending | N/A | N/A |
 | `design-choices.html` | pending | N/A | N/A |
+| `screens/chat.html` | pending | N/A | N/A |
+| `screens/ajustes.html` | pending | N/A | N/A |
+| `screens/manual.html` | pending | N/A | N/A |
 
 ## Answers
 

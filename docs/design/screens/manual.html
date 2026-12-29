@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="sdd-covers" content="US-001 FR-025 AC-FR025-01">
+  <title>Ecta: Manual</title>
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"></path></symbol>
+  </svg>
+
+  <nav aria-label="Páginas del diseño">
+    <a href="../index.html">Todas las pantallas</a>
+    <a href="#filled">Con contenido</a>
+    <a href="#empty">Vacío</a>
+    <a href="#loading">Cargando</a>
+    <a href="#error">Error</a>
+    <label><input type="checkbox" id="modo-claro"> Ver en modo claro</label>
+  </nav>
+  <main>
+    <h1>Manual</h1>
+
+    <section id="filled">
+      <h2>Con contenido</h2>
+      <p class="note">La página citada, abierta desde una cita. La página del manual es inventada.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
+          <strong>norvik-trail-250-taller.pdf, página 41</strong>
+        </div>
+        <div class="view">
+          <div class="sheet">
+            <h3>Rueda delantera: montaje</h3>
+            <p>1. Coloque la rueda entre las barras de la horquilla.</p>
+            <p>2. Introduzca el eje desde el lado derecho.</p>
+            <p>Eje delantero: apretar a 58 N·m.</p>
+            <table>
+              <tr><th>Elemento</th><th>Par</th></tr>
+              <tr><td>Eje delantero</td><td>58 N·m</td></tr>
+              <tr><td>Tornillo de la mordaza</td><td>30 N·m</td></tr>
+            </table>
+            <p>41</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empty">
+      <h2>Vacío</h2>
+      <p>Esta pantalla no tiene estado vacío: solo se abre desde una cita, así que siempre tiene una página que mostrar.</p>
+    </section>
+
+    <section id="loading">
+      <h2>Cargando</h2>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
+          <strong>norvik-trail-250-taller.pdf, página 41</strong>
+        </div>
+        <div class="view">
+          <p class="step" role="status">Abriendo la página…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="error">
+      <h2>Error</h2>
+      <p class="note">El PDF del manual no está en este equipo. El pasaje citado sigue visible.</p>
+      <div class="app">
+        <div class="titlebar">Ecta</div>
+        <div class="bar">
+          <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-back"></use></svg>Volver al chat</button>
+          <strong>norvik-trail-250-taller.pdf, página 41</strong>
+        </div>
+        <div class="view">
+          <div class="alert" role="alert">
+            <p>El archivo del manual no está en este equipo.</p>
+            <p>Comuníquese con el responsable del proyecto.</p>
+          </div>
+          <p>Pasaje citado:</p>
+          <blockquote>«Eje delantero: apretar a 58 N·m.»</blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

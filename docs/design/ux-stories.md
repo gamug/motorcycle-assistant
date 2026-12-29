@@ -23,7 +23,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 - **When something goes wrong**: An ambiguous or unknown motorcycle, information not found, an unrelated question, a failing service and a mismatched index are in `US-002`.
 
   Settled by answers 6, 13, 14 and 19 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html), [`manual.html`](screens/manual.html)
 
 ## `US-002` — Be Told When the System Cannot Answer
 
@@ -43,7 +43,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   - **Index mismatch**: when the stored vectors were made with a different embedding model or quantization than the configured one, they are not searched, and the mechanic is told why.
 
   Settled by answers 20 and 21 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html)
 
 ## `US-003` — See Coverage and Keep the Report
 
@@ -56,7 +56,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 
   Settled by answers 22, 23 and 26 in `decisions.md`. User input is never used as a file name.
 - **When something goes wrong**: Unrelated questions and service failures are in `US-002`. Settled by answers 24 and 27 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`chat.html`](screens/chat.html)
 
 ## `US-005` — Enter the Provider Keys
 
@@ -71,7 +71,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   Settled by answers 4, 5, 28, 29 and 30 in `decisions.md`. Open for TASK-019:
   - The Spanish labels of the keys.
 - **When something goes wrong**: Settled by answers 20, 29 and 30 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`ajustes.html`](screens/ajustes.html)
 
 ## `US-006` — Choose Language and Display
 
@@ -79,7 +79,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 - **Requirements**: `FR-026`
 - **Acceptance criteria**: `AC-FR026-01`, `AC-FR026-02`
 - **Settled by answers**: 32 to 35 and 43 to 46 in `decisions.md`.
-- **Screens**: `pending`
+- **Screens**: [`ajustes.html`](screens/ajustes.html), [`chat.html`](screens/chat.html)
 
 ## Without a story
 

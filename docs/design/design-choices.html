@@ -1,31 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design choices</title>
+  <title>Ecta: decisiones de diseño</title>
   <link rel="stylesheet" href="design.css">
 </head>
 <body>
-  <nav aria-label="Design pages">
-    <a href="index.html">All screens</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol>
+  </svg>
+  <nav aria-label="Páginas del diseño">
+    <a href="index.html">Todas las pantallas</a>
+    <label><input type="checkbox" id="modo-claro"> Ver en modo claro</label>
   </nav>
   <main>
-    <h1>Design choices</h1>
-    <h2>Colours</h2>
+    <h1>Decisiones de diseño</h1>
+
+    <h2>Colores</h2>
+    <p>Azul como color principal; rojo solo para errores y advertencias. Modo oscuro por defecto.</p>
+    <table class="texts">
+      <tr><th>Uso</th><th>Oscuro</th><th>Claro</th></tr>
+      <tr><td>Fondo</td><td><span class="swatch" style="background:#14171c"></span> #14171c</td><td><span class="swatch" style="background:#ffffff"></span> #ffffff</td></tr>
+      <tr><td>Superficie (lista, preguntas, tarjetas)</td><td><span class="swatch" style="background:#1e232b"></span> #1e232b</td><td><span class="swatch" style="background:#f2f4f7"></span> #f2f4f7</td></tr>
+      <tr><td>Texto</td><td><span class="swatch" style="background:#e8ebf0"></span> #e8ebf0</td><td><span class="swatch" style="background:#14171c"></span> #14171c</td></tr>
+      <tr><td>Texto secundario</td><td><span class="swatch" style="background:#aab3c0"></span> #aab3c0</td><td><span class="swatch" style="background:#47505e"></span> #47505e</td></tr>
+      <tr><td>Bordes</td><td><span class="swatch" style="background:#6c7789"></span> #6c7789</td><td><span class="swatch" style="background:#6b7482"></span> #6b7482</td></tr>
+      <tr><td>Principal (botones, enlaces, selección)</td><td><span class="swatch" style="background:#7ab7ff"></span> #7ab7ff</td><td><span class="swatch" style="background:#0b5cad"></span> #0b5cad</td></tr>
+      <tr><td>Texto sobre el principal</td><td><span class="swatch" style="background:#0b1a2e"></span> #0b1a2e</td><td><span class="swatch" style="background:#ffffff"></span> #ffffff</td></tr>
+      <tr><td>Error y advertencia</td><td><span class="swatch" style="background:#ff9b94"></span> #ff9b94</td><td><span class="swatch" style="background:#a3120a"></span> #a3120a</td></tr>
+    </table>
+
+    <h2>Los dos modos</h2>
+    <div class="grid">
+      <div class="area theme-dark">
+        <p><strong>Oscuro</strong></p>
+        <p>Texto normal y <a href="#textos">un enlace</a>.</p>
+        <p class="warning">Advertencia o error.</p>
+        <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+      </div>
+      <div class="area theme-light">
+        <p><strong>Claro</strong></p>
+        <p>Texto normal y <a href="#textos">un enlace</a>.</p>
+        <p class="warning">Advertencia o error.</p>
+        <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+      </div>
+    </div>
+
+    <h2>Letra y tamaños</h2>
+    <p>Segoe UI, la letra de Windows. Regular para el texto, seminegrita para títulos, avisos y motivos de error.</p>
+    <div class="area size-16"><p>Normal (16 px): El eje delantero se aprieta a 58 N·m.</p></div>
+    <div class="area size-18"><p>Grande (18 px, por defecto): El eje delantero se aprieta a 58 N·m.</p></div>
+    <div class="area size-22"><p>Muy grande (22 px): El eje delantero se aprieta a 58 N·m.</p></div>
+
+    <h2>Espaciado</h2>
+    <p>Cómodo (16 px entre bloques, por defecto) y compacto (8 px).</p>
+    <div class="grid">
+      <div class="area comfortable">
+        <p><strong>Cómodo</strong></p>
+        <div class="card">Clave del proveedor de IA</div>
+        <div class="card">Acerca de</div>
+        <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+      </div>
+      <div class="area compact">
+        <p><strong>Compacto</strong></p>
+        <div class="card">Clave del proveedor de IA</div>
+        <div class="card">Acerca de</div>
+        <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+      </div>
+    </div>
+
+    <h2>Componentes</h2>
+    <div class="area">
+      <p>Botones (palabras con un icono pequeño): principal, secundario, desactivado, con el foco del teclado.</p>
+      <div class="row">
+        <button type="button"><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+        <button type="button" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button>
+        <button type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-send"></use></svg>Enviar</button>
+        <button type="button" class="secondary" style="outline: 3px solid var(--color-accent); outline-offset: 2px"><svg class="i" aria-hidden="true"><use href="#i-trash"></use></svg>Eliminar</button>
+      </div>
+      <p>Cita<button type="button" class="cite" aria-label="Cita 1">1</button> y pasaje citado:</p>
+      <blockquote>«Eje delantero: apretar a 58 N·m.»</blockquote>
+      <p class="safety">Verifique los valores en el manual antes de intervenir la motocicleta.</p>
+      <p class="step">Buscando en los manuales…</p>
+      <div class="alert"><p>No hay conexión a internet.</p><p>Revise la conexión y vuelva a intentarlo.</p></div>
+      <p><label>Campo de texto<input type="text"></label></p>
+      <fieldset><legend>Modo</legend>
+        <label><input type="radio" name="c" checked> Oscuro</label>
+        <label><input type="radio" name="c"> Claro</label>
+      </fieldset>
+    </div>
+
+    <h2>Accesibilidad</h2>
     <ul>
-      <li><span class="swatch" style="background: var(--color-text)"></span> Text: [value and use]</li>
-      <li><span class="swatch" style="background: var(--color-background)"></span> Background: [value and use]</li>
-      <li><span class="swatch" style="background: var(--color-accent)"></span> Accent: [value and use]</li>
-      <li><span class="swatch" style="background: var(--color-error)"></span> Error: [value and use]</li>
+      <li>Todo se usa con el teclado; el foco se marca con un borde azul.</li>
+      <li>Contraste WCAG AA en los dos modos.</li>
+      <li>Con zoom del 200 % las columnas se apilan y la pantalla se desplaza.</li>
     </ul>
-    <h2>Type</h2>
-    <p>[Typeface, sizes, and weights, each shown in use]</p>
-    <h2>Spacing</h2>
-    <p>[The spacing steps and where each is used]</p>
-    <h2>Components</h2>
-    <p><button type="button">[Button label]</button></p>
-    <p>[Every other component the screens use, in each of its states]</p>
+
+    <h2 id="textos">Textos fijos</h2>
+    <p>En «usted». Las respuestas a preguntas escritas de «tú» usan «tú».</p>
+    <table class="texts">
+      <tr><th>Dónde</th><th>Español</th><th>English</th></tr>
+      <tr><td>Nombre</td><td>Ecta</td><td lang="en">Ecta</td></tr>
+      <tr><td>Lista</td><td>Nueva conversación</td><td lang="en">New conversation</td></tr>
+      <tr><td>Lista</td><td>Eliminar</td><td lang="en">Delete</td></tr>
+      <tr><td>Lista y pantallas</td><td>Ajustes</td><td lang="en">Settings</td></tr>
+      <tr><td>Confirmación</td><td>¿Eliminar la conversación «[nombre]»? No se puede deshacer.</td><td lang="en">Delete the conversation “[name]”? This cannot be undone.</td></tr>
+      <tr><td>Confirmación</td><td>Cancelar</td><td lang="en">Cancel</td></tr>
+      <tr><td>Chat</td><td>Motocicleta:</td><td lang="en">Motorcycle:</td></tr>
+      <tr><td>Chat</td><td>Su pregunta</td><td lang="en">Your question</td></tr>
+      <tr><td>Chat</td><td>Enviar</td><td lang="en">Send</td></tr>
+      <tr><td>Chat</td><td>Detener</td><td lang="en">Stop</td></tr>
+      <tr><td>Chat vacío y cobertura</td><td>Respondo preguntas con los manuales de taller y le muestro el archivo y la página.</td><td lang="en">I answer questions from the workshop manuals and show you the file and page.</td></tr>
+      <tr><td>Chat vacío</td><td>Escriba su pregunta con la marca y el modelo.</td><td lang="en">Type your question with the brand and model.</td></tr>
+      <tr><td>Cobertura</td><td>Motocicletas disponibles:</td><td lang="en">Available motorcycles:</td></tr>
+      <tr><td>Sin manuales</td><td>Todavía no hay manuales cargados</td><td lang="en">No manuals are loaded yet</td></tr>
+      <tr><td>Sin manuales, índice y PDF</td><td>Comuníquese con el responsable del proyecto.</td><td lang="en">Contact the project owner.</td></tr>
+      <tr><td>Paso</td><td>Identificando la motocicleta…</td><td lang="en">Identifying the motorcycle…</td></tr>
+      <tr><td>Paso</td><td>Buscando en los manuales…</td><td lang="en">Searching the manuals…</td></tr>
+      <tr><td>Paso</td><td>Redactando la respuesta…</td><td lang="en">Writing the answer…</td></tr>
+      <tr><td>Paso</td><td>Comprobando las citas…</td><td lang="en">Checking the citations…</td></tr>
+      <tr><td>Cita</td><td>Página [número]</td><td lang="en">Page [number]</td></tr>
+      <tr><td>Cita</td><td>Abrir página</td><td lang="en">Open page</td></tr>
+      <tr><td>Cita con OCR</td><td>Página leída con OCR: compruebe el valor en la página.</td><td lang="en">Page read with OCR: check the value on the page.</td></tr>
+      <tr><td>Parte omitida</td><td>Se omitió una parte de la respuesta porque su cita no se pudo comprobar.</td><td lang="en">Part of the answer was left out because its citation could not be checked.</td></tr>
+      <tr><td>Aviso de seguridad</td><td>Verifique los valores en el manual antes de intervenir la motocicleta.</td><td lang="en">Check the values in the manual before working on the motorcycle.</td></tr>
+      <tr><td>Informe</td><td>Descargar informe</td><td lang="en">Download report</td></tr>
+      <tr><td>Informe</td><td>Informe guardado.</td><td lang="en">Report saved.</td></tr>
+      <tr><td>Informe</td><td>No se pudo guardar el informe.</td><td lang="en">The report could not be saved.</td></tr>
+      <tr><td>Informe</td><td>Windows no permitió escribir en esa carpeta.</td><td lang="en">Windows did not allow writing to that folder.</td></tr>
+      <tr><td>Informe</td><td>Guardar en otro lugar</td><td lang="en">Save somewhere else</td></tr>
+      <tr><td>Elección</td><td>¿De qué motocicleta se trata?</td><td lang="en">Which motorcycle is it?</td></tr>
+      <tr><td>Elección</td><td>Ninguna de estas</td><td lang="en">None of these</td></tr>
+      <tr><td>Sin manual</td><td>No tengo el manual de esa motocicleta, así que no puedo darle valores.</td><td lang="en">I do not have the manual for that motorcycle, so I cannot give you values.</td></tr>
+      <tr><td>No encontrado</td><td>No encontré esa información en los manuales de esta motocicleta.</td><td lang="en">I did not find that information in this motorcycle’s manuals.</td></tr>
+      <tr><td>Pregunta ajena</td><td>Disculpe, solo puedo ayudar con preguntas sobre motocicletas. ¿Qué necesita saber de una motocicleta?</td><td lang="en">Sorry, I can only help with questions about motorcycles. What do you need to know about a motorcycle?</td></tr>
+      <tr><td>Error</td><td>No hay conexión a internet.</td><td lang="en">There is no internet connection.</td></tr>
+      <tr><td>Error</td><td>Revise la conexión y vuelva a intentarlo.</td><td lang="en">Check the connection and try again.</td></tr>
+      <tr><td>Error</td><td>El servicio de inteligencia artificial no responde.</td><td lang="en">The AI service is not answering.</td></tr>
+      <tr><td>Error</td><td>Espere un momento y vuelva a intentarlo.</td><td lang="en">Wait a moment and try again.</td></tr>
+      <tr><td>Error</td><td>Reintentar</td><td lang="en">Try again</td></tr>
+      <tr><td>Error</td><td>Falta la clave del proveedor de IA.</td><td lang="en">The AI provider key is missing.</td></tr>
+      <tr><td>Error</td><td>Guárdela en Ajustes.</td><td lang="en">Save it in Settings.</td></tr>
+      <tr><td>Error</td><td>El proveedor rechazó la clave.</td><td lang="en">The provider rejected the key.</td></tr>
+      <tr><td>Error</td><td>Reemplácela en Ajustes.</td><td lang="en">Replace it in Settings.</td></tr>
+      <tr><td>Error</td><td>Ir a Ajustes</td><td lang="en">Go to Settings</td></tr>
+      <tr><td>Error</td><td>Respuesta detenida.</td><td lang="en">Answer stopped.</td></tr>
+      <tr><td>Error</td><td>Usted detuvo la respuesta, por eso se quitó.</td><td lang="en">You stopped the answer, so it was removed.</td></tr>
+      <tr><td>Error</td><td>No se puede consultar el índice de los manuales.</td><td lang="en">The manual index cannot be searched.</td></tr>
+      <tr><td>Error</td><td>Se creó con un modelo o una compresión distintos de los configurados.</td><td lang="en">It was built with a model or compression different from the configured ones.</td></tr>
+      <tr><td>Ajustes</td><td>Volver al chat</td><td lang="en">Back to chat</td></tr>
+      <tr><td>Ajustes</td><td>Clave del proveedor de IA</td><td lang="en">AI provider key</td></tr>
+      <tr><td>Ajustes</td><td>Clave</td><td lang="en">Key</td></tr>
+      <tr><td>Ajustes</td><td>Clave nueva</td><td lang="en">New key</td></tr>
+      <tr><td>Ajustes</td><td>Guardar clave</td><td lang="en">Save key</td></tr>
+      <tr><td>Ajustes</td><td>Reemplazar clave</td><td lang="en">Replace key</td></tr>
+      <tr><td>Ajustes</td><td>Quitar clave</td><td lang="en">Remove key</td></tr>
+      <tr><td>Ajustes</td><td>Falta la clave del proveedor de IA. Escríbala y guárdela para que Ecta pueda responder.</td><td lang="en">The AI provider key is missing. Type it and save it so that Ecta can answer.</td></tr>
+      <tr><td>Ajustes</td><td>Comprobando la clave…</td><td lang="en">Checking the key…</td></tr>
+      <tr><td>Ajustes</td><td>Hay una clave guardada.</td><td lang="en">A key is saved.</td></tr>
+      <tr><td>Ajustes</td><td>Hay una clave guardada, sin comprobar.</td><td lang="en">A key is saved, not checked.</td></tr>
+      <tr><td>Ajustes</td><td>El proveedor rechazó la clave. No se guardó.</td><td lang="en">The provider rejected the key. It was not saved.</td></tr>
+      <tr><td>Ajustes</td><td>Revise la clave y vuelva a guardarla.</td><td lang="en">Check the key and save it again.</td></tr>
+      <tr><td>Ajustes</td><td>No se guardó la clave.</td><td lang="en">The key was not saved.</td></tr>
+      <tr><td>Ajustes</td><td>El Administrador de credenciales de Windows no permitió guardarla.</td><td lang="en">Windows Credential Manager did not allow saving it.</td></tr>
+      <tr><td>Ajustes</td><td>Idioma: Español, English</td><td lang="en">Language: Español, English</td></tr>
+      <tr><td>Ajustes</td><td>Modo: Oscuro, Claro</td><td lang="en">Mode: Dark, Light</td></tr>
+      <tr><td>Ajustes</td><td>Tamaño del texto: Normal, Grande, Muy grande</td><td lang="en">Text size: Normal, Large, Very large</td></tr>
+      <tr><td>Ajustes</td><td>Espaciado: Cómodo, Compacto</td><td lang="en">Spacing: Comfortable, Compact</td></tr>
+      <tr><td>Ajustes</td><td>Acerca de</td><td lang="en">About</td></tr>
+      <tr><td>Ajustes</td><td>Ecta usa la ontología de Catena-X, con licencia CC BY 4.0.</td><td lang="en">Ecta uses the Catena-X ontology, licensed under CC BY 4.0.</td></tr>
+      <tr><td>Manual</td><td>Abriendo la página…</td><td lang="en">Opening the page…</td></tr>
+      <tr><td>Manual</td><td>El archivo del manual no está en este equipo.</td><td lang="en">The manual file is not on this computer.</td></tr>
+      <tr><td>Manual</td><td>Pasaje citado:</td><td lang="en">Cited passage:</td></tr>
+    </table>
   </main>
 </body>
 </html>

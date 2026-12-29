@@ -38,6 +38,8 @@ It reports every missing prerequisite at once, installs cocogitto and cargo-audi
 | `commit-msg` | Conventional Commits ending in `[FR-nnn][WI-nnn][TASK-nnn]` (FR-001 needs only `[FR-001]`) |
 | CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests, `cargo audit` and Work Item tracking |
 
+The hooks check the files in the working tree, not only what is staged (the staged secret scan is the exception); CI checks the committed content.
+
 A gate whose `Cargo.toml` or `app/package.json` does not exist yet prints `SKIPPED`.
 
 To recover: if a hook fails, fix what it reports and commit again. To turn the hooks off on a machine, `git config --unset core.hooksPath`.

@@ -16,7 +16,10 @@ gate() { echo "==> $*"; "$@"; }
 rust() { if [ -f Cargo.toml ]; then gate "$@"; else echo "SKIPPED (no Cargo.toml yet): $*"; fi; }
 web() { if [ -f app/package.json ]; then gate "$@"; else echo "SKIPPED (no app/package.json yet): $*"; fi; }
 
-PYTHON="$(command -v python || command -v python3 || true)"
+PYTHON=""
+for candidate in python python3; do
+  if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
+done
 [ -n "$PYTHON" ] || { echo "ERROR: Python 3.10 or later is required. See docs/DEVELOPMENT.md." >&2; exit 1; }
 command -v gitleaks >/dev/null || { echo "ERROR: gitleaks is not installed. See docs/DEVELOPMENT.md." >&2; exit 1; }
 

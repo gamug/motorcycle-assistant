@@ -4,8 +4,8 @@
 set -euo pipefail
 
 file="${1:?usage: check_commit_msg.sh <commit message file>}"
-subject="$(grep -v '^#' "$file" | head -n 1 || true)"
-case "$subject" in "Merge "*|"fixup! "*|"squash! "*|"Revert "*) exit 0 ;; esac
+subject="$(grep -v '^#' "$file" | grep -m 1 '[^[:space:]]' | tr -d '\r' || true)"
+case "$subject" in "Merge "*|"fixup! "*|"squash! "*|"amend! "*|"Revert "*|"Reapply "*) exit 0 ;; esac
 
 command -v cog >/dev/null || { echo "ERROR: cocogitto is not installed: cargo install --locked cocogitto@7.0.0" >&2; exit 1; }
 cog verify "$subject" >/dev/null

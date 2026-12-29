@@ -12,8 +12,11 @@ need node "install the version in .nvmrc"
 need npm "installed with Node"
 # Run it: the Microsoft Store alias resolves as "python" but is not an interpreter.
 python -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1 ||
-  problems+=("No working Python 3.10 or later: uv python install 3.12, then put it on PATH")
+  problems+=("No working Python 3.10 or later: install it (for example from python.org) so that 'python --version' works")
 need gitleaks "winget install Gitleaks.Gitleaks"
+if command -v gitleaks >/dev/null && ! gitleaks git --help >/dev/null 2>&1; then
+  problems+=("gitleaks is too old (no 'git' command): winget upgrade Gitleaks.Gitleaks")
+fi
 
 if [ -z "${TESSERACT_PATH:-}" ] && [ -f .env ]; then
   TESSERACT_PATH="$(sed -n 's/^TESSERACT_PATH=//p' .env | tr -d '\r"')"
@@ -51,8 +54,8 @@ if [ "${#problems[@]}" -gt 0 ]; then
   exit 1
 fi
 
-command -v cog >/dev/null || cargo install --locked cocogitto@7.0.0
-command -v cargo-audit >/dev/null || cargo install --locked cargo-audit@0.23.0
+grep -qF "7.0.0" <<<"$(cog --version 2>/dev/null || true)" || cargo install --locked cocogitto@7.0.0
+grep -qF "0.23.0" <<<"$(cargo audit --version 2>/dev/null || true)" || cargo install --locked cargo-audit@0.23.0
 bash scripts/fetch_pdfium.sh
 [ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example: fill it in."; }
 git config core.hooksPath scripts/hooks

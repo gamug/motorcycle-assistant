@@ -307,7 +307,7 @@ Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of 
 
 Also delivers: each conversation's "Eliminar" button has an accessible name that includes the conversation title, and the chosen option in Ajustes stays visibly selected under Windows contrast themes (forced colours), not by colour alone.
 
-Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
+Also delivers: a check that the blurred panels stay smooth on the workshop laptop while an answer is arriving; the approved opaque panels are the fallback.
 
 ### WI-019 — Reports, coverage and Windows installer
 
@@ -327,6 +327,8 @@ The installer ships every runtime dependency (`adr-011`): PDFium, Tesseract with
 Also delivers: the Catena-X CC-BY-4.0 attribution shown in the app.
 
 Also delivers: user input is never used as a report file name.
+
+Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
 
 ## Planning rules
 

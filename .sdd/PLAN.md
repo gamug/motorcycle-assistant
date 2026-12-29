@@ -186,10 +186,11 @@ Built-in default key (`adr-014`)
 - `ecta-core` chooses the key: the saved one, otherwise the default given to it. It reports which one it used. A read error is returned, never replaced by the default, and a rejected saved key does not fall back.
 - The default is used only when the LLM address is `https://api.deepseek.com`.
 - WI-008 tests this with an invented default and embeds no real key. WI-019 adds the build script and the `built-in-key` feature.
+- The check that the key in `.env` is in no tracked or staged file is its own script, `scripts/check_env_key.sh`, called by `scripts/check.sh` and tested directly in a temporary repository.
 
 Contracts
 - `Settings` is typed and validated when loaded; an error names the field and never prints a key. `LLM_URL` must be `https`, or a loopback address for tests.
-- `PassageStore`: `replace_manual` writes a manual, its motorcycles, passages and vectors in one transaction, so repeating it adds nothing; `remove_manual`; `passage` by ID.
+- `PassageStore`: `replace_manual(settings, ...)` writes a manual, its motorcycles, passages and vectors in one transaction, so repeating it adds nothing. The first write records `index_settings`; a later write with a different embedding model, dimension count or quantization returns `SettingsMismatch` and changes nothing; `remove_manual`; `passage` by ID.
 - `VectorSearch`: `search(settings, vector, scope, limit)` returns passage IDs with cosine scores, highest first, ties by passage ID. The scope is one catalog entry plus general course material, or general material only. A different embedding model, dimension count or quantization returns `SettingsMismatch` and no results.
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
@@ -251,6 +252,8 @@ Open for the planning pull request: whether ingestion runs on the workshop lapto
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 
 Also delivers: the cost per ingested manual is measured and reported.
+
+Also delivers: a corrected manual is a new file with a new `id`, so ingesting it removes the old `id` (`adr-015`).
 
 ### WI-011 — Evaluation set and retrieval harness
 

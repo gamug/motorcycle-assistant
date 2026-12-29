@@ -11,7 +11,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 - **Acceptance criteria**: `AC-FR005-01`, `AC-FR005-02`, `AC-FR005-03`, `AC-FR007-01`, `AC-FR007-02`, `AC-FR008-01`, `AC-FR024-01`, `AC-FR024-02`, `AC-FR025-01`
 - **Main flow**:
   1. The mechanic asks a question in the chat, naming a brand and model.
-  2. While the answer is being produced, it appears progressively, in Spanish, with the current step.
+  2. While the answer is being produced, it appears progressively, in the chosen language, with the current step.
   3. Each technical statement in the answer cites a file and page.
   4. In a follow-up question, the mechanic may omit the motorcycle: the one from the same conversation is reused.
   5. With two conversations open, neither shows the other's text, context or downloads.

@@ -71,3 +71,4 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 54 | 2026-12-29 | Open for TASK-019: what shows when a cited manual PDF is missing | Open; asked with the page. | Manual |
 | 55 | 2026-12-29 | Open for TASK-019: what happens when a key is saved while the provider does not answer | Open; asked with the page. | Settings |
 | 56 | 2026-12-29 | Open for TASK-019: the Spanish wording of steps and messages, and the English fixed texts, including the safety notice | Open; approved with the pages. | All screens |
+| 57 | 2026-12-29 | Where do the index vectors live? (raised by the user in the session, for `WI-013`) | The local database comes before the cloud option. The user asked whether Parquet files per brand with the vectors, built from a Hugging Face database, could be consumed to create it. Where those files live is open. | None |

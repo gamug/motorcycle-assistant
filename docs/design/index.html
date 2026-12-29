@@ -14,21 +14,25 @@
   <main>
     <h1>Ecta: diseño de la interfaz</h1>
     <p><a href="design-choices.html">Decisiones de diseño</a>: colores, texto, espaciado, componentes y todos los textos fijos.</p>
-    <h2>Pantallas</h2>
-    <ul>
-      <li><a href="screens/chat.html">Chat</a>: preguntar, leer la respuesta citada y gestionar conversaciones.</li>
-      <li><a href="screens/ajustes.html">Ajustes</a>: la clave del proveedor, el idioma y la apariencia.</li>
-      <li><a href="screens/manual.html">Manual</a>: ver la página citada.</li>
-    </ul>
-    <h2>Recorridos</h2>
-    <h3>Primer arranque</h3>
+    <div class="app hub">
+      <div class="amb" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><svg class="dial" viewBox="0 0 720 720"><circle cx="360" cy="360" r="329" stroke-width="22" stroke-dasharray="1.5 21.47"></circle><circle cx="360" cy="360" r="320" stroke-width="40" stroke-dasharray="4 107.7"></circle><circle cx="360" cy="360" r="262" stroke-width="2"></circle></svg></div>
+      <h2>Pantallas</h2>
+      <div class="grid screens">
+        <div class="card"><h3><a href="screens/chat.html">Chat</a></h3><p>preguntar, leer la respuesta citada y gestionar conversaciones.</p></div>
+        <div class="card"><h3><a href="screens/ajustes.html">Ajustes</a></h3><p>la clave del proveedor, el idioma y la apariencia.</p></div>
+        <div class="card"><h3><a href="screens/manual.html">Manual</a></h3><p>ver la página citada.</p></div>
+      </div>
+      <h2>Recorridos</h2>
+      <div class="grid">
+        <div class="card"><h3>Primer arranque</h3>
     <ol>
       <li><a href="screens/ajustes.html#empty">Ecta se abre en Ajustes porque falta la clave</a></li>
       <li><a href="screens/ajustes.html#loading">Se comprueba la clave</a></li>
       <li><a href="screens/ajustes.html#filled">La clave queda guardada</a></li>
       <li><a href="screens/chat.html#empty">Volver al chat: conversación nueva</a></li>
     </ol>
-    <h3>Preguntar y comprobar la cita</h3>
+        </div>
+        <div class="card"><h3>Preguntar y comprobar la cita</h3>
     <ol>
       <li><a href="screens/chat.html#empty">Conversación nueva</a></li>
       <li><a href="screens/chat.html#loading">Paso actual</a></li>
@@ -38,13 +42,15 @@
       <li><a href="screens/manual.html#filled">La página del manual</a></li>
       <li><a href="screens/chat.html#seguimiento">Volver y hacer otra pregunta</a></li>
     </ol>
-    <h3>Motocicleta dudosa o sin manual</h3>
+        </div>
+        <div class="card"><h3>Motocicleta dudosa o sin manual</h3>
     <ol>
       <li><a href="screens/chat.html#elegir">Elegir la motocicleta</a></li>
       <li><a href="screens/chat.html#elegido">Respuesta a la pregunta original</a></li>
       <li><a href="screens/chat.html#sin-manual">Ninguna sirve: no hay manual</a></li>
     </ol>
-    <h3>Cuando Ecta no puede responder</h3>
+        </div>
+        <div class="card"><h3>Cuando Ecta no puede responder</h3>
     <ol>
       <li><a href="screens/chat.html#no-encontrado">No está en los manuales</a></li>
       <li><a href="screens/chat.html#ajena">Pregunta ajena</a></li>
@@ -59,7 +65,8 @@
       <li><a href="screens/chat.html#sin-manuales">No hay manuales cargados</a></li>
       <li><a href="screens/manual.html#error">Falta el PDF del manual</a></li>
     </ol>
-    <h3>Cobertura e informe</h3>
+        </div>
+        <div class="card"><h3>Cobertura e informe</h3>
     <ol>
       <li><a href="screens/chat.html#cobertura">Preguntar qué cubre</a></li>
       <li><a href="screens/chat.html#filled">Descargar el informe</a></li>
@@ -67,24 +74,30 @@
       <li><a href="screens/chat.html#informe">El informe</a></li>
       <li><a href="screens/chat.html#informe-error">No se pudo guardar</a></li>
     </ol>
-    <h3>Eliminar una conversación</h3>
+        </div>
+        <div class="card"><h3>Eliminar una conversación</h3>
     <ol>
       <li><a href="screens/chat.html#filled">Pulsar «Eliminar»</a></li>
       <li><a href="screens/chat.html#eliminar">Confirmar</a></li>
     </ol>
-    <h3>Clave: cambios y problemas</h3>
+        </div>
+        <div class="card"><h3>Clave: cambios y problemas</h3>
     <ol>
       <li><a href="screens/ajustes.html#reemplazar">Reemplazar la clave</a></li>
       <li><a href="screens/ajustes.html#error">Clave rechazada</a></li>
       <li><a href="screens/ajustes.html#no-se-guardo">No se pudo guardar</a></li>
       <li><a href="screens/ajustes.html#sin-comprobar">Guardada sin comprobar</a></li>
     </ol>
-    <h3>Idioma y apariencia</h3>
+        </div>
+        <div class="card"><h3>Idioma y apariencia</h3>
     <ol>
       <li><a href="screens/ajustes.html#filled">Elegir en Ajustes</a></li>
       <li><a href="screens/ajustes.html#ingles">Ajustes en inglés</a></li>
       <li><a href="screens/chat.html#ingles">Chat en inglés</a></li>
     </ol>
+        </div>
+      </div>
+    </div>
   </main>
 </body>
 </html>

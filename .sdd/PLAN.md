@@ -99,7 +99,7 @@ Each design record (architecture, contracts, risks, verification) and its tasks 
 **Depends on:** WI-006  
 **Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** design  
-**Status:** in progress
+**Status:** done
 
 Design the screens with the user in `docs/design/`: collect the UX stories, hold the design session, build the pages, and get the user's approval. This Work Item writes no interface code.
 
@@ -304,6 +304,8 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 Also delivers: the interface is in Spanish and English, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
+
+Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
 
 ### WI-019 — Reports, coverage and Windows installer
 

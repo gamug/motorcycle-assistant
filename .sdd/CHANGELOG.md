@@ -15,6 +15,15 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 `PRs` may be `none` only for `FR-001` Work Items. Open the last pull request first, then add its number here in a follow-up commit. `validate_sdd.py tracking` fails on the commit before the number is added; only the head of the pull request has to pass. A closed Work Item is not reopened: further work gets a new one.
 
+## WI-007 — Design the interface with the user
+
+- **FR:** FR-003
+- **Tasks:** TASK-017, TASK-018, TASK-019, TASK-020
+- **Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02
+- **PRs:** #5, #6, #7
+- **Completed:** 2026-12-29
+- **Evidence:** the user approved all five pages in `docs/design/` (`decisions.md`, rows 64 and 65); `validate_sdd.py design` passes with 5 pages, 3 of them screen views; no horizontal overflow at 683 px; computed text contrast meets WCAG AA in both modes. No interface code was written.
+
 ## WI-006 — Automate environment reproduction
 
 - **FR:** FR-001

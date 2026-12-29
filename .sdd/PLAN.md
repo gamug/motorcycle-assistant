@@ -86,6 +86,8 @@ Create the automation needed to reproduce the environment setup from a clean che
 
 **Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate is skipped, with a message, only while its manifest does not exist.
 
+The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run.
+
 ## Product Work Items
 
 Each design record (architecture, contracts, risks, verification) and its tasks are added by a planning pull request before the Work Item starts, as the constitution's Agent tiers section describes.
@@ -115,6 +117,8 @@ Design the screens with the user in `docs/design/`: collect the UX stories, hold
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
 **Exit criteria:** The storage contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
+
+AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
 
 ### WI-009 — Motorcycle catalog and model resolution
 
@@ -233,6 +237,10 @@ Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and pass
 
 **Exit criteria:** The evaluation set meets the targets and every statement traces to a cited page.
 
+Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first token within 5 s, full answer within 30 s, 95th percentile) are measured.
+
+Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
+
 ### WI-018 — Chat interface and conversations
 
 **Parent:** FR-003  
@@ -246,6 +254,8 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
 
+Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
+
 ### WI-019 — Reports, coverage and Windows installer
 
 **Parent:** FR-009  
@@ -258,6 +268,8 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 Downloadable report, capability and coverage listing, and the Windows installer.
 
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
+
+Also delivers: user input is never used as a report file name.
 
 ## Planning rules
 

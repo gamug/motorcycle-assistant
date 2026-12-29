@@ -477,6 +477,16 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
     THEN the system does not search them and says why
   ```
 
+## Quality requirements
+
+Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
+
+- A follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`): WI-017.
+- First token within 5 s and full answer within 30 s, 95th percentile: WI-017.
+- Answers carry a safety notice (`RSK-001`): WI-018.
+- Rendered content is sanitized and Tauri permissions are limited to what each window needs: WI-018.
+- User input is never used as a file name: WI-019.
+
 ## Traceability
 
 - FR-001 contains WI-001 through WI-006.
@@ -484,4 +494,4 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
 - Each WI contains its own implementation tasks in [`TASKS.md`](./TASKS.md).
 - Every task must identify exactly one parent WI.
 - Every task must reference the acceptance-criteria ID it implements.
-- No task may exist without a WI, and no WI may exist without FR-001.
+- No task may exist without a WI, and no initialization WI (WI-001 to WI-006) may exist without FR-001; each later WI names its parent requirement in `PLAN.md`.

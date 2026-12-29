@@ -1,15 +1,19 @@
 //! Typed application settings, validated when loaded.
 //!
-//! An error names the setting and never repeats its value, so a key pasted into the wrong place
-//! cannot reach a message or a log.
+//! No error repeats any text of the input, neither a value nor a name, so a key pasted into the
+//! wrong place cannot reach a message or a log. The only names an error holds are those of the
+//! settings below.
 
 use std::collections::BTreeMap;
+use std::fmt;
 use std::fs;
 use std::io;
 use std::net::{Ipv4Addr, Ipv6Addr};
 use std::path::Path;
 
+use serde::de::{Deserialize, Deserializer, MapAccess, Visitor};
 use serde_json::Value;
+use serde_json::error::Category;
 
 const LLM_URL: &str = "LLM_URL";
 const LLM_MODEL: &str = "LLM_MODEL";
@@ -22,19 +26,49 @@ const DEFAULT_LLM_MODEL: &str = "deepseek-flash";
 #[derive(Debug, thiserror::Error)]
 pub enum SettingsError {
     #[error("setting {field} {reason}")]
-    Invalid { field: String, reason: &'static str },
+    Invalid {
+        field: &'static str,
+        reason: &'static str,
+    },
     #[error("the settings file is not valid JSON (line {line}, column {column})")]
     Syntax { line: usize, column: usize },
+    #[error("the settings file holds a name that is not a known setting")]
+    UnknownName,
     #[error("the settings file must hold one JSON object")]
     NotAnObject,
     #[error("cannot read the settings file: {0}")]
     Unreadable(io::ErrorKind),
 }
 
-fn invalid(field: &str, reason: &'static str) -> SettingsError {
-    SettingsError::Invalid {
-        field: field.to_owned(),
-        reason,
+// `field` is `'static` so that a name read from the input cannot be put into an error.
+fn invalid(field: &'static str, reason: &'static str) -> SettingsError {
+    SettingsError::Invalid { field, reason }
+}
+
+/// The names and values of a JSON object in file order, keeping a name that appears twice.
+struct Fields(Vec<(String, Value)>);
+
+impl<'de> Deserialize<'de> for Fields {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct FieldsVisitor;
+
+        impl<'de> Visitor<'de> for FieldsVisitor {
+            type Value = Fields;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+                formatter.write_str("a JSON object")
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Fields, A::Error> {
+                let mut fields = Vec::new();
+                while let Some(field) = map.next_entry()? {
+                    fields.push(field);
+                }
+                Ok(Fields(fields))
+            }
+        }
+
+        deserializer.deserialize_map(FieldsVisitor)
     }
 }
 
@@ -80,26 +114,29 @@ impl Settings {
         };
         // Some Windows editors start a UTF-8 file with a byte order mark.
         let json = content.strip_prefix('\u{feff}').unwrap_or(&content);
-        // Only the position of a parse error is kept: its text could repeat a value.
-        let parsed: Value = serde_json::from_str(json).map_err(|error| SettingsError::Syntax {
-            line: error.line(),
-            column: error.column(),
-        })?;
-        let Value::Object(fields) = parsed else {
-            return Err(SettingsError::NotAnObject);
-        };
+        // Only the position of a parse error is kept: its text could repeat the input.
+        let Fields(fields) =
+            serde_json::from_str(json).map_err(|error| match error.classify() {
+                // Any value is accepted inside the object, so only the outer type can be wrong.
+                Category::Data => SettingsError::NotAnObject,
+                _ => SettingsError::Syntax {
+                    line: error.line(),
+                    column: error.column(),
+                },
+            })?;
 
         let (mut url, mut model, mut thinking) = (None, None, None);
         for (name, value) in &fields {
             match name.as_str() {
-                LLM_URL => url = Some(text(LLM_URL, value)?),
-                LLM_MODEL => model = Some(text(LLM_MODEL, value)?),
+                LLM_URL => once(LLM_URL, &mut url, text(LLM_URL, value)?)?,
+                LLM_MODEL => once(LLM_MODEL, &mut model, text(LLM_MODEL, value)?)?,
                 LLM_THINKING => {
                     let flag = value.as_bool();
-                    thinking =
-                        Some(flag.ok_or_else(|| invalid(LLM_THINKING, "must be true or false"))?);
+                    let flag =
+                        flag.ok_or_else(|| invalid(LLM_THINKING, "must be true or false"))?;
+                    once(LLM_THINKING, &mut thinking, flag)?;
                 }
-                _ => return Err(invalid(name, "is not a known setting")),
+                _ => return Err(SettingsError::UnknownName),
             }
         }
         Self::validated(url, model, thinking)
@@ -151,7 +188,14 @@ impl Settings {
     }
 }
 
-fn text<'a>(field: &str, value: &'a Value) -> Result<&'a str, SettingsError> {
+fn once<T>(field: &'static str, slot: &mut Option<T>, value: T) -> Result<(), SettingsError> {
+    match slot.replace(value) {
+        None => Ok(()),
+        Some(_) => Err(invalid(field, "is given more than once")),
+    }
+}
+
+fn text<'a>(field: &'static str, value: &'a Value) -> Result<&'a str, SettingsError> {
     value.as_str().ok_or_else(|| invalid(field, "must be text"))
 }
 
@@ -198,7 +242,7 @@ fn check_url(url: &str) -> Result<(), &'static str> {
         (loopback, port)
     };
     if let Some(port) = port
-        && (!port.chars().all(|c| c.is_ascii_digit()) || port.parse::<u16>().is_err())
+        && (!port.chars().all(|c| c.is_ascii_digit()) || !matches!(port.parse::<u16>(), Ok(1..)))
     {
         return Err(MALFORMED);
     }

@@ -12,6 +12,8 @@ const SECRET_NAMES: [&str; 4] = [
     "AWS_SECRET_ACCESS_KEY",
     "MANUALS_SOURCE_URL",
 ];
+/// The only names an error may hold.
+const KNOWN_NAMES: [&str; 3] = ["LLM_URL", "LLM_MODEL", "LLM_THINKING"];
 /// An invented value that must never appear in an error.
 const SECRET: &str = "invented-secret-7f3a";
 
@@ -29,16 +31,35 @@ fn load(content: &str) -> Result<Settings, SettingsError> {
     Settings::load(&path)
 }
 
+fn assert_no_secret(error: &SettingsError) {
+    for text in [error.to_string(), format!("{error:?}")] {
+        assert!(!text.contains(SECRET), "{text}");
+    }
+}
+
 fn refused_field(result: Result<Settings, SettingsError>) -> String {
     let error = result.expect_err("the settings must be refused");
+    assert_no_secret(&error);
     let message = error.to_string();
     match error {
         SettingsError::Invalid { field, .. } => {
+            let field = field.to_string();
+            // Without this, a field taken from the input would pass the next check.
+            assert!(KNOWN_NAMES.contains(&field.as_str()), "{field}");
             assert!(message.contains(&field), "{message}");
             field
         }
         other => panic!("expected an invalid field, got {other:?}"),
     }
+}
+
+fn assert_unknown_name(content: &str) {
+    let error = load(content).expect_err("the settings must be refused");
+    assert_no_secret(&error);
+    assert!(
+        matches!(error, SettingsError::UnknownName),
+        "{content}: {error:?}"
+    );
 }
 
 fn assert_defaults(settings: &Settings) {
@@ -114,6 +135,8 @@ fn a_non_loopback_http_address_is_refused() {
         "http://[2001:db8::1]",
         "http://localhost.example.com",
         "http://127.0.0.1.example.com",
+        // IPv4 loopback written as IPv6 is not accepted.
+        "http://[::ffff:127.0.0.1]",
     ] {
         let field = refused_field(Settings::from_map(&map(&[("LLM_URL", url)])));
         assert_eq!(field, "LLM_URL", "{url}");
@@ -150,6 +173,19 @@ fn a_malformed_or_disguised_address_is_refused() {
     ] {
         let field = refused_field(Settings::from_map(&map(&[("LLM_URL", url)])));
         assert_eq!(field, "LLM_URL", "{url:?}");
+    }
+}
+
+#[test]
+fn port_zero_is_refused() {
+    for url in [
+        "https://example.com:0",
+        "https://example.com:00",
+        "http://localhost:0",
+        "http://[::1]:0/v1",
+    ] {
+        let field = refused_field(Settings::from_map(&map(&[("LLM_URL", url)])));
+        assert_eq!(field, "LLM_URL", "{url}");
     }
 }
 
@@ -193,7 +229,32 @@ fn a_file_with_an_invalid_value_names_its_field() {
         (r#"{"LLM_URL": 5}"#, "LLM_URL"),
         (r#"{"LLM_MODEL": null}"#, "LLM_MODEL"),
         (r#"{"LLM_THINKING": "true"}"#, "LLM_THINKING"),
-        (r#"{"LLM_URl": "https://example.com"}"#, "LLM_URl"),
+    ] {
+        assert_eq!(refused_field(load(content)), name, "{content}");
+    }
+}
+
+#[test]
+fn an_unknown_name_is_refused_without_repeating_it() {
+    assert_unknown_name(r#"{"LLM_URl": "https://example.com"}"#);
+    assert_unknown_name(&format!(r#"{{"{SECRET}": "x"}}"#));
+    assert_unknown_name(&format!(r#"{{"LLM_MODEL": "m", "{SECRET}": true}}"#));
+    assert_unknown_name(&format!(r#"{{"{SECRET}": 1, "{SECRET}": 2}}"#));
+}
+
+#[test]
+fn a_name_given_twice_is_refused() {
+    for (content, name) in [
+        (
+            r#"{"LLM_URL": "https://a.example.com", "LLM_URL": "https://b.example.com"}"#,
+            "LLM_URL",
+        ),
+        (r#"{"LLM_MODEL": "a", "LLM_MODEL": "a"}"#, "LLM_MODEL"),
+        (r#"{"LLM_MODEL": "", "LLM_MODEL": "b"}"#, "LLM_MODEL"),
+        (
+            r#"{"LLM_THINKING": true, "LLM_THINK\u0049NG": false}"#,
+            "LLM_THINKING",
+        ),
     ] {
         assert_eq!(refused_field(load(content)), name, "{content}");
     }
@@ -213,8 +274,7 @@ fn a_file_that_is_not_one_json_object_is_refused() {
 #[test]
 fn a_file_never_holds_a_secret() {
     for name in SECRET_NAMES {
-        let content = format!(r#"{{"{name}": "{SECRET}"}}"#);
-        assert_eq!(refused_field(load(&content)), name);
+        assert_unknown_name(&format!(r#"{{"{name}": "{SECRET}"}}"#));
     }
 }
 
@@ -235,11 +295,13 @@ fn no_error_prints_a_secret_value() {
     results.push(load(&format!(r#"{{"LLM_THINKING": "{SECRET}"}}"#)));
     results.push(load(&format!(r#"{{"LLM_MODEL": "{SECRET}" "#)));
     results.push(load(&format!(r#""{SECRET}""#)));
+    // A secret pasted where a name goes.
+    results.push(load(&format!(r#"{{"{SECRET}": "x"}}"#)));
+    results.push(load(&format!(r#"{{"{SECRET}": 1, "{SECRET}": 2}}"#)));
+    results.push(load(&format!(r#"{{"{SECRET}": }}"#)));
+    results.push(load(&format!(r#"["{SECRET}"]"#)));
 
     for result in results {
-        let error = result.expect_err("the settings must be refused");
-        for text in [error.to_string(), format!("{error:?}")] {
-            assert!(!text.contains(SECRET), "{text}");
-        }
+        assert_no_secret(&result.expect_err("the settings must be refused"));
     }
 }

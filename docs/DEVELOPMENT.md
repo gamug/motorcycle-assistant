@@ -86,11 +86,11 @@ Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Progra
 
 | Name | Default | Allowed |
 | :--- | :--- | :--- |
-| `LLM_URL` | `https://api.deepseek.com` | An `https` address, or `http` to this computer (`localhost`, `127.x.x.x`, `[::1]`); no user name, query or fragment |
+| `LLM_URL` | `https://api.deepseek.com` | An `https` address, or `http` to this computer (`localhost`, `127.x.x.x`, `[::1]`); no user name, query, fragment or port 0 |
 | `LLM_MODEL` | `deepseek-flash` | Text without spaces or control characters |
 | `LLM_THINKING` | off | `true` or `false` (in `settings.json`, without quotes) |
 
-An empty value means the default. `settings.json` never holds a key: a name it does not know is refused.
+An empty value means the default. `settings.json` never holds a key: a name it does not know is refused, and so is a name given twice. An error never repeats any text of the input, so it does not show the unknown name.
 
 ## Installer rule
 

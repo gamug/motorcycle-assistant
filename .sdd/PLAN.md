@@ -95,9 +95,9 @@ Each design record (architecture, contracts, risks, verification) and its tasks 
 ### WI-007 — Design the interface with the user
 
 **Parent:** FR-003  
-**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-022, FR-023  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-022, FR-023, FR-024, FR-025, FR-026  
 **Depends on:** WI-006  
-**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01  
+**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** design  
 **Status:** in progress
 
@@ -112,13 +112,14 @@ The design is in Spanish and includes a settings screen where the provider keys 
 Scope
 - Output is limited to `docs/design/`, the `.sdd/SPEC.md` changes that an answer requires, and status updates. No interface code, library, font file or outside service is added.
 - TASK-017 sets up the folder and the stories, TASK-018 holds the session, TASK-019 owns the pages, TASK-020 gets the approvals and closes the Work Item. TASK-018 uses text sketches only; a question that a sketch cannot settle is recorded as open and asked again in TASK-019 with the page.
-- The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023.
-- The safety notice, Catena-X attribution, backup, cost display and follow-up question have no requirement ID. The session decides what the user sees of each; an answer that changes required behavior also updates `.sdd/SPEC.md`.
+- The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023, and `FR-024` to `FR-026` from the design session.
+- The safety notice, Catena-X attribution, cost display and follow-up question have no requirement ID. The session decides what the user sees of each; an answer that changes required behavior also updates `.sdd/SPEC.md`.
 - FR-023 was added after discovery, so no story in `docs/PRODUCT.md` names it. Its story is `US-005`, which TASK-017 writes in `docs/design/ux-stories.md`, as step 1 of the design guide provides for a story found later.
 
 Contracts
 - Pages are static HTML that open from disk without a build step or a network connection. Styles come only from `design.css`; there are no remote fonts, scripts or images.
-- Text in the pages is in Spanish, with `lang="es"`. `ux-stories.md` and `decisions.md` are in English, like the other project documents, and quote Spanish interface text exactly.
+- Pages are drawn in Spanish, with `lang="es"`; `design-choices.html` lists every fixed text in Spanish and English for approval. `ux-stories.md` and `decisions.md` are in English, like the other project documents, and quote Spanish interface text exactly.
+- Every page can be viewed in dark and light mode with a switch made in CSS; `design-choices.html` shows the three text sizes and both spacings.
 - Every screen view has the sections `empty`, `loading`, `error` and `filled`. A state the screen cannot have is named with the reason. Variants such as candidate choice, not found, no internet and index mismatch are drawn inside the state they belong to.
 - `sdd-covers` lists only IDs the page really shows. The template's sample IDs are replaced.
 - Examples use invented brands, models, manuals and values. No real manual text, key or link appears.
@@ -182,6 +183,8 @@ Build the versioned catalog from a draft generated from `brand.json`, review it,
 
 Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and a report. Usage rights of the manuals are confirmed first.
 
+Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs a new ADR that supersedes `adr-007`, and a constitution amendment.
+
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 
 Also delivers: the cost per ingested manual is measured and reported.
@@ -196,6 +199,8 @@ Also delivers: the cost per ingested manual is measured and reported.
 **Status:** pending
 
 Label at least 50 questions with their correct pages and build the harness that measures top-5 accuracy, index size, ingestion time and query latency.
+
+The evaluation set includes some questions in English.
 
 **Exit criteria:** The labelled evaluation set exists and the harness produces its report, tested with fake embeddings. Reports on real models come from WI-012.
 
@@ -221,7 +226,7 @@ Run a small local multilingual model, a larger local one and Titan V2 on the pil
 **Interface work:** none  
 **Status:** pending
 
-Compare 8-bit and binary vectors with full precision, record the model and quantization with the index and refuse mismatches. If no local storage option meets the target, ask the owner before returning to Amazon S3 Vectors.
+Compare 8-bit and binary vectors with full precision, record the model and quantization with the index and refuse mismatches. If no local storage option meets the target, ask the owner before returning to Amazon S3 Vectors. Input from the design session (2026-12-29): the owner prefers the local database over S3 Vectors and asked about distributing vectors as Parquet files per brand, built from a Hugging Face database, that the laptop imports. Open: where those files live (manual text is never published) and the dependency and ADR they need. A Hugging Face copy needs its own ADR.
 
 **Exit criteria:** The owner has chosen the model and quantization that meet at least 90% top-5, or decided on the fallback.
 
@@ -267,9 +272,9 @@ Add the remaining fact types one at a time, each with its own reviewed sample.
 ### WI-017 — Grounded answer pipeline
 
 **Parent:** FR-004  
-**Also covers:** FR-005, FR-006, FR-011, FR-012, FR-019  
+**Also covers:** FR-005, FR-006, FR-007, FR-011, FR-012, FR-019, FR-026  
 **Depends on:** WI-013, WI-016  
-**Acceptance criteria:** AC-FR004-01, AC-FR005-01, AC-FR006-01, AC-FR011-01, AC-FR012-01, AC-FR019-01  
+**Acceptance criteria:** AC-FR004-01, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR019-01, AC-FR026-01  
 **Interface work:** none  
 **Status:** pending
 
@@ -277,45 +282,45 @@ Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and pass
 
 **Exit criteria:** The evaluation set meets the targets and every statement traces to a cited page.
 
-Also delivers: answers are in Spanish, and the cost per question is measured and reported.
+Also delivers: answers are in the chosen language, and the cost per question is measured and reported.
 
-Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first token within 5 s, full answer within 30 s, 95th percentile) are measured.
+Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 
 Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
 
 ### WI-018 — Chat interface and conversations
 
 **Parent:** FR-003  
-**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022, FR-023  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022, FR-023, FR-024, FR-025, FR-026  
 **Depends on:** WI-007, WI-017  
-**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01  
+**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** code  
 **Status:** pending
 
-Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages.
+Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages. The report part of `AC-FR026-01` is met in WI-019. Also checks keyboard-only use, WCAG AA contrast in both modes and 200% zoom.
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
 
-Also delivers: the interface is in Spanish, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
+Also delivers: the interface is in Spanish and English, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
 
 ### WI-019 — Reports, coverage and Windows installer
 
 **Parent:** FR-009  
-**Also covers:** FR-010  
+**Also covers:** FR-010, FR-026  
 **Depends on:** WI-007, WI-018  
-**Acceptance criteria:** AC-FR009-01, AC-FR010-01  
+**Acceptance criteria:** AC-FR009-01, AC-FR010-01, AC-FR026-01  
 **Interface work:** code  
 **Status:** pending
 
-Downloadable report, capability and coverage listing, and the Windows installer.
+Downloadable report, capability and coverage listing, and the Windows installer. Also checks keyboard-only use, WCAG AA contrast in both modes and 200% zoom.
 
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
 
 The installer ships every runtime dependency (`adr-011`): PDFium, Tesseract with Spanish and English data, the local embedding model if one is chosen, the offline WebView2 installer and the Visual C++ runtime. The clean-account check runs with none of them preinstalled and no download during setup.
 
-Also delivers: a database backup (`RSK-009`) and the Catena-X CC-BY-4.0 attribution shown in the app.
+Also delivers: the Catena-X CC-BY-4.0 attribution shown in the app.
 
 Also delivers: user input is never used as a report file name.
 

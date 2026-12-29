@@ -321,6 +321,7 @@ bash scripts/check.sh             # all local gates
 - At most 3 LLM calls per question; no monthly budget is set for the MVP.
 - Usage rights of the manuals and provider terms are confirmed before bulk ingestion.
 - The Catena-X ontologies (CC-BY-4.0) are attributed in the app.
+- Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else.
 
 ## Governance
 
@@ -335,7 +336,7 @@ This constitution supersedes ad-hoc convention when the two conflict.
 - Reviewers cite the conflicting section when rejecting non-compliant work.
 - The rendered constitution records its version, effective date, and governance status from the approved project configuration.
 
-**Version**: 1.0.0  
+**Version**: 1.1.0  
 **Ratified**: 2026-12-29  
 **Last Amended**: 2026-12-29  
 

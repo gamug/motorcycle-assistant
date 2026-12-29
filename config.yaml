@@ -135,8 +135,9 @@ known_constraints:
 - At most 3 LLM calls per question; no monthly budget is set for the MVP.
 - Usage rights of the manuals and provider terms are confirmed before bulk ingestion.
 - The Catena-X ontologies (CC-BY-4.0) are attributed in the app.
+- Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else.
 governance:
-  version: 1.0.0
+  version: 1.1.0
   ratified: '2026-12-29'
   last_amended: '2026-12-29'
   amendment_log_source: .sdd/CHANGELOG.md

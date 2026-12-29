@@ -251,3 +251,24 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: N/A
 - **Traceability**: `FR-014`, `FR-015`
 - **External Docs**: N/A
+
+### `adr-011`: The Installer Ships Every Runtime Dependency
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The mechanic's laptop cannot be assumed to have any native library or runtime the app needs.
+- **Decision**: The Windows installer carries every runtime dependency of the desktop app and the ingestion tool: PDFium, Tesseract with Spanish and English data, the local embedding model if one is chosen, the offline WebView2 installer and the Visual C++ runtime. Setup downloads nothing. The cloud LLM and its keys are not dependencies of this kind.
+- **Consequences (Positive)**: One installer and no manual setup.
+- **Consequences (Trade-offs)**: A much larger installer, and each bundled component needs its licence shipped and its updates released by us. Mitigated by pinning versions and measuring installer size in WI-019.
+- **Traceability**: `FR-013`, WI-019
+

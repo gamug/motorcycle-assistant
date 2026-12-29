@@ -31,7 +31,7 @@ jobs:
           curl -fsSL --connect-timeout 20 --max-time 120 --retry 3 -o "$zip" \
             https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip
           echo "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e  $zip" | sha256sum -c
-          unzip -q "$zip" gitleaks.exe -d "$RUNNER_TEMP/bin"
+          7z x -bso0 -o"$(cygpath -w "$RUNNER_TEMP/bin")" "$(cygpath -w "$zip")" gitleaks.exe
           cygpath -w "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Install locked dependencies

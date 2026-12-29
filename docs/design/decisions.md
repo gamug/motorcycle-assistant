@@ -63,3 +63,6 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 46 | 2026-12-29 | Do buttons show words or icons? | Words with a small icon. | All screens |
 | 47 | 2026-12-29 | Are there accessibility needs? | Keyboard-only use, WCAG AA contrast in both modes, and working at 200% zoom. | All screens |
 | 48 | 2026-12-29 | What do you dislike in the tools already used? | Long wordy answers, too many clicks, small text and clutter, and slow responses. | All screens |
+| 49 | 2026-12-29 | Until a Hugging Face copy exists, is a backup needed? (confirms answer 36; the `adr-007` change it needs is an amendment, not a new ADR) | No. Ingestion is idempotent, resumable and additive, and comes first, tested on one brand and model before the complete set. A lost index and graph are rebuilt from the PDFs. | None |
+| 50 | 2026-12-29 | Which screens does the app have, and where does the cited page open? | Three screens: Chat, Ajustes and Manual. The cited page opens on its own full-width screen with a button back to the chat. | All screens |
+| 51 | 2026-12-29 | What does the 5-second first-text target measure, now that answers appear in checked parts? | The first checked part of the answer on screen. | Chat |

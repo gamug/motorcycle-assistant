@@ -95,17 +95,50 @@ Each design record (architecture, contracts, risks, verification) and its tasks 
 ### WI-007 — Design the interface with the user
 
 **Parent:** FR-003  
-**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-022  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-022, FR-023  
 **Depends on:** WI-006  
-**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01  
+**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01  
 **Interface work:** design  
-**Status:** pending
+**Status:** in progress
 
 Design the screens with the user in `docs/design/`: collect the UX stories, hold the design session, build the pages, and get the user's approval. This Work Item writes no interface code.
 
 **Exit criteria:** Every requirement it covers has a screen view, and the user has approved every page in `docs/design/decisions.md`.
 
 The design is in Spanish and includes a settings screen where the provider keys are entered.
+
+**Design record**
+
+Scope
+- Output is limited to `docs/design/`, the `.sdd/SPEC.md` changes that an answer requires, and status updates. No interface code, library, font file or outside service is added.
+- TASK-017 sets up the folder and the stories, TASK-018 holds the session, TASK-019 owns the pages, TASK-020 gets the approvals and closes the Work Item. TASK-018 makes a draft page only when a text sketch cannot settle a question.
+- The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023.
+- The safety notice, Catena-X attribution, backup, cost display and follow-up question have no requirement ID. The session decides what the user sees of each; an answer that changes required behavior also updates `.sdd/SPEC.md`.
+
+Contracts
+- Pages are static HTML that open from disk without a build step or a network connection. Styles come only from `design.css`; there are no remote fonts, scripts or images.
+- Text in the pages is in Spanish, with `lang="es"`. `ux-stories.md` and `decisions.md` are in English, like the other project documents, and quote Spanish interface text exactly.
+- Every screen view has the sections `empty`, `loading`, `error` and `filled`. A state the screen cannot have is named with the reason. Variants such as candidate choice, not found, no internet and index mismatch are drawn inside the state they belong to.
+- `sdd-covers` lists only IDs the page really shows. The template's sample IDs are replaced.
+- Examples use invented brands, models, manuals and values. No real manual text, key or link appears.
+- `decisions.md` has one dated row per answer and one approval row per page, `pending` until the user approves that page.
+- WI-018 and WI-019 implement the approved pages; what a page shows is not changed to suit the code without the user's approval.
+
+Risks
+- An agent fills a gap with a plausible default. Mitigation: every visible element traces to a recorded answer or a requirement; review treats one that does not as a blocker.
+- A page shows something that needs a library, a schema change or a new outside call. Mitigation: the question says so before the user answers, and the change follows Architecture decisions in its own Work Item.
+- The session is long and may be interrupted. Mitigation: each answer is written before the next question, so the session resumes at the first unanswered one.
+- A page changes after approval. Mitigation: its row goes back to `pending` in the same pull request, including pages changed through `design.css`.
+- Placeholders or template sample data remain. Mitigation: the search under Verification.
+
+Verification
+- `python scripts/validate_sdd.py design` and `python scripts/validate_sdd.py tracking` pass in every pull request. The design check requires full coverage only once this Work Item is `done`, so TASK-020 runs it with that status.
+- Review confirms what the script does not check: every `US-nnn` exists in `docs/PRODUCT.md` or `ux-stories.md`; every page has a row; every approval matches an answer by the user; no approved page changed afterwards; and, from TASK-019 on, no `[...]` placeholder remains in `docs/design/`.
+- The reviewer checks that every page is reachable from `index.html`, that every link and state anchor resolves, and that no page has a remote reference.
+- Mutation checks do not apply, because the Work Item has no code or tests.
+
+Rollout and rollback
+- Nothing ships to users. A pull request is rolled back by reverting it; reverting an approved page also returns its row to `pending`.
 
 ### WI-008 — Workspace, configuration, storage interfaces and library spikes
 
@@ -250,9 +283,9 @@ Open question for the owner, to settle in the planning pull request: does the so
 ### WI-018 — Chat interface and conversations
 
 **Parent:** FR-003  
-**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022, FR-023  
 **Depends on:** WI-007, WI-017  
-**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR022-01  
+**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01  
 **Interface work:** code  
 **Status:** pending
 

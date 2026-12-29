@@ -24,33 +24,41 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - [ ] **Done**
 - **Work Item:** WI-007
 - **Depends on:** TASK-016
-- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01
-- **Action:** Set up `docs/design/` and write `ux-stories.md` as step 1 of `$SKILL_DIR/references/07-ux-ui-design.md` describes, never copying over an existing file.
+- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
+- **Action:** Set up `docs/design/` and write `ux-stories.md` as step 1 of `$SKILL_DIR/references/07-ux-ui-design.md` describes, never copying over an existing file. Add story `US-005` (enter the provider keys) for FR-023. Leave no placeholder in `ux-stories.md`. Replace the template's sample rows in `decisions.md`: keep `pending` rows only for `index.html` and `design-choices.html`. Placeholders in the copied pages stay until TASK-019.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; turns approved stories into flows and failure cases without inventing behavior
+- **Trivial:** no; creates several files
 
 ### TASK-018 — Hold the design session
 
 - [ ] **Done**
 - **Work Item:** WI-007
 - **Depends on:** TASK-017
-- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01
-- **Action:** Ask the user about every item in step 2 of the guide, one decision at a time, and record each answer in `docs/design/decisions.md`. Draft pages made during the session may be part of this pull request, with `pending` rows.
+- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
+- **Action:** Ask the user about every item in step 2 of the guide, one decision at a time, and record each answer in `docs/design/decisions.md`. Use text sketches. Add a draft page, with a `pending` row, only when a sketch cannot settle a question; a `medium` Developer makes it.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** cheap; the Coordinator records the answers and the Developer only applies given wording to `SPEC.md` and updates the status
+- **Trivial:** no; the task consists of new decisions
 
 ### TASK-019 — Build the pages
 
 - [ ] **Done**
 - **Work Item:** WI-007
 - **Depends on:** TASK-018
-- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01
-- **Action:** Build every new or changed page as step 3 of the guide describes, each with a `pending` row in `docs/design/decisions.md`. Ask the user about anything the answers do not settle.
+- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
+- **Action:** Build every new or changed page as step 3 of the guide describes, each with a `pending` row in `docs/design/decisions.md`. Ask the user about anything the answers do not settle. This task owns every page, including any draft from TASK-018.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; builds several linked pages from recorded answers
+- **Trivial:** no; creates several files
 
 ### TASK-020 — Get the user's approval
 
 - [ ] **Done**
 - **Work Item:** WI-007
 - **Depends on:** TASK-019
-- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01
-- **Action:** Present the pages, change what the user rejects, and record the approval of every page as step 4 of the guide describes. This task is not done while any row in `docs/design/decisions.md` is `pending`.
+- **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
+- **Action:** Present the pages, change what the user rejects, and record the approval of every page as step 4 of the guide describes. This task is not done while any row in `docs/design/decisions.md` is `pending`. Close WI-007 in the same pull request, with `validate_sdd.py design` passing at status `done`.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; changes rejected pages and closes the Work Item
+- **Trivial:** no; needs the user's approval and may change several files

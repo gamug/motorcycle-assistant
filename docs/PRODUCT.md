@@ -115,6 +115,7 @@
 | `FR-020` | Ubiquitous | The system shall access stored data only through a provider-independent interface, so the database provider can be chosen or replaced without changing domain logic. | Must Have | `UC-001`, `UC-003` |
 | `FR-021` | Ubiquitous | The system shall select the embedding model and vector quantization by configuration and record both with the stored vectors. | Must Have | `UC-001`, `UC-003` |
 | `FR-022` | Unwanted | IF the stored vectors were made with a different embedding model or quantization than the configured one, THEN the system shall refuse to search them and report the mismatch. | Must Have | `UC-001`, `UC-003` |
+| `FR-023` | Ubiquitous | The system shall let the mechanic enter the provider keys in the app and shall store them in Windows Credential Manager. | Must Have | `UC-001` |
 
 - **MVP Won't Have**: Mobile app, photo or voice input, fine-tuning, appointments or billing, web search for technical content, customer-facing access, user accounts, Linux installers, fully offline answers.
 
@@ -400,7 +401,7 @@ Rust, Tauri, Svelte and TypeScript are the owner's decisions. Check each library
 - **Coding agent**: Claude Code, `CLAUDE.md`, tracked, referencing `.sdd/constitution.md` and `.sdd/SPEC.md`.
 - **Agent limits**: Ask before adding services or heavy dependencies, changing the database schema or provider, or running paid bulk ingestion.
 - **Naming**: "Ecta" (assistant), "manual", "passage", "catalog", "brand", "model", "knowledge graph".
-- **Governance**: Constitution `1.0.0`, ratified on approval, changes in `.sdd/CHANGELOG.md`.
+- **Governance**: Constitution `1.1.0`, ratified on approval, changes in `.sdd/CHANGELOG.md`.
 
 ---
 
@@ -464,7 +465,7 @@ The Python code is not reused; port the ideas into Rust. Catalog data in `brand.
 - **Approved by**: gamug
 - **First approved on**: 2026-12-29
 - **Approved on**: 2026-12-29
-- **Approved content**: sha256:93a413f5b6cafaaa476c159dffd726020d94b6fe304787a08e387a83e7284006
+- **Approved content**: sha256:e92edbb5f0bba821436cb7b195d7597d673803f8fcfff6e9720c8d77cc67efb6
 
 ## Configuration Decisions
 

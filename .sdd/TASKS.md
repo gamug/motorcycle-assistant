@@ -2,7 +2,7 @@
 
 Task register for the hierarchy `FR-001 > WI > Task` defined in [`PLAN.md`](./PLAN.md). Every task has exactly one parent Work Item.
 
-**Completed Work Items:** WI-001, WI-002, WI-003, WI-004, WI-005
+**Completed Work Items:** WI-001, WI-002, WI-003, WI-004, WI-005, WI-006
 
 `$SKILL_DIR` is the directory containing the `sdd-init` skill's `SKILL.md` (see "Running the tooling" there); commands run from the project root.
 
@@ -14,26 +14,6 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Tier:** cheap, medium, or strong (`medium` when Trivial is yes); one-line reason
 - **Trivial:** yes or no; one-line reason
 ```
-
-## WI-006 — Automate environment reproduction
-
-- [ ] **Done** (checked only when every task below is checked)
-
-### TASK-015 — Create initialization automation
-
-- [ ] **Done**
-- **Work Item:** WI-006
-- **Depends on:** TASK-014
-- **Acceptance criteria:** AC-FR001-06
-- **Action:** Create `scripts/init.sh` or the approved equivalent to reproduce the environment from a clean checkout. Create `scripts/check.sh`, run by both the pre-commit and pre-push hooks and including the secret scan. Run the configured dependency install before the gates in CI. Configure the project's pre-commit hook (the configured `quality.commit_hook`, which also enforces the commit convention) and its CI workflow with the project's own quality gates. Copy `$SKILL_DIR/scripts/validate_sdd.py` to `scripts/validate_sdd.py` unchanged and run `python scripts/validate_sdd.py tracking` and `python scripts/validate_sdd.py design` as CI steps, on pull requests and on pushes to the integration branch. Install both in every project: `design` checks nothing until `.sdd/constitution.md` has an "Interface design" section. It needs only Python 3.10 or later: a CI job that runs it sets up Python 3.10 or later if it does not already have it. The discovery and configuration validators serve initialization only; they are run during WI-001 to WI-003 and are not part of the project's hook or CI. If this task adds a long process, it also creates the shared progress helper the constitution describes; otherwise it creates none.
-
-### TASK-016 — Verify reproducibility and document recovery
-
-- [ ] **Done**
-- **Work Item:** WI-006
-- **Depends on:** TASK-015
-- **Acceptance criteria:** AC-FR001-06
-- **Action:** Re-run initialization, verify actionable failures, and document the recovery/reproduction procedure for contributors.
 
 ## WI-007 — Design the interface with the user
 

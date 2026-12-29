@@ -15,6 +15,15 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 `PRs` may be `none` only for `FR-001` Work Items. Open the last pull request first, then add its number here in a follow-up commit. `validate_sdd.py tracking` fails on the commit before the number is added; only the head of the pull request has to pass. A closed Work Item is not reopened: further work gets a new one.
 
+## WI-006 — Automate environment reproduction
+
+- **FR:** FR-001
+- **Tasks:** TASK-015, TASK-016
+- **Acceptance criteria:** AC-FR001-06
+- **PRs:** none
+- **Completed:** 2026-12-29
+- **Evidence:** `scripts/init.sh` ran twice and reported a missing Tesseract with exit 1; six commit messages accepted or rejected as expected; `bash scripts/check.sh` passes with the Cargo and npm gates skipped. Procedure in `docs/DEVELOPMENT.md`.
+
 ## WI-005 — Set up the system environment
 
 - **FR:** FR-001

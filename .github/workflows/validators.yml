@@ -1,0 +1,59 @@
+name: validators
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  validators:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install gitleaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/gitleaks.zip"
+          curl -fsSL --connect-timeout 20 --max-time 120 --retry 3 -o "$zip" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip
+          echo "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e  $zip" | sha256sum -c
+          7z x -bso0 -o"$(cygpath -w "$RUNNER_TEMP/bin")" "$(cygpath -w "$zip")" gitleaks.exe
+          cygpath -w "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Install locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f Cargo.toml ]; then
+            cargo fetch --locked
+            zip="$RUNNER_TEMP/cargo-audit.zip"
+            curl -fsSL --connect-timeout 20 --max-time 120 --retry 3 -o "$zip" \
+              https://github.com/rustsec/rustsec/releases/download/cargo-audit%2Fv0.23.0/cargo-audit-x86_64-pc-windows-msvc-v0.23.0.zip
+            echo "aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4  $zip" | sha256sum -c
+            7z e -bso0 -o"$(cygpath -w "$RUNNER_TEMP/bin")" "$(cygpath -w "$zip")" cargo-audit.exe -r
+          else
+            echo "SKIPPED (no Cargo.toml yet): cargo fetch, cargo-audit download"
+          fi
+          if [ -f app/package.json ]; then
+            npm --prefix app ci
+          else
+            echo "SKIPPED (no app/package.json yet): npm ci"
+          fi
+
+      - name: Quality gates
+        shell: bash
+        run: bash scripts/check.sh --ci

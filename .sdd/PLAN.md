@@ -80,7 +80,7 @@ Set up the development environment using the approach selected in `docs/PRODUCT.
 **Parent:** FR-001  
 **Depends on:** WI-005  
 **Acceptance criteria:** AC-FR001-06  
-**Status:** pending
+**Status:** done
 
 Create the automation needed to reproduce the environment setup from a clean checkout. Prefer `scripts/init.sh` when compatible with the approved environment; otherwise use the project-appropriate equivalent and document why. Configure the fork's pre-commit hook and `.github/workflows/validators.yml` with the project's own quality gates. Copy `validate_sdd.py` from the skill to `scripts/` unchanged and run `python scripts/validate_sdd.py tracking` and `python scripts/validate_sdd.py design` in CI, on pull requests and on pushes to the integration branch. The discovery and configuration validators serve initialization only and are not part of them.
 

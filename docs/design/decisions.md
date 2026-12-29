@@ -67,3 +67,7 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 50 | 2026-12-29 | Which screens does the app have, and where does the cited page open? | Three screens: Chat, Ajustes and Manual. The cited page opens on its own full-width screen with a button back to the chat. | All screens |
 | 51 | 2026-12-29 | What does the 5-second first-text target measure, now that answers appear in checked parts? | The first checked part of the answer on screen. | Chat |
 | 52 | 2026-12-29 | Approval of the changed `docs/PRODUCT.md` and of the `adr-007` amendment | Both approved by gamug, including `FR-024` to `FR-026` as Should Have. | None |
+| 53 | 2026-12-29 | Open for TASK-019: the four states of each screen | Open; asked with the pages. | All screens |
+| 54 | 2026-12-29 | Open for TASK-019: what shows when a cited manual PDF is missing | Open; asked with the page. | Manual |
+| 55 | 2026-12-29 | Open for TASK-019: what happens when a key is saved while the provider does not answer | Open; asked with the page. | Settings |
+| 56 | 2026-12-29 | Open for TASK-019: the Spanish wording of steps and messages, and the English fixed texts, including the safety notice | Open; approved with the pages. | All screens |

@@ -36,3 +36,30 @@ One row for every answer, oldest first. A changed answer gets a new row that nam
 | 19 | 2026-12-29 | What does the mechanic see when a part of an answer fails the citation check? | The part is left out and a line warns that something was omitted. | Chat |
 | 20 | 2026-12-29 | How are errors shown? | Each cause has its own message and next step: "Reintentar" where retrying helps, "Ir a Ajustes" for key problems. The causes to tell apart are at least no internet, key missing, key rejected and service not answering. | Chat |
 | 21 | 2026-12-29 | What is the mechanic told when the manual index cannot be searched? | To contact the project owner, who alone loads manuals. Ingestion is done by scripts that are not available in the running app; to add a manual, mechanics give the owner the new PDF. | Chat |
+| 22 | 2026-12-29 | In which format is the downloadable report? | HTML, which opens in a browser and can be printed or saved as PDF from there. | Chat |
+| 23 | 2026-12-29 | How does the mechanic download the report, and where does it go? | A button under each complete answer opens the Windows save window; the file name comes from the date and the catalog motorcycle; a line then confirms it was saved. | Chat |
+| 24 | 2026-12-29 | What does the mechanic see when the report cannot be saved? | What failed, and a button to save it in another place. | Chat |
+| 25 | 2026-12-29 | Do answers carry a safety notice, and where? | Yes: one line under every technical answer and in the report: "Verifique los valores en el manual antes de intervenir la motocicleta." | Chat |
+| 26 | 2026-12-29 | What does an empty new chat show, and how is coverage presented? | The empty chat says what Ecta does and lists the covered motorcycles by brand; asking what it covers gives the same list as a reply. | Chat |
+| 27 | 2026-12-29 | What does the chat show before any manual is loaded? | That no manuals are loaded yet and to contact the project owner; the question box is turned off. | Chat |
+| 28 | 2026-12-29 | Which keys does Ajustes ask for, and is a saved key shown? | One key, for the AI model (a second only if a cloud embedding service is chosen later). A saved key is never shown; Ajustes says that one is saved and lets it be replaced or removed. | Settings |
+| 29 | 2026-12-29 | Is a key checked when it is saved? | Yes, with one small test call. A rejected key is not saved and the screen says so; with no internet it is saved and marked as not checked. | Settings |
+| 30 | 2026-12-29 | What does Ajustes show when the key cannot be saved? | That it was not saved and why, keeping what was typed, with "Reintentar". | Settings |
+| 31 | 2026-12-29 | Where does the app show the Catena-X CC-BY-4.0 attribution? | In an "Acerca de" section of Ajustes. | Settings |
+| 32 | 2026-12-29 | Which languages and colour modes does the app offer? (raised by the user) | Spanish and English, Spanish by default; light and dark mode. No requirement covers English yet. | All screens |
+| 33 | 2026-12-29 | What changes when the mechanic chooses English? | Screens, messages, answers and reports are in English; a cited passage stays in the language of the manual. This changes `docs/PRODUCT.md` and `.sdd/SPEC.md`, which the user re-approves. | All screens |
+| 34 | 2026-12-29 | Where are the language and colour mode changed? | In Ajustes; the choice is remembered. | Settings |
+| 35 | 2026-12-29 | Which colour mode does the app start with? | Dark. | All screens |
+| 36 | 2026-12-29 | Is there a database backup? | No. The index and graph can be rebuilt from the owner's Hugging Face copy, which must be private because it holds manual text, and conversations may be lost. This drops the backup in `.sdd/PLAN.md` and `adr-007`, so a new ADR is needed for the user to approve; a Hugging Face copy needs its own ADR too. | None |
+| 37 | 2026-12-29 | Does the mechanic see the cost per question? | No. It is logged for the owner. | None |
+| 38 | 2026-12-29 | Which name does the app show? | "Ecta". | All screens |
+| 39 | 2026-12-29 | Which Spanish does the app use? | Neutral Spanish, avoiding local words as far as possible. | All screens |
+| 40 | 2026-12-29 | How does Ecta address the mechanic? | It mimics the mechanic's own style, tú or usted. | Chat |
+| 41 | 2026-12-29 | Which form do fixed screen texts and replies to a neutral question use? | Usted. | All screens |
+| 42 | 2026-12-29 | Which main colour does the app use? | Blue, with red kept for errors and warnings. | All screens |
+| 43 | 2026-12-29 | Which font and text size? | Segoe UI, 18 px by default, with a setting in Ajustes to change the size. | All screens, Settings |
+| 44 | 2026-12-29 | Which text sizes does Ajustes offer? | Normal (16 px), Grande (18 px, default) and Muy grande (22 px). | Settings |
+| 45 | 2026-12-29 | How spaced is the screen? | Comfortable by default, with a setting in Ajustes to choose compact. | All screens, Settings |
+| 46 | 2026-12-29 | Do buttons show words or icons? | Words with a small icon. | All screens |
+| 47 | 2026-12-29 | Are there accessibility needs? | Keyboard-only use, WCAG AA contrast in both modes, and working at 200% zoom. | All screens |
+| 48 | 2026-12-29 | What do you dislike in the tools already used? | Long wordy answers, too many clicks, small text and clutter, and slow responses. | All screens |

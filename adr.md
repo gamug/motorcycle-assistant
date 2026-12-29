@@ -171,11 +171,12 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Considered Options**: N/A
 - **Decision**: The app, database, index and ingestion tool run on one Windows laptop, with no backend. The LLM is a cloud service. Provider keys are held in Windows Credential Manager, never in the installer or in Git.
 - **Consequences (Positive)**: No hosting cost or server to maintain, and manuals stay on the laptop except for the data listed in `adr-009`.
-- **Consequences (Trade-offs)**: Answers need internet access, one disk holds all data, and keys live on the laptop. Mitigated by clear offline errors, a backup copy of the database and keys restricted to the models used.
+- **Consequences (Trade-offs)**: Answers need internet access, one disk holds all data, and keys live on the laptop. Mitigated by clear offline errors, an index and graph that can be rebuilt from the manuals and keys restricted to the models used.
 - **Mitigation**: N/A
 - **Rejected Options**: N/A
 - **Traceability**: `FR-012`, `FR-020`, `UC-001`
 - **External Docs**: N/A
+- **Amendment (2026-12-29)**: the database backup is dropped, because the index and graph can be rebuilt and losing conversations is accepted; approved by gamug
 
 ### `adr-008`: Choose the Embedding Model and Quantization by Measurement
 

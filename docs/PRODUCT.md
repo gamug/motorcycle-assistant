@@ -11,15 +11,15 @@
 ## 1. Executive Summary & Vision
 
 - **Problem Statement**: A motorcycle repair shop needs technical answers from about 20 GB of PDF manuals in many brands and models. Searching them by hand is slow. The current prototype is fragile: it can cite model-invented content, hides errors, shares state between users and loses scanned manuals.
-- **Vision**: A Spanish-language desktop chat assistant that helps a mechanic solve any motorcycle repair or maintenance question. It identifies the motorcycle, retrieves facts from a mechanical knowledge graph and the supporting manual passages, and answers only from them, with file and page citations and a downloadable report.
+- **Vision**: A desktop chat assistant, in Spanish by default and in English on request, that helps a mechanic solve any motorcycle repair or maintenance question. It identifies the motorcycle, retrieves facts from a mechanical knowledge graph and the supporting manual passages, and answers only from them, with file and page citations and a downloadable report.
 - **Success Metrics**:
   - At least 95% correct brand-model resolution on a labelled set of 100 questions.
   - At least 90% of an evaluation set of 50 questions retrieves the correct page in the top 5.
   - 100% of technical statements trace to a cited manual page.
-  - First streamed token within 5 s and full answer within 30 s (95th percentile).
+  - First checked part of the answer within 5 s and full answer within 30 s (95th percentile).
 - **Personas**:
   - Mechanic (primary and only end user): needs torque values, clearances, procedures, fault codes and diagnostics quickly; pain is searching long manuals.
-  - Administrator (the person who maintains the laptop): loads and updates manuals; pain is not knowing which files failed.
+  - Administrator (the project owner, who maintains the laptop): loads and updates manuals; pain is not knowing which files failed.
 - **User interface**: desktop app
 
 ---
@@ -39,14 +39,15 @@
 2. The system resolves it to a canonical catalog entry.
 3. The system rewrites the question into technical search queries.
 4. The system queries the knowledge graph and retrieves passages, both filtered to that motorcycle.
-5. The system streams an answer in Spanish with file and page citations.
+5. The system shows an answer in the chosen language, in checked parts, with file and page citations.
 6. The system offers the answer as a downloadable report.
 
 #### Alternate Flow `UC-001-ALT1`: Follow-up Question
-1. At step 1, if the mechanic omits the motorcycle, the system reuses the one from the same conversation.
+1. At step 1, if the mechanic omits the motorcycle, the system reuses the one in use in the same conversation, until the mechanic names another.
 
 #### Exception Flow `UC-001-EX1`: Ambiguous or Unknown Motorcycle
 1. At step 2, if no single match is confident, the system shows candidates and asks the mechanic to choose.
+2. If none of the candidates is right, or there is none, the system says it has no manual for that motorcycle and lists the covered ones.
 
 #### Exception Flow `UC-001-EX2`: No Relevant Passage
 1. At step 4, if nothing passes the relevance threshold, the system says the manuals do not cover it and gives no technical values.
@@ -99,7 +100,7 @@
 | `FR-004` | Event-Driven | WHEN a motorcycle is resolved, the system shall retrieve passages only from its manuals and from general course material. | Must Have | `UC-001` |
 | `FR-005` | Ubiquitous | The system shall base every technical statement on retrieved manual text and cite its file and page. | Must Have | `UC-001` |
 | `FR-006` | Unwanted | IF no passage passes the relevance threshold, THEN the system shall state that the information was not found. | Must Have | `UC-001` |
-| `FR-007` | State-Driven | WHILE an answer is being produced, the system shall stream it and show the current step. | Should Have | `UC-001` |
+| `FR-007` | State-Driven | WHILE an answer is being produced, the system shall show it in parts, each only after its citations are validated, show the current step, and let the mechanic stop it. | Should Have | `UC-001` |
 | `FR-008` | State-Driven | WHILE a conversation is open, the system shall keep its context isolated from other conversations. | Must Have | `UC-001` |
 | `FR-009` | Event-Driven | WHEN an answer is completed, the system shall offer it as a downloadable report. | Should Have | `UC-001` |
 | `FR-010` | Event-Driven | WHEN a user greets or asks about coverage, the system shall list capabilities and available motorcycles. | Should Have | `UC-002` |
@@ -115,7 +116,10 @@
 | `FR-020` | Ubiquitous | The system shall access stored data only through a provider-independent interface, so the database provider can be chosen or replaced without changing domain logic. | Must Have | `UC-001`, `UC-003` |
 | `FR-021` | Ubiquitous | The system shall select the embedding model and vector quantization by configuration and record both with the stored vectors. | Must Have | `UC-001`, `UC-003` |
 | `FR-022` | Unwanted | IF the stored vectors were made with a different embedding model or quantization than the configured one, THEN the system shall refuse to search them and report the mismatch. | Must Have | `UC-001`, `UC-003` |
-| `FR-023` | Ubiquitous | The system shall let the mechanic enter the provider keys in the app and shall store them in Windows Credential Manager. | Must Have | `UC-001` |
+| `FR-023` | Ubiquitous | The system shall let the user enter, replace and remove the provider key in the app, check it when it is saved, and store it in Windows Credential Manager. | Must Have | `UC-001` |
+| `FR-024` | Ubiquitous | The system shall keep conversations after the app closes, until the mechanic deletes them. | Should Have | `UC-001` |
+| `FR-025` | Event-Driven | WHEN the mechanic chooses to open a citation's page, the system shall show the cited manual at that page inside the app. | Should Have | `UC-001` |
+| `FR-026` | Ubiquitous | The system shall let the mechanic choose the language (Spanish or English), light or dark mode, text size and spacing, and shall remember the choice. | Should Have | `UC-001`, `UC-002` |
 
 - **MVP Won't Have**: Mobile app, photo or voice input, fine-tuning, appointments or billing, web search for technical content, customer-facing access, user accounts, Linux installers, fully offline answers.
 
@@ -128,20 +132,22 @@
 - **Resource economy**: Index size on disk, ingestion time and query latency are measured on the laptop before the embedding model and quantization are chosen.
 - **Portability**: Windows 11 for the MVP; code keeps paths portable so Linux can be added later.
 - **Maintainability**: Typed code, hermetic tests, no network calls at import time.
+- **Accessibility**: Usable with the keyboard alone, WCAG AA contrast in light and dark mode, and usable at 200% zoom.
+- **Language and tone**: Neutral Spanish; fixed texts use "usted", and answers follow the mechanic's own "tú" or "usted"; answers are short and give the value or steps first.
 
 ### User Story `US-001`: Get a Cited Answer
 
 - **Card**: As a mechanic, I want an answer from my motorcycle's manual with page references, so that I can trust and check it.
 - **Priority**: Must Have
-- **Traceability**: `FR-002`, `FR-004`, `FR-005`, `FR-007`, `FR-008`, `FR-019`
-- **Interface**: `FR-005`, `FR-007`, `FR-008`
+- **Traceability**: `FR-002`, `FR-004`, `FR-005`, `FR-007`, `FR-008`, `FR-019`, `FR-024`, `FR-025`
+- **Interface**: `FR-005`, `FR-007`, `FR-008`, `FR-024`, `FR-025`
 
 #### Acceptance Criteria (Given-When-Then)
 ```gherkin
 SCENARIO: Cited answer
   GIVEN the Bajaj NS200 manual is indexed
   WHEN the mechanic asks for the NS200 valve clearance
-  THEN the answer is streamed in Spanish
+  THEN the answer is shown in checked parts, in the chosen language
   AND each value cites a file and page
 
 SCENARIO: Isolated conversations
@@ -375,7 +381,7 @@ Rust, Tauri, Svelte and TypeScript are the owner's decisions. Check each library
 | `RSK-006` | Automatic extraction produces wrong graph facts. | High (3) | High (3) | **9** | Schema validation, source link per fact, reviewed sample before release. |
 | `RSK-007` | The automotive manufacturing ontology fits motorcycle repair poorly. | Medium (2) | High (3) | **6** | Pilot on one model; keep a small mapped subset and extend it. |
 | `RSK-008` | No local embedding model and quantization meets the retrieval target on the laptop. | Medium (2) | Medium (2) | **4** | Evaluate early; fall back to Titan or S3 Vectors with the owner's approval. |
-| `RSK-009` | Provider keys or data on the laptop are exposed or lost. | High (3) | Low (1) | **3** | Keys in Windows Credential Manager with restricted permissions; database backup. |
+| `RSK-009` | Provider keys or data on the laptop are exposed or lost. | High (3) | Low (1) | **3** | Keys in Windows Credential Manager with restricted permissions; index and graph rebuilt from the manuals; loss of conversations accepted. |
 | `RSK-010` | Rust libraries for PDF, OCR, local embeddings or LLM streaming fall short. | Medium (2) | Medium (2) | **4** | Spike them in the first sprint. |
 | `RSK-011` | Covering every kind of repair question at once dilutes extraction quality. | Medium (2) | High (3) | **6** | Passages answer any question; validate the graph one fact type at a time, starting with specifications. |
 
@@ -465,7 +471,7 @@ The Python code is not reused; port the ideas into Rust. Catalog data in `brand.
 - **Approved by**: gamug
 - **First approved on**: 2026-12-29
 - **Approved on**: 2026-12-29
-- **Approved content**: sha256:e92edbb5f0bba821436cb7b195d7597d673803f8fcfff6e9720c8d77cc67efb6
+- **Approved content**: sha256:9ffadcd6712a4c6cd66ebec6a55be3dc38a7e3effd74aeff7506937a7b038f6c
 
 ## Configuration Decisions
 

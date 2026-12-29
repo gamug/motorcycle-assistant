@@ -145,6 +145,15 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN the system lists the candidates and waits for a choice
   ```
 
+- **AC-FR003-02:**
+
+  ```gherkin
+  SCENARIO: No candidate fits
+    GIVEN no candidate, or none the mechanic accepts
+    WHEN the mechanic asks about that motorcycle
+    THEN the system says it has no manual for it, gives no technical values and lists the covered motorcycles
+  ```
+
 ### FR-004 — Retrieve only the motorcycle's passages
 
 **Interface:** no
@@ -179,6 +188,24 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN each technical statement cites a file and page among the retrieved passages
   ```
 
+- **AC-FR005-02:**
+
+  ```gherkin
+  SCENARIO: Citation fails its check
+    GIVEN an answer with a part whose citation does not pass validation
+    WHEN the answer is shown
+    THEN that part is left out and a line warns that something was omitted
+  ```
+
+- **AC-FR005-03:**
+
+  ```gherkin
+  SCENARIO: Page read with OCR
+    GIVEN a citation to a page read with OCR
+    WHEN the answer is shown
+    THEN the citation is marked with a note to check the value on the page
+  ```
+
 ### FR-006 — Say when the information is not found
 
 **Interface:** yes
@@ -196,11 +223,11 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN the system says it was not found and gives no technical values
   ```
 
-### FR-007 — Stream the answer and show the step
+### FR-007 — Show the answer in checked parts
 
 **Interface:** yes
 
-WHILE an answer is being produced, the system shall stream it and show the current step.
+WHILE an answer is being produced, the system shall show it in parts, each only after its citations are validated, show the current step, and let the mechanic stop it.
 
 Priority: Should Have. Traceability: `UC-001`.
 
@@ -210,7 +237,16 @@ Priority: Should Have. Traceability: `UC-001`.
   SCENARIO: Streaming
     GIVEN a question in progress
     WHEN the answer is being produced
-    THEN it appears progressively with the current step
+    THEN it appears progressively with the current step, each part only after its citations are validated
+  ```
+
+- **AC-FR007-02:**
+
+  ```gherkin
+  SCENARIO: Answer cut off
+    GIVEN an answer being produced
+    WHEN the mechanic stops it or a failure interrupts it
+    THEN the parts already shown are removed and the reason is shown
   ```
 
 ### FR-008 — Isolate conversations
@@ -244,7 +280,7 @@ Priority: Should Have. Traceability: `UC-001`.
   SCENARIO: Report
     GIVEN a completed answer
     WHEN the mechanic downloads it
-    THEN the report holds the answer and its citations
+    THEN the report is an HTML file with the answer, its citations and the safety notice
   ```
 
 ### FR-010 — Show capabilities and coverage
@@ -296,6 +332,15 @@ Priority: Must Have. Traceability: `UC-001`.
     GIVEN an external service that keeps failing, or no internet
     WHEN the mechanic asks a question
     THEN the cause is logged and the message says what happened
+  ```
+
+- **AC-FR012-02:**
+
+  ```gherkin
+  SCENARIO: Cause and next step
+    GIVEN no internet, a missing key, a rejected key or a service that does not answer
+    WHEN the mechanic asks a question
+    THEN the message names that cause and offers its next step
   ```
 
 ### FR-013 — Extract text per page with OCR
@@ -481,7 +526,7 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
 
 **Interface:** yes
 
-The system shall let the mechanic enter the provider keys in the app and shall store them in Windows Credential Manager.
+The system shall let the user enter, replace and remove the provider key in the app, check it when it is saved, and store it in Windows Credential Manager.
 
 Priority: Must Have. Traceability: `UC-001`.
 
@@ -494,18 +539,116 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN it is stored in Windows Credential Manager
   ```
 
+- **AC-FR023-02:**
+
+  ```gherkin
+  SCENARIO: Key rejected
+    GIVEN a key the provider rejects
+    WHEN the user saves it
+    THEN it is not stored and the screen says so
+  ```
+
+- **AC-FR023-03:**
+
+  ```gherkin
+  SCENARIO: Key saved without internet
+    GIVEN no internet
+    WHEN the user saves a key
+    THEN it is stored and marked as not checked
+  ```
+
+- **AC-FR023-04:**
+
+  ```gherkin
+  SCENARIO: Saved key
+    GIVEN a stored key
+    WHEN the user opens the settings
+    THEN the key is not shown and can be replaced or removed
+  ```
+
+### FR-024 — Keep conversations
+
+**Interface:** yes
+
+The system shall keep conversations after the app closes, until the mechanic deletes them.
+
+Priority: Should Have. Traceability: `UC-001`.
+
+- **AC-FR024-01:**
+
+  ```gherkin
+  SCENARIO: Kept conversations
+    GIVEN a conversation with a completed answer
+    WHEN the app is closed and opened again
+    THEN the conversation is listed with its questions, answers and citations
+  ```
+
+- **AC-FR024-02:**
+
+  ```gherkin
+  SCENARIO: Deleted conversation
+    GIVEN two kept conversations
+    WHEN the mechanic deletes one and confirms
+    THEN only that one is removed, also after a restart
+  ```
+
+### FR-025 — Open the cited page
+
+**Interface:** yes
+
+WHEN the mechanic chooses to open a citation's page, the system shall show the cited manual at that page inside the app.
+
+Priority: Should Have. Traceability: `UC-001`.
+
+- **AC-FR025-01:**
+
+  ```gherkin
+  SCENARIO: Cited page
+    GIVEN an answer with a citation and its manual on the laptop
+    WHEN the mechanic opens the cited page
+    THEN the manual is shown inside the app at that page
+  ```
+
+### FR-026 — Choose language and display
+
+**Interface:** yes
+
+The system shall let the mechanic choose the language (Spanish or English), light or dark mode, text size and spacing, and shall remember the choice.
+
+Priority: Should Have. Traceability: `UC-001`, `UC-002`.
+
+- **AC-FR026-01:**
+
+  ```gherkin
+  SCENARIO: English
+    GIVEN the app in Spanish, its default
+    WHEN the mechanic chooses English
+    THEN screens, messages, new answers and new reports are in English
+    AND cited passages stay in the language of the manual
+  ```
+
+- **AC-FR026-02:**
+
+  ```gherkin
+  SCENARIO: Display settings
+    GIVEN a mode, text size and spacing chosen in the settings
+    WHEN the app is closed and opened again
+    THEN the choices still apply
+  ```
+
 ## Quality requirements
 
 Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
 
-- Answers and the interface are in Spanish: WI-007, WI-017, WI-018.
+- Language and tone as in `docs/PRODUCT.md` (`FR-026`): WI-007, WI-017, WI-018, WI-019.
+- Keyboard-only use, WCAG AA contrast in both modes and 200% zoom: WI-007, WI-018, WI-019.
 - Provider keys are entered in the app and stored in Windows Credential Manager (`FR-023`): WI-007, WI-008, WI-018.
 - Cost per question and per ingested manual is measured and reported: WI-010, WI-017.
-- The database can be backed up (`RSK-009`) and the app shows the Catena-X CC-BY-4.0 attribution: WI-019.
+- The app shows the Catena-X CC-BY-4.0 attribution: WI-019.
 - Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else. WI-019.
 - A follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`): WI-017.
-- First token within 5 s and full answer within 30 s, 95th percentile: WI-017.
-- Answers carry a safety notice (`RSK-001`): WI-018.
+- First checked part of the answer within 5 s and full answer within 30 s (95th percentile): WI-017.
+- Every technical answer and its report carry the safety notice (`RSK-001`): WI-018, WI-019.
 - Rendered content is sanitized and Tauri permissions are limited to what each window needs: WI-018.
 - User input is never used as a file name: WI-019.
 

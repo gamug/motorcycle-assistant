@@ -305,6 +305,8 @@ Also delivers: the interface is in Spanish and English, and a settings screen wh
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
 
+Also delivers: each conversation's "Eliminar" button has an accessible name that includes the conversation title, and the chosen option in Ajustes stays visibly selected under Windows contrast themes (forced colours), not by colour alone.
+
 Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
 
 ### WI-019 — Reports, coverage and Windows installer

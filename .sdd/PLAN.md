@@ -69,7 +69,7 @@ Create the directories, configuration locations, documentation locations, enviro
 **Parent:** FR-001  
 **Depends on:** WI-004  
 **Acceptance criteria:** AC-FR001-05  
-**Status:** pending
+**Status:** done
 
 Set up the development environment using the approach selected in `docs/PRODUCT.md`: devcontainer, Docker, host tooling, or an explicitly approved no-container setup. Configure runtimes, package managers, services, environment variables, quality tools, and CI prerequisites as applicable.
 
@@ -86,7 +86,7 @@ Create the automation needed to reproduce the environment setup from a clean che
 
 **Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate or dependency install is skipped, with a message, only while its manifest does not exist. `indicatif` is added to `Cargo.toml` in WI-008.
 
-The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run.
+The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run. The `cocogitto` check ignores merge commits and the commits before the convention (up to `cea90da`).
 
 ## Product Work Items
 
@@ -276,6 +276,8 @@ Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of 
 Downloadable report, capability and coverage listing, and the Windows installer.
 
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
+
+The installer ships every runtime dependency (`adr-011`): PDFium, Tesseract with Spanish and English data, the local embedding model if one is chosen, the offline WebView2 installer and the Visual C++ runtime. The clean-account check runs with none of them preinstalled and no download during setup.
 
 Also delivers: a database backup (`RSK-009`) and the Catena-X CC-BY-4.0 attribution shown in the app.
 

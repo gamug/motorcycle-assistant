@@ -34,3 +34,6 @@ __pycache__/
 
 # Logs
 *.log
+
+# Third-party binaries fetched by scripts/
+/vendor/

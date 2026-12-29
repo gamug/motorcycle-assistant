@@ -15,6 +15,15 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 `PRs` may be `none` only for `FR-001` Work Items. Open the last pull request first, then add its number here in a follow-up commit. `validate_sdd.py tracking` fails on the commit before the number is added; only the head of the pull request has to pass. A closed Work Item is not reopened: further work gets a new one.
 
+## WI-005 — Set up the system environment
+
+- **FR:** FR-001
+- **Tasks:** TASK-013, TASK-014
+- **Acceptance criteria:** AC-FR001-05
+- **PRs:** none
+- **Completed:** 2026-12-29
+- **Evidence:** cocogitto 7.0.0 and cargo-audit 0.23.0 installed; PDFium chromium/8244 fetched with a checksum and loaded; Tesseract 5.5.0 lists `spa` and `eng`; an MSVC link build runs; `gitleaks detect` finds no leaks; tracking and design validators pass. Cargo and npm checks are skipped until WI-008 adds the manifests. Setup is in `docs/DEVELOPMENT.md`.
+
 ## WI-004 — Create folders and non-programmatic dependencies
 
 - **FR:** FR-001
@@ -50,3 +59,7 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **PRs:** none
 - **Completed:** 2026-12-29
 - **Evidence:** `validate_discovery.py` passed (18 passes, 0 errors); `adr-001` to `adr-010` accepted
+
+## Constitution amendments
+
+- **1.1.0 (2026-12-29):** section Project-specific constraints. Added: "Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else." Rationale: the user's instruction. Migration: none, no code exists yet; WI-019 delivers it. See `adr-011`.

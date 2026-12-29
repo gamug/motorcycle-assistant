@@ -2,7 +2,7 @@
 
 Task register for the hierarchy `FR-001 > WI > Task` defined in [`PLAN.md`](./PLAN.md). Every task has exactly one parent Work Item.
 
-**Completed Work Items:** WI-001, WI-002, WI-003, WI-004
+**Completed Work Items:** WI-001, WI-002, WI-003, WI-004, WI-005
 
 `$SKILL_DIR` is the directory containing the `sdd-init` skill's `SKILL.md` (see "Running the tooling" there); commands run from the project root.
 
@@ -14,26 +14,6 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Tier:** cheap, medium, or strong (`medium` when Trivial is yes); one-line reason
 - **Trivial:** yes or no; one-line reason
 ```
-
-## WI-005 — Set up the system environment
-
-- [ ] **Done** (checked only when every task below is checked)
-
-### TASK-013 — Implement the selected environment setup
-
-- [ ] **Done**
-- **Work Item:** WI-005
-- **Depends on:** TASK-012
-- **Acceptance criteria:** AC-FR001-05
-- **Action:** Configure the approved devcontainer, Docker, host-only, or explicitly no-container environment. If this task adds a long process, it also creates the shared progress helper the constitution describes; otherwise it creates none. Install the library named in `long_running.progress_library` with the other approved dependencies (in WI-008, when `Cargo.toml` exists), once an `Accepted` ADR covers it, unless the value is `none` or `own code`.
-
-### TASK-014 — Run baseline environment checks
-
-- [ ] **Done**
-- **Work Item:** WI-005
-- **Depends on:** TASK-013
-- **Acceptance criteria:** AC-FR001-05
-- **Action:** Create the environment and run the documented baseline checks without committing secrets.
 
 ## WI-006 — Automate environment reproduction
 

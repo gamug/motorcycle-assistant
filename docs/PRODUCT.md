@@ -501,8 +501,8 @@ values the user decided or confirmed. Lists and maps are recorded as compact JSO
 | `governance.amendment_log_source` | .sdd/CHANGELOG.md | PRODUCT.md § Governance & Workflow |
 | `governance.last_amended` | 2026-12-29 | user, 2026-12-29 |
 | `governance.ratified` | 2026-12-29 | user, 2026-12-29 |
-| `governance.version` | 1.0.0 | PRODUCT.md § Governance & Workflow |
-| `known_constraints` | ["Windows 11 only for the MVP.","App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.","Provider keys are held in Windows Credential Manager, never in the installer or in Git.","The repository is public: manuals and links to them are never committed.","At most 3 LLM calls per question; no monthly budget is set for the MVP.","Usage rights of the manuals and provider terms are confirmed before bulk ingestion.","The Catena-X ontologies (CC-BY-4.0) are attributed in the app."] | user, 2026-12-29 |
+| `governance.version` | 1.1.0 | user, 2026-12-29 |
+| `known_constraints` | ["Windows 11 only for the MVP.","App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.","Provider keys are held in Windows Credential Manager, never in the installer or in Git.","The repository is public: manuals and links to them are never committed.","At most 3 LLM calls per question; no monthly budget is set for the MVP.","Usage rights of the manuals and provider terms are confirmed before bulk ingestion.","The Catena-X ontologies (CC-BY-4.0) are attributed in the app.","Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else."] | user, 2026-12-29 |
 | `long_running.progress_library` | indicatif | PRODUCT.md § Development Environment Setup |
 | `naming.mappings` | {"assistant":"Ecta","source document":"manual","retrieved text unit":"passage","motorcycle list":"catalog","maker":"brand","motorcycle model":"model","fact store":"knowledge graph"} | user, 2026-12-29 |
 | `project.excluded_components` | ["backend server","cloud hosting","mobile app","user accounts"] | user, 2026-12-29 |

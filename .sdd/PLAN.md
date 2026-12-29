@@ -111,9 +111,10 @@ The design is in Spanish and includes a settings screen where the provider keys 
 
 Scope
 - Output is limited to `docs/design/`, the `.sdd/SPEC.md` changes that an answer requires, and status updates. No interface code, library, font file or outside service is added.
-- TASK-017 sets up the folder and the stories, TASK-018 holds the session, TASK-019 owns the pages, TASK-020 gets the approvals and closes the Work Item. TASK-018 makes a draft page only when a text sketch cannot settle a question.
+- TASK-017 sets up the folder and the stories, TASK-018 holds the session, TASK-019 owns the pages, TASK-020 gets the approvals and closes the Work Item. TASK-018 uses text sketches only; a question that a sketch cannot settle is recorded as open and asked again in TASK-019 with the page.
 - The screen list is the user's decision in TASK-018. Whatever the list, the pages cover the ten interface requirements from discovery and the settings requirement, FR-023.
 - The safety notice, Catena-X attribution, backup, cost display and follow-up question have no requirement ID. The session decides what the user sees of each; an answer that changes required behavior also updates `.sdd/SPEC.md`.
+- FR-023 was added after discovery, so no story in `docs/PRODUCT.md` names it. Its story is `US-005`, which TASK-017 writes in `docs/design/ux-stories.md`, as step 1 of the design guide provides for a story found later.
 
 Contracts
 - Pages are static HTML that open from disk without a build step or a network connection. Styles come only from `design.css`; there are no remote fonts, scripts or images.
@@ -143,17 +144,19 @@ Rollout and rollback
 ### WI-008 — Workspace, configuration, storage interfaces and library spikes
 
 **Parent:** FR-020  
-**Also covers:** none  
+**Also covers:** FR-023  
 **Depends on:** WI-006  
-**Acceptance criteria:** AC-FR020-01  
+**Acceptance criteria:** AC-FR020-01, AC-FR023-01  
 **Interface work:** none  
 **Status:** pending
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
-**Exit criteria:** The storage contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
+**Exit criteria:** The storage and key-store contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
 
 AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
+
+Also delivers: a key-store trait for the provider keys, with a Windows Credential Manager adapter (`adr-007`) and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen.
 
 ### WI-009 — Motorcycle catalog and model resolution
 
@@ -293,7 +296,7 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
 
-Also delivers: the interface is in Spanish, and a settings screen stores the provider keys in Windows Credential Manager.
+Also delivers: the interface is in Spanish, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
 

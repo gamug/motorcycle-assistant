@@ -499,7 +499,7 @@ Priority: Must Have. Traceability: `UC-001`.
 Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
 
 - Answers and the interface are in Spanish: WI-007, WI-017, WI-018.
-- Provider keys are entered in the app and stored in Windows Credential Manager: see `FR-023`.
+- Provider keys are entered in the app and stored in Windows Credential Manager (`FR-023`): WI-007, WI-008, WI-018.
 - Cost per question and per ingested manual is measured and reported: WI-010, WI-017.
 - The database can be backed up (`RSK-009`) and the app shows the Catena-X CC-BY-4.0 attribution: WI-019.
 - Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else. WI-019.

@@ -36,7 +36,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Work Item:** WI-007
 - **Depends on:** TASK-017
 - **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
-- **Action:** Ask the user about every item in step 2 of the guide, one decision at a time, and record each answer in `docs/design/decisions.md`. Use text sketches. Add a draft page, with a `pending` row, only when a sketch cannot settle a question; a `medium` Developer makes it.
+- **Action:** Ask the user about every item in step 2 of the guide, one decision at a time, and record each answer in `docs/design/decisions.md`. Use text sketches; this task makes no pages. When the user cannot decide from a sketch, record the question in `decisions.md` as open for TASK-019, which asks it again with the page.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
 - **Tier:** cheap; the Coordinator records the answers and the Developer only applies given wording to `SPEC.md` and updates the status
 - **Trivial:** no; the task consists of new decisions
@@ -47,7 +47,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Work Item:** WI-007
 - **Depends on:** TASK-018
 - **Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01, AC-FR023-01
-- **Action:** Build every new or changed page as step 3 of the guide describes, each with a `pending` row in `docs/design/decisions.md`. Ask the user about anything the answers do not settle. This task owns every page, including any draft from TASK-018.
+- **Action:** Build every new or changed page as step 3 of the guide describes, each with a `pending` row in `docs/design/decisions.md`. Ask the user about anything the answers do not settle. This task makes every page, and settles with the user each question TASK-018 left open for it.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
 - **Tier:** medium; builds several linked pages from recorded answers
 - **Trivial:** no; creates several files

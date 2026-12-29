@@ -176,7 +176,7 @@ Structure
 
 Development run and installed run
 - A development run is a build of the app or the ingestion tool with the Cargo feature `dev-env`, which is off by default. Every other build is treated as installed. No command-line flag, environment variable, file or setting changes this at run time.
-- At run time, only `ecta-dev-env` can read `.env` or a key from the environment; the release build script is the one other reader of `.env` (`adr-014`). It is an optional dependency behind `dev-env`, so an installed build does not contain that code.
+- In the program, only `ecta-dev-env` can read `.env` or a key from the environment. It is an optional dependency behind `dev-env`, so an installed build does not contain that code. Outside the program, the release build script (`adr-014`) and the repository scripts also read `.env`.
 - `ecta-dev-env` has a `compile_error!` when debug assertions are off, so a release build with it fails. `ecta-app` has a `compile_error!` when `dev-env` is on without Tauri's `dev` cfg, so `tauri build --debug` with it also fails.
 - So that a plain `cargo build --release` at the root does not hit the first of these, the root `Cargo.toml` lists `default-members` without `ecta-dev-env`. A plain `cargo clippy` then skips that crate, so `scripts/check.sh` also runs `cargo clippy --workspace --all-targets -- -D warnings`, added by TASK-021. `cargo test --workspace` still includes it.
 - An installed build ignores environment variables for settings too. Otherwise a stray `LLM_URL` could send the stored key to another server. It reads `settings.json` in the app's local data folder, which never holds a key.
@@ -194,13 +194,7 @@ Contracts
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
 
-First schema (pending the owner's approval, which TASK-023 needs before it starts)
-- `manual(id TEXT PRIMARY KEY, file TEXT NOT NULL, general INTEGER NOT NULL)`; `id` is the SHA-256 of the file.
-- `manual_motorcycle(manual_id, catalog_entry_id)`, primary key on both.
-- `passage(manual_id, page, chunk, text, ocr)`, primary key `(manual_id, page, chunk)`.
-- `passage_vector(manual_id, page, chunk, data BLOB)`, same primary key.
-- `index_settings(id = 1, embedding_model, dimensions, quantization)`, one row.
-- Child rows are deleted with their manual by `ON DELETE CASCADE`. Catalog, graph and conversation tables belong to later Work Items.
+First schema: `adr-015`, which the owner accepts before TASK-023 starts.
 
 Spikes
 - Each has a report in `docs/spikes/`: question, command, versions and hashes, machine, counts and timings, result, and what the next Work Item should do. A report never contains manual text, manual file names, links or keys.
@@ -214,7 +208,7 @@ Spikes
 | LLM streaming | Time to first text and to the full answer? Does JSON output that we validate work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Received |
 
 Risks
-- Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; add a Cargo cache with `actions/cache`, pinned by commit (approved by the owner).
+- Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; it also adds a Cargo cache with `actions/cache`, pinned by commit (approved by the owner).
 - Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
 - A library falls short (`RSK-010`). Mitigation: the report names the fallback.
 

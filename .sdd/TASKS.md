@@ -49,10 +49,10 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Work Item:** WI-008
 - **Depends on:** TASK-021
 - **Acceptance criteria:** AC-FR020-01
-- **Action:** After the owner approves the first schema, add `PassageStore` and `VectorSearch` to `ecta-core`, the in-memory implementation and one contract suite to `ecta-testkit`, and `ecta-storage-sqlite` with its first migration through `sqlx`. Run the same suite on both. It covers: replacing a manual twice adds nothing; a failed write leaves the earlier data; removal deletes passages and vectors; search returns only the chosen motorcycle and general material, in a stable order; a settings mismatch is refused. Queries have a timeout. Tests use temporary databases and invented text.
+- **Action:** After `adr-015` is `Accepted`, add `PassageStore` and `VectorSearch` to `ecta-core`, the in-memory implementation and one contract suite to `ecta-testkit`, and `ecta-storage-sqlite` with its first migration through `sqlx`. Run the same suite on both. It covers: replacing a manual twice adds nothing; a failed write leaves the earlier data; removal deletes passages and vectors; search returns only the chosen motorcycle and general material, in a stable order; a settings mismatch is refused. Queries have a timeout. Tests use temporary databases and invented text.
 - **Verification:** `cargo test -p ecta-testkit -p ecta-storage-sqlite --locked`; `cargo tree -p ecta-core -e normal` lists no database library; `bash scripts/check.sh --ci`.
 - **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
-- **Tier:** medium; the contracts and schema are set in the design record; the schema is pending the owner's approval
+- **Tier:** medium; the contracts are set in the design record and the schema in `adr-015`
 - **Trivial:** no; adds two crates and a schema
 
 ### TASK-024 — Add the key store and separate development from installed builds

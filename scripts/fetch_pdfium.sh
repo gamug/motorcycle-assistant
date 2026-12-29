@@ -22,6 +22,7 @@ echo "$SHA256  $tmp/pdfium.tgz" | sha256sum -c --quiet || { echo "ERROR: checksu
 mkdir "$tmp/out"
 tar -xzf "$tmp/pdfium.tgz" -C "$tmp/out"
 mkdir -p "$dest"
+rm -rf "$dest/.tag" "$dest/licenses"
 cp "$tmp/out/bin/pdfium.dll" "$tmp/out/LICENSE" "$dest/"
 [ -d "$tmp/out/licenses" ] && cp -r "$tmp/out/licenses" "$dest/"
 echo "$TAG" > "$dest/.tag"

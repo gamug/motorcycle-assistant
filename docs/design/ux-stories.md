@@ -69,7 +69,7 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
   - How the capabilities and the list of brands and models are presented.
   - The report's format and file name, where it is saved, and what else it holds. User input is never used as a file name.
   - What the mechanic sees after a download.
-- **When something goes wrong**: No document states a failure case for coverage or the report.
+- **When something goes wrong**: Unrelated questions and service failures are in `US-002`. No document states a failure of listing coverage or of saving the report.
 
   Open for TASK-018:
   - What the mechanic sees when no motorcycle is available yet.
@@ -99,8 +99,8 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 
 ## Open for TASK-018 without a story
 
-These have no requirement ID. What, if anything, the mechanic sees of each is open:
+These have no requirement ID.
 
-- The Catena-X CC-BY-4.0 attribution.
-- The database backup.
-- The cost per question.
+- The app shows the Catena-X CC-BY-4.0 attribution. Where and how it appears is open.
+- What, if anything, the mechanic sees of the database backup is open.
+- What, if anything, the mechanic sees of the cost per question is open.

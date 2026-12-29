@@ -178,6 +178,7 @@ Development run and installed run
 - A development run is a build of the app or the ingestion tool with the Cargo feature `dev-env`, which is off by default. Every other build is treated as installed. No command-line flag, environment variable, file or setting changes this at run time.
 - At run time, only `ecta-dev-env` can read `.env` or a key from the environment; the release build script is the one other reader of `.env` (`adr-014`). It is an optional dependency behind `dev-env`, so an installed build does not contain that code.
 - `ecta-dev-env` has a `compile_error!` when debug assertions are off, so a release build with it fails. `ecta-app` has a `compile_error!` when `dev-env` is on without Tauri's `dev` cfg, so `tauri build --debug` with it also fails.
+- So that a plain `cargo build --release` at the root does not hit the first of these, the root `Cargo.toml` lists `default-members` without `ecta-dev-env`. A plain `cargo clippy` then skips that crate, so `scripts/check.sh` also runs `cargo clippy -p ecta-dev-env --all-targets -- -D warnings`. `cargo test --workspace` still includes it.
 - An installed build ignores environment variables for settings too. Otherwise a stray `LLM_URL` could send the stored key to another server. It reads `settings.json` in the app's local data folder, which never holds a key.
 - `npm --prefix app run dev` turns `dev-env` on; the build script never does. A guard test runs `cargo tree` and fails if `ecta-app` depends on `ecta-dev-env` with default features. WI-010 adds the ingestion tool to that test; WI-019 repeats the check on the installer build.
 
@@ -209,13 +210,16 @@ Spikes
 | :--- | :--- | :--- | :--- | :--- |
 | PDF text | Does `pdfium-render`, whose newest bindings target build 8179, work with our PDFium 8244? Are accents, tables and two columns in usable order? How do we detect a page without text? Pages per second? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/pdf-text.md` | Received |
 | OCR | Character and number accuracy in Spanish and English? Is Tesseract's confidence good enough to flag bad pages? Best resolution? Seconds per page? What must the installer carry? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/ocr.md` | Received |
-| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Received |
+| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Received; a `candle` trial needs `model.safetensors`, about 471 MB more, so ask first |
 | LLM streaming | Time to first text and to the full answer? Does JSON output that we validate work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Received |
 
 Risks
 - Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; add a Cargo cache with `actions/cache`, pinned by commit (approved by the owner).
 - Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
 - A library falls short (`RSK-010`). Mitigation: the report names the fallback.
+
+Rerun exception, pending the owner's approval
+- TASK-027's real run calls a provider whose answers are not deterministic, so a fresh run on the same inputs may give different answers, token counts and cost in its result files and report. Everything else there, and every run against the local test server, is byte-identical. Timings stay in the state file. The owner approves this exception before the first real call.
 
 Verification
 - `bash scripts/check.sh --ci` passes with no `SKIPPED` line.
@@ -397,7 +401,7 @@ Also delivers: user input is never used as a report file name.
 
 Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
 
-Also delivers: the owner's release command, `npm --prefix app run release`, which embeds the default key (`adr-014`). The build script reads `LLM_API_KEY` from `.env`, prints nothing of it, and fails when it is missing, in CI, or together with `dev-env`. Tests use an invented key. The installer is built only on the owner's computer and is never published.
+Also delivers: the owner's release command, `npm --prefix app run release`, which embeds the default key (`adr-014`). The build script reads `LLM_API_KEY` from `.env`, prints nothing of it, and fails when it is missing, in CI, or together with `dev-env`. The script's logic takes its environment as input and is tested apart from the CI refusal, with invented keys, so those tests pass in CI. The key is never passed through `cargo:rustc-env`. The installer is built only on the owner's computer and is never published.
 
 ## Planning rules
 

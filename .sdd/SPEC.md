@@ -145,6 +145,13 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN the system lists the candidates and waits for a choice
   ```
 
+  ```gherkin
+  SCENARIO: Candidate chosen
+    GIVEN the candidates listed for a question
+    WHEN the mechanic chooses one
+    THEN the original question is answered for that motorcycle without being typed again
+  ```
+
 - **AC-FR003-02:**
 
   ```gherkin
@@ -551,8 +558,8 @@ Priority: Must Have. Traceability: `UC-001`.
 - **AC-FR023-03:**
 
   ```gherkin
-  SCENARIO: Key saved without internet
-    GIVEN no internet
+  SCENARIO: Key saved without a check
+    GIVEN no internet, or a provider that does not answer
     WHEN the user saves a key
     THEN it is stored and marked as not checked
   ```
@@ -607,6 +614,13 @@ Priority: Should Have. Traceability: `UC-001`.
     GIVEN an answer with a citation and its manual on the laptop
     WHEN the mechanic opens the cited page
     THEN the manual is shown inside the app at that page
+  ```
+
+  ```gherkin
+  SCENARIO: Manual file missing
+    GIVEN an answer with a citation whose manual file is not on the laptop
+    WHEN the mechanic opens the cited page
+    THEN the system says the file is missing and to contact the project owner, and the cited passage stays visible
   ```
 
 ### FR-026 — Choose language and display

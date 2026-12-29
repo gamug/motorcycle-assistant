@@ -149,7 +149,7 @@ Rollout and rollback
 **Depends on:** WI-006  
 **Acceptance criteria:** AC-FR020-01, AC-FR023-01  
 **Interface work:** none  
-**Status:** pending
+**Status:** in progress
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
@@ -158,6 +158,65 @@ Create the Cargo workspace and Svelte app skeleton, typed configuration, storage
 AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
 
 Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-007`), which is the only one the installed app and ingestion tool use; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
+
+**Design record**
+
+Audit
+- No `Cargo.toml`, `app/package.json` or source code exists; `crates/` and `app/` hold only `.gitkeep`. PDFium and Tesseract are already fetched and checked by `scripts/init.sh`.
+
+Structure
+- `crates/ecta-core`: domain types, `Settings`, and the traits `PassageStore`, `VectorSearch` and `KeyStore`. It depends on no database, UI or HTTP library.
+- `crates/ecta-testkit`: in-memory implementations and the contract test suites. Used only as a dev-dependency.
+- `crates/ecta-storage-sqlite`: the SQLite adapter and its migrations (`adr-005`).
+- `crates/ecta-keys-windows`: the Windows Credential Manager adapter (`adr-012`).
+- `crates/ecta-dev-env`: reads `.env` and the process environment, for development runs only.
+- `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`.
+- `crates/spikes/`: a separate Cargo workspace with its own `Cargo.lock`, excluded from the main one. CI does not build it, and nothing in it ships. WI-010 creates the ingestion tool.
+
+Development run and installed run
+- A development run is a build of the app or the ingestion tool with the Cargo feature `dev-env`, which is off by default. Every other build is treated as installed. No command-line flag, environment variable, file or setting changes this at run time.
+- Only `ecta-dev-env` can read `.env` or a key from the environment. It is an optional dependency behind `dev-env`, so an installed build does not contain that code.
+- `ecta-dev-env` has a `compile_error!` when debug assertions are off, so a release build with it fails. `ecta-app` has a `compile_error!` when `dev-env` is on without Tauri's `dev` cfg, so `tauri build --debug` with it also fails.
+- An installed build ignores environment variables for settings too. Otherwise a stray `LLM_URL` could send the stored key to another server. It reads `settings.json` in the app's local data folder, which never holds a key.
+- `npm --prefix app run dev` turns `dev-env` on; the build script never does. A guard test runs `cargo tree` and fails if `ecta-app` depends on `ecta-dev-env` with default features. WI-010 adds the ingestion tool to that test; WI-019 repeats the check on the installer build.
+
+Contracts
+- `Settings` is typed and validated when loaded; an error names the field and never prints a key. `LLM_URL` must be `https`, or a loopback address for tests.
+- `PassageStore`: `replace_manual` writes a manual, its motorcycles, passages and vectors in one transaction, so repeating it adds nothing; `remove_manual`; `passage` by ID.
+- `VectorSearch`: `search(settings, vector, scope, limit)` returns passage IDs with cosine scores, highest first, ties by passage ID. The scope is one catalog entry plus general course material, or general material only. A different embedding model, dimension count or quantization returns `SettingsMismatch` and no results.
+- WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
+- `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
+
+First schema (approved by the owner before TASK-023)
+- `manual(id TEXT PRIMARY KEY, file TEXT NOT NULL, general INTEGER NOT NULL)`; `id` is the SHA-256 of the file.
+- `manual_motorcycle(manual_id, catalog_entry_id)`, primary key on both.
+- `passage(manual_id, page, chunk, text, ocr)`, primary key `(manual_id, page, chunk)`.
+- `passage_vector(manual_id, page, chunk, data BLOB)`, same primary key.
+- `index_settings(id = 1, embedding_model, dimensions, quantization)`, one row.
+- Child rows are deleted with their manual. Catalog, graph and conversation tables belong to later Work Items.
+
+Spikes
+- Each has a report in `docs/spikes/`: question, command, versions and hashes, machine, counts and timings, result, and what the next Work Item should do. A report never contains manual text, manual file names, links or keys.
+- Spike code is not reused without its own task. Adopting a library that `adr-013` lists only for trial needs a new ADR.
+
+| Spike | Must answer | Input | Report | Needed from the owner first |
+| :--- | :--- | :--- | :--- | :--- |
+| PDF text | Does `pdfium-render`, whose newest bindings target build 8179, work with our PDFium 8244? Are accents, tables and two columns in usable order? How do we detect a page without text? Pages per second? | Invented PDF made by the program; optionally about 5 real manuals | `docs/spikes/pdf-text.md` | Sample manuals |
+| OCR | Character and number accuracy in Spanish and English? Is Tesseract's confidence good enough to flag bad pages? Best resolution? Seconds per page? What must the installer carry? | Rendered pages of the same PDF; optionally the scanned samples | `docs/spikes/ocr.md` | Same |
+| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Download approval |
+| LLM streaming | Time to first text and to the full answer? Does typed JSON output work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Provider, model, key and limit |
+
+Risks
+- Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; the Cargo cache is used only if the owner approves it.
+- Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
+- A library falls short (`RSK-010`). Mitigation: the report names the fallback.
+
+Verification
+- `bash scripts/check.sh --ci` passes with no `SKIPPED` line.
+- The storage contract suite passes on the in-memory and SQLite implementations; the key-store suite passes on the in-memory and Windows ones.
+
+Rollout and rollback
+- Nothing ships to users. A pull request is rolled back by reverting it. No database exists yet, so the first migration needs no down step.
 
 ### WI-009 — Motorcycle catalog and model resolution
 

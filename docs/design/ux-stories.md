@@ -57,15 +57,15 @@ The user stories that have an interface. `US-001` to `US-003` come from [`docs/P
 
 ## `US-005` — Enter the Provider Keys
 
-- **Card**: As a mechanic, I want to enter the provider keys in the app, so that they are held in Windows Credential Manager, never in the installer or in Git.
+- **Card**: As a mechanic, I want Ecta to work with its built-in key and to let me save another one, so that I can start at once and change the key when needed.
 - **Requirements**: `FR-023`
-- **Acceptance criteria**: `AC-FR023-01`, `AC-FR023-02`, `AC-FR023-03`, `AC-FR023-04`
+- **Acceptance criteria**: `AC-FR023-01`, `AC-FR023-02`, `AC-FR023-03`, `AC-FR023-04`, `AC-FR023-05`, `AC-FR023-06`
 - **Main flow**:
-  1. The mechanic, in the installed app without a provider key, enters the key on a settings screen.
+  1. The mechanic, in the installed app without a saved provider key, enters the key on a settings screen.
   2. The mechanic saves it.
   3. The key is stored in Windows Credential Manager.
 
-  Settled by answers 4, 5, 28, 29 and 30 in `decisions.md`. The Spanish labels of the keys are settled by answers 56 and 61.
+  Settled by answers 4, 5, 28, 29, 30, 69 and 70 in `decisions.md`. The Spanish labels of the keys are settled by answers 56 and 61.
 - **When something goes wrong**: Settled by answers 20, 29 and 30 in `decisions.md`.
 - **Screens**: [`ajustes.html`](screens/ajustes.html)
 

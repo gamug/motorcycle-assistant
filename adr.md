@@ -287,15 +287,15 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Deprecation reason**: N/A
 - **Supersedes**: N/A
 - **Superseded By**: N/A
-- **Context**: `adr-007` keeps provider keys in Windows Credential Manager. Rust has no standard way to reach it, and development runs need keys without storing them there.
+- **Context**: User-saved provider keys are held in Windows Credential Manager (`adr-014`). Rust has no standard way to reach it, and development runs need keys without storing them there.
 - **Decision Drivers**: No unsafe code of our own, control over how a key is stored, few dependencies, active maintenance.
 - **Considered Options**: (1) `keyring-core` with `windows-native-keyring-store`; (2) the `keyring` wrapper; (3) our own calls through `windows-sys`; (4) an encrypted file.
-- **Decision**: Use `keyring-core` 1.1 and `windows-native-keyring-store` 1.1 without its `search` feature, only inside `ecta-keys-windows` and behind the `KeyStore` trait. Keys are stored as `Ecta/<key name>` with `Local` persistence, so Windows does not copy them to other computers. The adapter allows one operation at a time. The installed app and ingestion tool use only this adapter. Keys from `.env` or the environment are read only by `ecta-dev-env`, which is compiled only into development builds and cannot be part of a release build.
+- **Decision**: Use `keyring-core` 1.1 and `windows-native-keyring-store` 1.1 without its `search` feature, only inside `ecta-keys-windows` and behind the `KeyStore` trait. Keys are stored as `Ecta/<key name>` with `Local` persistence, so Windows does not copy them to other computers. The adapter allows one operation at a time. The installed app and ingestion tool read and write saved keys only through this adapter; the app's built-in default key is covered by `adr-014`. At run time, keys from `.env` or the environment are read only by `ecta-dev-env`, which is compiled only into development builds and cannot be part of a release build.
 - **Consequences (Positive)**: Maintained code makes the Windows calls, and the trait lets us replace the library in one crate.
 - **Consequences (Trade-offs)**: Two small dependencies, mostly maintained by one person. Any program running as the same Windows user can read the key, as with every generic credential. Windows limits a credential to 2,560 bytes. Mitigated by the trait, pinned versions, `cargo audit` and keys restricted to the models used.
 - **Mitigation**: N/A
-- **Rejected Options**: The `keyring` wrapper uses `Enterprise` persistence, which can roam between computers, and its simple interface cannot change it. Our own `windows-sys` calls add unsafe memory handling to maintain, and are the fallback if the library is abandoned. An encrypted file needs a key of its own and contradicts `adr-007`.
-- **Traceability**: `FR-023`, `adr-007`, WI-008
+- **Rejected Options**: The `keyring` wrapper uses `Enterprise` persistence, which can roam between computers, and its simple interface cannot change it. Our own `windows-sys` calls add unsafe memory handling to maintain, and are the fallback if the library is abandoned. An encrypted file needs a key of its own and contradicts `adr-014`.
+- **Traceability**: `FR-023`, `adr-014`, WI-008
 - **External Docs**: https://docs.rs/windows-native-keyring-store, https://docs.rs/keyring-core
 
 ### `adr-013`: Baseline Libraries of the Workspace
@@ -315,10 +315,35 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Context**: `adr-005`, `adr-006` and `adr-010` name the main frameworks, but the first code also needs small supporting libraries, and the spikes need libraries that may not be kept.
 - **Decision Drivers**: Common, maintained libraries with permissive licences; no extra C build tools; a passing `cargo audit`.
 - **Considered Options**: (1) one ADR for the baseline; (2) one ADR per library; (3) no ADR for small libraries.
-- **Decision**: The workspace may use `serde`, `serde_json`, `thiserror`, `tokio`, `zeroize`, `tempfile` (tests only) and `dotenvy` (development builds only). The frontend may use Vite, `@sveltejs/vite-plugin-svelte`, TypeScript 6.0, `svelte-check`, Vitest, `jsdom`, ESLint with `typescript-eslint` and `eslint-plugin-svelte`, Prettier with `prettier-plugin-svelte`, and Tauri's `cli` package. For trial in `crates/spikes/` only: `pdfium-render`, `fastembed` with ONNX Runtime, `candle`, and `reqwest` with Windows' own TLS. Lockfiles pin exact versions. Updates within the same major version need no new ADR; another library does.
+- **Decision**: The workspace may use `serde`, `serde_json`, `thiserror`, `tokio`, `zeroize`, `sha2`, `tempfile` (tests only) and `dotenvy` (development builds and the release build script only). The frontend may use Vite, `@sveltejs/vite-plugin-svelte`, TypeScript 6.0, `svelte-check`, Vitest, `jsdom`, ESLint with `typescript-eslint` and `eslint-plugin-svelte`, Prettier with `prettier-plugin-svelte`, and Tauri's `cli` package. For trial in `crates/spikes/` only: `pdfium-render`, `fastembed` with ONNX Runtime, `candle`, and `reqwest` with Windows' own TLS. Lockfiles pin exact versions. Updates within the same major version need no new ADR; another library does.
 - **Consequences (Positive)**: One decision covers the routine libraries, and trials cannot reach the installer.
 - **Consequences (Trade-offs)**: TypeScript stays at 6.0 until `typescript-eslint` accepts 7. CI does not build the spike workspace. Mitigated by reviewing the pin at each update and by running `cargo audit` on the spike lockfile in each spike task.
 - **Mitigation**: N/A
 - **Rejected Options**: One ADR per library adds many approvals with little to decide. No ADR contradicts the constitution's Architecture decisions section. `eventsource-stream` is excluded because RUSTSEC-2026-0733 has no fixed release.
 - **Traceability**: `FR-020`, `FR-021`, `adr-005`, `adr-006`, WI-008
 - **External Docs**: N/A
+
+### `adr-014`: One Laptop, a Cloud LLM and a Built-In Default Key
+
+- **Status**: Proposed
+- **Proposed on**: 2026-12-29
+- **Approved by**: N/A
+- **Approved on**: N/A
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: `adr-007`
+- **Superseded By**: N/A
+- **Context**: `adr-007` kept every provider key out of the installer. The owner wants the installed app to answer without anyone typing a key.
+- **Decision Drivers**: The mechanic configures nothing; the public repository never holds a key.
+- **Considered Options**: (1) build the owner's key into the app; (2) type the key once after installing; (3) a server that holds the key.
+- **Decision**: The app, database, index and ingestion tool run on one Windows laptop, with no backend and no database backup, because the index and graph can be rebuilt and losing conversations is accepted. The LLM is a cloud service. The owner's release build of the desktop app contains the owner's DeepSeek key as the default, read at build time from the Git-ignored `.env`. A key the user saves is held in Windows Credential Manager and is used instead; removing it returns to the default. The built-in key is sent only to DeepSeek's own address. No other build, the ingestion tool, CI or Git contains it, and a program or installer that does is never published.
+- **Consequences (Positive)**: The app works as soon as it is installed, with no hosting cost or server. Manuals stay on the laptop except for the data listed in `adr-009`.
+- **Consequences (Trade-offs)**: Anyone with a copy of the app can extract the key and spend the account's balance, which cannot be recovered. DeepSeek's terms (section 2.2) forbid sharing a key or exposing it in client-side code, so DeepSeek can suspend or close the account without notice, and every installed copy without a saved key would stop answering. Revoking the key stops every installed copy that has no saved key. Answers need internet access and one disk holds all data. On 2026-12-29 the owner accepted the extraction and spending risk and, after being told what section 2.2 says and that the account can be suspended or closed without notice, chose to build the key in anyway.
+- **Mitigation**: A small prepaid balance, private distribution, a key that can be revoked, and builds that refuse to embed the key in CI.
+- **Rejected Options**: Typing the key once was the earlier choice, which the owner replaced. A server contradicts the no-backend decision.
+- **Traceability**: `FR-012`, `FR-020`, `FR-023`, `UC-001`, `adr-009`, WI-008, WI-018, WI-019
+- **External Docs**: https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html

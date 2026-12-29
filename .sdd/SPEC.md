@@ -533,7 +533,7 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
 
 **Interface:** yes
 
-The system shall let the user enter, replace and remove the provider key in the app, check it when it is saved, and store it in Windows Credential Manager.
+The system shall answer with a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default.
 
 Priority: Must Have. Traceability: `UC-001`.
 
@@ -541,7 +541,7 @@ Priority: Must Have. Traceability: `UC-001`.
 
   ```gherkin
   SCENARIO: Key entered
-    GIVEN the installed app without a provider key
+    GIVEN the installed app without a saved provider key
     WHEN the mechanic enters the key and saves it
     THEN it is stored in Windows Credential Manager
   ```
@@ -571,6 +571,24 @@ Priority: Must Have. Traceability: `UC-001`.
     GIVEN a stored key
     WHEN the user opens the settings
     THEN the key is not shown and can be replaced or removed
+  ```
+
+- **AC-FR023-05:**
+
+  ```gherkin
+  SCENARIO: Default key
+    GIVEN the app from the owner's release build and no saved key
+    WHEN the mechanic asks a question
+    THEN the app uses its built-in key without asking for one
+  ```
+
+- **AC-FR023-06:**
+
+  ```gherkin
+  SCENARIO: The user's own key
+    GIVEN the app with a built-in key
+    WHEN the user saves a key and later removes it
+    THEN the saved key is used while it exists, and the built-in key after it is removed
   ```
 
 ### FR-024 — Keep conversations
@@ -656,7 +674,7 @@ Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
 
 - Language and tone as in `docs/PRODUCT.md` (`FR-026`): WI-007, WI-017, WI-018, WI-019.
 - Keyboard-only use, WCAG AA contrast in both modes and 200% zoom: WI-007, WI-018, WI-019.
-- Provider keys are entered in the app and stored in Windows Credential Manager (`FR-023`): WI-007, WI-008, WI-018.
+- The user's provider keys are entered in the app and stored in Windows Credential Manager, and the owner's release build has a default key (`FR-023`): WI-007, WI-008, WI-018, WI-019.
 - Cost per question and per ingested manual is measured and reported: WI-010, WI-017.
 - The app shows the Catena-X CC-BY-4.0 attribution: WI-019.
 - Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else. WI-019.

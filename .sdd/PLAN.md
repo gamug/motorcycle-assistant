@@ -147,7 +147,7 @@ Rollout and rollback
 **Parent:** FR-020  
 **Also covers:** FR-023  
 **Depends on:** WI-006  
-**Acceptance criteria:** AC-FR020-01, AC-FR023-01  
+**Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-05, AC-FR023-06  
 **Interface work:** none  
 **Status:** in progress
 
@@ -157,7 +157,7 @@ Create the Cargo workspace and Svelte app skeleton, typed configuration, storage
 
 AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
 
-Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-007`), which is the only one the installed app and ingestion tool use; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
+Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-014`), which is the only store for saved keys in the installed app and ingestion tool; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
 
 **Design record**
 
@@ -170,15 +170,21 @@ Structure
 - `crates/ecta-storage-sqlite`: the SQLite adapter and its migrations (`adr-005`).
 - `crates/ecta-keys-windows`: the Windows Credential Manager adapter (`adr-012`).
 - `crates/ecta-dev-env`: reads `.env` and the process environment, for development runs only.
+- `crates/ecta-progress`: the shared helper for long processes, with `indicatif` (`adr-010`).
 - `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`.
 - `crates/spikes/`: a separate Cargo workspace with its own `Cargo.lock`, excluded from the main one. CI does not build it, and nothing in it ships. WI-010 creates the ingestion tool.
 
 Development run and installed run
 - A development run is a build of the app or the ingestion tool with the Cargo feature `dev-env`, which is off by default. Every other build is treated as installed. No command-line flag, environment variable, file or setting changes this at run time.
-- Only `ecta-dev-env` can read `.env` or a key from the environment. It is an optional dependency behind `dev-env`, so an installed build does not contain that code.
+- At run time, only `ecta-dev-env` can read `.env` or a key from the environment; the release build script is the one other reader of `.env` (`adr-014`). It is an optional dependency behind `dev-env`, so an installed build does not contain that code.
 - `ecta-dev-env` has a `compile_error!` when debug assertions are off, so a release build with it fails. `ecta-app` has a `compile_error!` when `dev-env` is on without Tauri's `dev` cfg, so `tauri build --debug` with it also fails.
 - An installed build ignores environment variables for settings too. Otherwise a stray `LLM_URL` could send the stored key to another server. It reads `settings.json` in the app's local data folder, which never holds a key.
 - `npm --prefix app run dev` turns `dev-env` on; the build script never does. A guard test runs `cargo tree` and fails if `ecta-app` depends on `ecta-dev-env` with default features. WI-010 adds the ingestion tool to that test; WI-019 repeats the check on the installer build.
+
+Built-in default key (`adr-014`)
+- `ecta-core` chooses the key: the saved one, otherwise the default given to it. It reports which one it used. A read error is returned, never replaced by the default, and a rejected saved key does not fall back.
+- The default is used only when the LLM address is `https://api.deepseek.com`.
+- WI-008 tests this with an invented default and embeds no real key. WI-019 adds the build script and the `built-in-key` feature.
 
 Contracts
 - `Settings` is typed and validated when loaded; an error names the field and never prints a key. `LLM_URL` must be `https`, or a loopback address for tests.
@@ -201,13 +207,13 @@ Spikes
 
 | Spike | Must answer | Input | Report | Needed from the owner first |
 | :--- | :--- | :--- | :--- | :--- |
-| PDF text | Does `pdfium-render`, whose newest bindings target build 8179, work with our PDFium 8244? Are accents, tables and two columns in usable order? How do we detect a page without text? Pages per second? | Invented PDF made by the program; optionally about 5 real manuals | `docs/spikes/pdf-text.md` | Sample manuals |
-| OCR | Character and number accuracy in Spanish and English? Is Tesseract's confidence good enough to flag bad pages? Best resolution? Seconds per page? What must the installer carry? | Rendered pages of the same PDF; optionally the scanned samples | `docs/spikes/ocr.md` | Same |
-| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Download approval |
-| LLM streaming | Time to first text and to the full answer? Does typed JSON output work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Provider, model, key and limit |
+| PDF text | Does `pdfium-render`, whose newest bindings target build 8179, work with our PDFium 8244? Are accents, tables and two columns in usable order? How do we detect a page without text? Pages per second? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/pdf-text.md` | Received |
+| OCR | Character and number accuracy in Spanish and English? Is Tesseract's confidence good enough to flag bad pages? Best resolution? Seconds per page? What must the installer carry? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/ocr.md` | Received |
+| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Received |
+| LLM streaming | Time to first text and to the full answer? Does JSON output that we validate work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Received |
 
 Risks
-- Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; the Cargo cache is used only if the owner approves it.
+- Tauri makes CI slower than 5 minutes. Mitigation: TASK-022 measures a cold and a warm run and reports them; add a Cargo cache with `actions/cache`, pinned by commit (approved by the owner).
 - Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
 - A library falls short (`RSK-010`). Mitigation: the report names the fallback.
 
@@ -242,7 +248,7 @@ Build the versioned catalog from a draft generated from `brand.json`, review it,
 
 Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and a report. Usage rights of the manuals are confirmed first.
 
-Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs a new ADR that supersedes `adr-007`, and a constitution amendment.
+Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs a new ADR that supersedes `adr-014`, and a constitution amendment.
 
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 
@@ -352,7 +358,7 @@ Open question for the owner, to settle in the planning pull request: does the so
 **Parent:** FR-003  
 **Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022, FR-023, FR-024, FR-025, FR-026  
 **Depends on:** WI-007, WI-017  
-**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
+**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR023-05, AC-FR023-06, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** code  
 **Status:** pending
 
@@ -368,12 +374,14 @@ Also delivers: each conversation's "Eliminar" button has an accessible name that
 
 Also delivers: a check that the blurred panels stay smooth on the workshop laptop while an answer is arriving; the approved opaque panels are the fallback.
 
+Also delivers: Ajustes shows when the built-in key is in use, and the chat shows when the provider account has no balance. The first task asks the owner about both and gets the changed pages approved again.
+
 ### WI-019 — Reports, coverage and Windows installer
 
 **Parent:** FR-009  
-**Also covers:** FR-010, FR-026  
+**Also covers:** FR-010, FR-023, FR-026  
 **Depends on:** WI-007, WI-018  
-**Acceptance criteria:** AC-FR009-01, AC-FR010-01, AC-FR026-01  
+**Acceptance criteria:** AC-FR009-01, AC-FR010-01, AC-FR023-05, AC-FR026-01  
 **Interface work:** code  
 **Status:** pending
 
@@ -388,6 +396,8 @@ Also delivers: the Catena-X CC-BY-4.0 attribution shown in the app.
 Also delivers: user input is never used as a report file name.
 
 Open question for the owner, to settle in the planning pull request: should the downloaded report name the motorcycle and the question? The approved page shows the answer, citations and safety notice (`docs/design/decisions.md`, row 66).
+
+Also delivers: the owner's release command, `npm --prefix app run release`, which embeds the default key (`adr-014`). The build script reads `LLM_API_KEY` from `.env`, prints nothing of it, and fails when it is missing, in CI, or together with `dev-env`. Tests use an invented key. The installer is built only on the owner's computer and is never published.
 
 ## Planning rules
 

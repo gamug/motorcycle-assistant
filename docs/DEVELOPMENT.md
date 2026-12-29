@@ -34,9 +34,9 @@ It reports every missing prerequisite at once, installs cocogitto and cargo-audi
 
 | Where | Runs |
 | :--- | :--- |
-| `pre-commit`, `pre-push` | `bash scripts/check.sh`: format, lint, type checks, secret scan, SDD validators |
+| `pre-commit`, `pre-push` | `bash scripts/check.sh`: format, lint, type checks, secret scan, interface design validator |
 | `commit-msg` | Conventional Commits ending in `[FR-nnn][WI-nnn][TASK-nnn]` (FR-001 needs only `[FR-001]`) |
-| CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests and `cargo audit` |
+| CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests, `cargo audit` and Work Item tracking |
 
 A gate whose `Cargo.toml` or `app/package.json` does not exist yet prints `SKIPPED`.
 
@@ -52,8 +52,8 @@ python -c "import ctypes; ctypes.WinDLL('./vendor/pdfium/pdfium.dll'); print('ok
 printf 'fn main(){}' | rustc - -o target/linkcheck.exe               # proves the C++ linker works
 cog --version && cargo audit --version
 gitleaks detect --no-banner
-python skills/sdd-init/scripts/validate_sdd.py tracking
-python skills/sdd-init/scripts/validate_sdd.py design
+python scripts/validate_sdd.py tracking
+python scripts/validate_sdd.py design
 ```
 
 The Cargo and npm checks (build, test, lint, format, `cargo audit`) are not run until WI-008 adds `Cargo.toml` and `app/package.json`. The scripts from WI-006 print a message for each one they skip.

@@ -10,14 +10,20 @@ need rustup "install from https://rustup.rs"
 need cargo "install from https://rustup.rs"
 need node "install the version in .nvmrc"
 need npm "installed with Node"
-need python "uv python install 3.12, then put it on PATH"
+# Run it: the Microsoft Store alias resolves as "python" but is not an interpreter.
+python -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1 ||
+  problems+=("No working Python 3.10 or later: uv python install 3.12, then put it on PATH")
 need gitleaks "winget install Gitleaks.Gitleaks"
 
+if [ -z "${TESSERACT_PATH:-}" ] && [ -f .env ]; then
+  TESSERACT_PATH="$(sed -n 's/^TESSERACT_PATH=//p' .env | tr -d '\r"')"
+fi
 tesseract="${TESSERACT_PATH:-/c/Program Files/Tesseract-OCR/tesseract.exe}"
 if [ ! -x "$tesseract" ]; then
   problems+=("Tesseract not found at $tesseract: see docs/DEVELOPMENT.md, or set TESSERACT_PATH")
+elif ! langs="$("$tesseract" --list-langs 2>&1 | tr -d '\r')"; then
+  problems+=("Tesseract at $tesseract does not run: $langs")
 else
-  langs="$("$tesseract" --list-langs 2>&1 | tr -d '\r')"
   for lang in spa eng; do
     grep -qx "$lang" <<<"$langs" || problems+=("Tesseract has no '$lang' data: see docs/DEVELOPMENT.md")
   done
@@ -29,14 +35,14 @@ fi
 
 if command -v rustc >/dev/null; then
   tmp="$(mktemp -d)"
-  printf 'fn main(){}' | rustc - -o "$tmp/linkcheck.exe" >/dev/null 2>&1 ||
-    problems+=("Rust cannot link: install Visual Studio Build Tools with 'Desktop development with C++'")
+  output="$(printf 'fn main(){}' | rustc - -o "$tmp/linkcheck.exe" 2>&1)" ||
+    problems+=("Rust cannot build a program (for a linker error, install Visual Studio Build Tools with 'Desktop development with C++'): $output")
   rm -rf "$tmp"
 fi
 
 hooks="$(git config --get core.hooksPath || true)"
 if [ -n "$hooks" ] && [ "$hooks" != "scripts/hooks" ]; then
-  problems+=("core.hooksPath is already '$hooks': unset it, or call scripts/hooks from there")
+  problems+=("core.hooksPath is already '$hooks'. Run 'git config --local core.hooksPath scripts/hooks' (hooks in '$hooks' then stop running in this repository)")
 fi
 
 if [ "${#problems[@]}" -gt 0 ]; then

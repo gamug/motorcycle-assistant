@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # The project's quality gates, shared by the Git hooks and CI.
 #   bash scripts/check.sh        fast local checks (pre-commit, pre-push)
+# Work Item tracking runs only with --ci: the commit that closes a Work Item
+# has no pull request number yet, so it must be allowed locally.
 #   bash scripts/check.sh --ci   every gate, in the order of config.yaml quality.ci_gate_order
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -32,8 +34,8 @@ web npm --prefix app run check
 if [ "$mode" = "--ci" ]; then
   web npm --prefix app test
 else
-  gate gitleaks git --staged --no-banner
+  gate gitleaks git --staged --no-banner --verbose --redact
 fi
-gate gitleaks detect --no-banner
-gate "$PYTHON" scripts/validate_sdd.py tracking
+gate gitleaks detect --no-banner --verbose --redact
+if [ "$mode" = "--ci" ]; then gate "$PYTHON" scripts/validate_sdd.py tracking; fi
 gate "$PYTHON" scripts/validate_sdd.py design

@@ -184,12 +184,12 @@ Development run and installed run
 
 Built-in default key (`adr-014`)
 - `ecta-core` chooses the key: the saved one, otherwise the default given to it. It reports which one it used. A read error is returned, never replaced by the default, and a rejected saved key does not fall back.
-- The default is used only when the LLM address is `https://api.deepseek.com`.
+- The default is used only when the scheme, host and port of the LLM address are exactly those of `https://api.deepseek.com`, never by comparing the start of the text.
 - WI-008 tests this with an invented default and embeds no real key. WI-019 adds the build script and the `built-in-key` feature.
 - The check that the key in `.env` is in no tracked or staged file is its own script, `scripts/check_env_key.sh`, called by `scripts/check.sh` and tested directly in a temporary repository.
 
 Contracts
-- `Settings` is typed and validated when loaded; an error names the field and never prints a key. `LLM_URL` must be `https`, or a loopback address for tests.
+- `Settings` is typed and validated when loaded. An error about a known setting names it; no error repeats input text, because an unknown name or a wrong value may be a key. `LLM_URL` must be `https`; `http` is accepted only for a loopback address, in every build, because that text never leaves the computer. An address with a user name, a password or a backslash is refused.
 - `PassageStore`: `replace_manual(settings, ...)` writes a manual, its motorcycles, passages and vectors in one transaction, so repeating it adds nothing. The first write records `index_settings`; a later write with a different embedding model, dimension count or quantization returns `SettingsMismatch` and changes nothing; `remove_manual`; `passage` by ID.
 - `VectorSearch`: `search(settings, vector, scope, limit)` returns passage IDs with cosine scores, highest first, ties by passage ID. The scope is one catalog entry plus general course material, or general material only. A different embedding model, dimension count or quantization returns `SettingsMismatch` and no results.
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.

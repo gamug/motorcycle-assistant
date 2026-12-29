@@ -59,6 +59,6 @@ grep -qF "0.23.0" <<<"$(cargo audit --version 2>/dev/null || true)" || cargo ins
 bash scripts/fetch_pdfium.sh
 [ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example: fill it in."; }
 git config core.hooksPath scripts/hooks
-if [ -f Cargo.toml ]; then cargo fetch --locked; else echo "SKIPPED (no Cargo.toml yet): cargo fetch"; fi
+cargo fetch --locked
 if [ -f app/package.json ]; then npm --prefix app ci; else echo "SKIPPED (no app/package.json yet): npm ci"; fi
 echo "Environment ready."

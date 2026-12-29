@@ -40,7 +40,9 @@ It reports every missing prerequisite at once, installs cocogitto and cargo-audi
 
 The hooks check the files in the working tree, not only what is staged (the staged secret scan is the exception); CI checks the committed content.
 
-A gate whose `Cargo.toml` or `app/package.json` does not exist yet prints `SKIPPED`.
+Beyond the gates in `config.yaml`, `check.sh` runs `cargo clippy --workspace --all-targets -- -D warnings`, so that no crate of the workspace is left unlinted.
+
+A frontend gate prints `SKIPPED` while `app/package.json` does not exist yet.
 
 To recover: if a hook fails, fix what it reports and commit again. To turn the hooks off on a machine, `git config --unset core.hooksPath`.
 
@@ -58,11 +60,37 @@ python scripts/validate_sdd.py tracking
 python scripts/validate_sdd.py design
 ```
 
-The Cargo and npm checks (build, test, lint, format, `cargo audit`) are not run until WI-008 adds `Cargo.toml` and `app/package.json`. The scripts from WI-006 print a message for each one they skip.
+The Rust checks:
+
+```bash
+cargo fetch --locked
+cargo test --workspace --locked
+cargo audit
+```
+
+The npm checks are not run until WI-008 adds `app/package.json`. The scripts from WI-006 print a message for each one they skip.
+
+## Code layout
+
+The root `Cargo.toml` is a workspace; shared dependency versions are in its `[workspace.dependencies]`, and `Cargo.lock` is committed.
+
+| Path | Holds |
+| :--- | :--- |
+| `crates/ecta-core` | Domain types and the typed settings; no database, UI or HTTP library |
 
 ## Settings
 
 Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Program Files\Tesseract-OCR\tesseract.exe`.
+
+`ecta-core` checks these application settings when it loads them, from named values or from a `settings.json` file. No program reads them yet.
+
+| Name | Default | Allowed |
+| :--- | :--- | :--- |
+| `LLM_URL` | `https://api.deepseek.com` | An `https` address, or `http` to this computer (`localhost`, `127.x.x.x`, `[::1]`); no user name, query, fragment or port 0 |
+| `LLM_MODEL` | `deepseek-flash` | Text without spaces or control characters |
+| `LLM_THINKING` | off | `true` or `false` (in `settings.json`, without quotes) |
+
+An empty value means the default. `settings.json` never holds a key: a name it does not know is refused, and so is a name given twice. An error never repeats any text of the input, so it does not show the unknown name; it lists the allowed ones.
 
 ## Installer rule
 

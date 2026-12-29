@@ -152,11 +152,11 @@ Rollout and rollback
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
-**Exit criteria:** The storage and key-store contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
+**Exit criteria:** The storage contract tests pass on both storage implementations, the key-store contract tests pass on the in-memory fake and on the real Windows Credential Manager adapter, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
 
 AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
 
-Also delivers: a key-store trait for the provider keys, with a Windows Credential Manager adapter (`adr-007`) and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen.
+Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-007`), which is the only one the installed app and ingestion tool use; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
 
 ### WI-009 — Motorcycle catalog and model resolution
 

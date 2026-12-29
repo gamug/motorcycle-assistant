@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ecta-core", "crates/ecta-storage-sqlite", "crates/ecta-testkit"]
+members = ["crates/ecta-core", "crates/ecta-resilience", "crates/ecta-storage-sqlite", "crates/ecta-testkit"]
 resolver = "3"
 
 [workspace.package]
@@ -11,6 +11,7 @@ publish = false
 # Shared versions; Cargo.lock holds the exact ones. Libraries need an Accepted ADR.
 [workspace.dependencies]
 ecta-core = { path = "crates/ecta-core" }
+ecta-resilience = { path = "crates/ecta-resilience" }
 ecta-testkit = { path = "crates/ecta-testkit" }
 indicatif = "0.18.6" # adr-010, for the shared progress helper
 serde = "1.0.230"

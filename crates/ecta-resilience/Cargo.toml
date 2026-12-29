@@ -1,0 +1,13 @@
+[package]
+name = "ecta-resilience"
+description = "Time limit, bounded retries and circuit breaker for the calls Ecta's adapters make."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "test-util"] }

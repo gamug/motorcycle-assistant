@@ -194,10 +194,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ecta-resilience"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "ecta-storage-sqlite"
 version = "0.1.0"
 dependencies = [
  "ecta-core",
+ "ecta-resilience",
  "ecta-testkit",
  "sqlx",
  "tempfile",

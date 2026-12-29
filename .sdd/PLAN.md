@@ -171,6 +171,7 @@ Structure
 - `crates/ecta-keys-windows`: the Windows Credential Manager adapter (`adr-012`).
 - `crates/ecta-dev-env`: reads `.env` and the process environment, for development runs only.
 - `crates/ecta-progress`: the shared helper for long processes, with `indicatif` (`adr-010`).
+- `crates/ecta-resilience`: runs an outside operation with a time limit, bounded retries with growing waits, and a circuit breaker. It uses `tokio`; `ecta-core` does not depend on it.
 - `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`.
 - `crates/spikes/`: a separate Cargo workspace with its own `Cargo.lock`, excluded from the main one. CI does not build it, and nothing in it ships. WI-010 creates the ingestion tool.
 
@@ -194,6 +195,7 @@ Contracts
 - `VectorSearch`: `search(settings, vector, scope, limit)` returns passage IDs with cosine scores, highest first, ties by passage ID. The scope is one catalog entry plus general course material, or general material only. A different embedding model, dimension count or quantization returns `SettingsMismatch` and no results.
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
+- Every adapter that calls a database, a network service or another program runs the call through `ecta-resilience` and limits how many run at once. For SQLite: 10 s in total, 4 connections, at most 3 attempts with waits of 100 and 200 ms, and only for a busy or locked database. After 5 operations in a row fail because the database is unavailable, calls fail at once with `Unavailable` for 30 s, then one trial is allowed. Opening and migrating has its own limit of 60 s.
 
 First schema: `adr-015`, which the owner accepts before TASK-023 starts.
 

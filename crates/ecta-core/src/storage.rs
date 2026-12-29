@@ -108,6 +108,8 @@ pub enum StoreError {
     DuplicatePassage,
     #[error("the storage did not answer in time")]
     Timeout,
+    #[error("the storage is unavailable after repeated failures; try again shortly")]
+    Unavailable,
     #[error("the storage failed")]
     Backend(#[source] Box<dyn std::error::Error + Send + Sync>),
 }

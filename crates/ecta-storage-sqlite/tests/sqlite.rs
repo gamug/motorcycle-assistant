@@ -8,8 +8,10 @@ use ecta_core::{
     IndexSettings, Manual, ManualId, NewPassage, PassageId, PassageStore, Scope, StoreError,
     VectorSearch,
 };
-use ecta_storage_sqlite::SqliteStore;
+use ecta_resilience::Policy;
+use ecta_storage_sqlite::{SqliteLimits, SqliteStore};
 use sqlx::{Connection, Row, SqliteConnection, sqlite::SqliteConnectOptions};
+use tokio::time::sleep;
 
 fn settings() -> IndexSettings {
     IndexSettings {
@@ -40,6 +42,20 @@ fn first_passage() -> PassageId {
         manual: manual("").id,
         page: 1,
         chunk: 0,
+    }
+}
+
+/// Short limits, so that the tests of a locked database do not take long.
+fn quick() -> SqliteLimits {
+    let limits = SqliteLimits::default();
+    SqliteLimits {
+        policy: Policy {
+            first_wait: Duration::from_millis(10),
+            breaker_open: Duration::from_millis(500),
+            ..limits.policy
+        },
+        busy_wait: Duration::from_millis(100),
+        ..limits
     }
 }
 
@@ -217,9 +233,7 @@ async fn a_query_on_a_locked_database_times_out() {
         .await
         .expect("writes");
     store.close().await;
-    let store = SqliteStore::open_with_timeout(&path, Duration::from_millis(200))
-        .await
-        .expect("opens");
+    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
     let mut other = raw(&path).await;
     sqlx::query("BEGIN EXCLUSIVE")
         .execute(&mut other)
@@ -239,7 +253,10 @@ async fn a_query_on_a_locked_database_times_out() {
     assert!(matches!(read, Err(StoreError::Timeout)), "{read:?}");
     let removal = store.remove_manual(&manual("").id).await;
     assert!(matches!(removal, Err(StoreError::Timeout)), "{removal:?}");
-    assert!(started.elapsed() < Duration::from_secs(5));
+    // Four operations, three attempts each, every one waiting for the lock.
+    let elapsed = started.elapsed();
+    assert!(elapsed >= Duration::from_millis(1200), "{elapsed:?}");
+    assert!(elapsed < Duration::from_secs(8), "{elapsed:?}");
 
     sqlx::query("ROLLBACK")
         .execute(&mut other)
@@ -259,7 +276,7 @@ async fn opening_an_up_to_date_database_needs_no_write_lock() {
         .await
         .expect("takes the write lock");
 
-    let opened = SqliteStore::open_with_timeout(&path, Duration::from_millis(200)).await;
+    let opened = SqliteStore::open_with(&path, quick()).await;
     assert!(opened.is_ok(), "{opened:?}");
 }
 
@@ -321,9 +338,7 @@ async fn of_two_writers_at_once_with_different_settings_one_is_refused() {
 async fn a_commit_that_cannot_get_the_lock_writes_nothing() {
     let (store, _folder, path) = new_store().await;
     store.close().await;
-    let store = SqliteStore::open_with_timeout(&path, Duration::from_millis(200))
-        .await
-        .expect("opens");
+    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
     store
         .replace_manual(&settings(), &manual("Invented: earlier."))
         .await
@@ -376,4 +391,183 @@ async fn a_stored_vector_without_a_cosine_is_refused() {
             "{damaged:?}: {found:?}"
         );
     }
+}
+
+#[test]
+fn the_default_limits_are_those_of_the_design() {
+    let expected = SqliteLimits {
+        policy: Policy {
+            total_timeout: Duration::from_secs(10),
+            max_attempts: 3,
+            first_wait: Duration::from_millis(100),
+            breaker_threshold: 5,
+            breaker_open: Duration::from_secs(30),
+        },
+        connections: 4,
+        busy_wait: Duration::from_secs(1),
+        open_timeout: Duration::from_secs(60),
+    };
+    assert_eq!(SqliteLimits::default(), expected);
+}
+
+/// Holds a lock for a while, longer than one attempt waits and shorter than all three.
+async fn hold(connection: &mut SqliteConnection) {
+    sleep(Duration::from_millis(160)).await;
+    sqlx::query("ROLLBACK")
+        .execute(connection)
+        .await
+        .expect("unlocks");
+}
+
+#[tokio::test]
+async fn a_write_that_finds_the_database_busy_is_run_again() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
+    let mut other = raw(&path).await;
+
+    // Busy from the start: the lock of another writer.
+    sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut other)
+        .await
+        .expect("locks");
+    let earlier = manual("Invented: earlier.");
+    let settings = settings();
+    let (written, ()) = tokio::join!(store.replace_manual(&settings, &earlier), hold(&mut other));
+    written.expect("a later attempt writes");
+
+    // Busy only at the commit: a reader in a transaction.
+    sqlx::query("BEGIN")
+        .execute(&mut other)
+        .await
+        .expect("begins");
+    assert_eq!(rows(&mut other, "manual").await, 1);
+    let later = manual("Invented: later.");
+    let (written, ()) = tokio::join!(store.replace_manual(&settings, &later), hold(&mut other));
+    written.expect("a later attempt commits");
+    let passage = store.passage(&first_passage()).await.expect("reads");
+    assert_eq!(passage.expect("there").text, "Invented: later.");
+}
+
+#[tokio::test]
+async fn five_failures_open_the_breaker_until_a_trial_succeeds() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
+    let mut other = raw(&path).await;
+    sqlx::query("BEGIN EXCLUSIVE")
+        .execute(&mut other)
+        .await
+        .expect("locks");
+    for _ in 0..5 {
+        let read = store.passage(&first_passage()).await;
+        assert!(matches!(read, Err(StoreError::Timeout)), "{read:?}");
+    }
+    sqlx::query("ROLLBACK")
+        .execute(&mut other)
+        .await
+        .expect("unlocks");
+
+    // The database is free again, but it is not asked yet, by this handle or a copy of it.
+    let read = store.clone().passage(&first_passage()).await;
+    assert!(matches!(read, Err(StoreError::Unavailable)), "{read:?}");
+    let write = store
+        .replace_manual(&settings(), &manual("Invented: refused."))
+        .await;
+    assert!(matches!(write, Err(StoreError::Unavailable)), "{write:?}");
+
+    sleep(Duration::from_millis(550)).await;
+    assert_eq!(store.passage(&first_passage()).await.expect("reads"), None);
+}
+
+#[tokio::test]
+async fn refusals_do_not_open_the_breaker() {
+    let (store, _folder, _path) = new_store().await;
+    store
+        .replace_manual(&settings(), &manual("Invented: kept."))
+        .await
+        .expect("writes");
+    let other = IndexSettings {
+        embedding_model: "another-model".to_owned(),
+        ..settings()
+    };
+    for _ in 0..6 {
+        let refused = store
+            .replace_manual(&other, &manual("Invented: refused."))
+            .await;
+        assert!(matches!(refused, Err(StoreError::SettingsMismatch { .. })));
+    }
+    assert!(
+        store
+            .passage(&first_passage())
+            .await
+            .expect("reads")
+            .is_some()
+    );
+}
+
+#[tokio::test]
+async fn a_damaged_file_opens_the_breaker() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    // One connection: what another one still remembers of the file would change its answer.
+    let one = SqliteLimits {
+        connections: 1,
+        ..quick()
+    };
+    let store = SqliteStore::open_with(&path, one).await.expect("opens");
+    let damage = vec![b'x'; std::fs::read(&path).expect("reads").len()];
+    std::fs::write(&path, damage).expect("damages the file");
+    for _ in 0..5 {
+        let read = store.passage(&first_passage()).await;
+        assert!(matches!(read, Err(StoreError::Backend(_))), "{read:?}");
+    }
+    let read = store.passage(&first_passage()).await;
+    assert!(matches!(read, Err(StoreError::Unavailable)), "{read:?}");
+}
+
+#[tokio::test]
+async fn opening_waits_for_another_opening_as_long_as_its_own_limit() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    let path = folder.path().join("ecta.db");
+    let options = SqliteConnectOptions::new()
+        .filename(&path)
+        .create_if_missing(true);
+    let mut other = SqliteConnection::connect_with(&options)
+        .await
+        .expect("creates the file");
+    // As a first opening that is writing: nothing can even read.
+    sqlx::query("BEGIN EXCLUSIVE")
+        .execute(&mut other)
+        .await
+        .expect("locks");
+
+    // Its own limit still ends it.
+    let short = SqliteLimits {
+        open_timeout: Duration::from_millis(300),
+        ..quick()
+    };
+    let refused = SqliteStore::open_with(&path, short).await;
+    assert!(matches!(refused, Err(StoreError::Timeout)), "{refused:?}");
+
+    // Far longer than three attempts with the busy wait of a query.
+    let release = async {
+        sleep(Duration::from_millis(1500)).await;
+        sqlx::query("ROLLBACK")
+            .execute(&mut other)
+            .await
+            .expect("unlocks");
+    };
+    let (opened, ()) = tokio::join!(SqliteStore::open_with(&path, quick()), release);
+    let store = opened.expect("opens once the lock is gone");
+
+    // Queries keep their own, short, wait.
+    sqlx::query("BEGIN EXCLUSIVE")
+        .execute(&mut other)
+        .await
+        .expect("locks again");
+    let started = Instant::now();
+    let read = store.passage(&first_passage()).await;
+    assert!(matches!(read, Err(StoreError::Timeout)), "{read:?}");
+    assert!(started.elapsed() < Duration::from_secs(5));
 }

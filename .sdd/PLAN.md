@@ -221,7 +221,7 @@ Run a small local multilingual model, a larger local one and Titan V2 on the pil
 **Interface work:** none  
 **Status:** pending
 
-Compare 8-bit and binary vectors with full precision, record the model and quantization with the index and refuse mismatches. If no local storage option meets the target, ask the owner before returning to Amazon S3 Vectors.
+Compare 8-bit and binary vectors with full precision, record the model and quantization with the index and refuse mismatches. If no local storage option meets the target, ask the owner before returning to Amazon S3 Vectors. Input from the design session (2026-12-29): the owner prefers the local database over S3 Vectors and asked about distributing vectors as Parquet files per brand, built from a Hugging Face database, that the laptop imports. Open: where those files live (manual text is never published) and the dependency and ADR they need.
 
 **Exit criteria:** The owner has chosen the model and quantization that meet at least 90% top-5, or decided on the fallback.
 

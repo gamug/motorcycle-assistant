@@ -15,6 +15,15 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 `PRs` may be `none` only for `FR-001` Work Items. Open the last pull request first, then add its number here in a follow-up commit. `validate_sdd.py tracking` fails on the commit before the number is added; only the head of the pull request has to pass. A closed Work Item is not reopened: further work gets a new one.
 
+## WI-004 — Create folders and non-programmatic dependencies
+
+- **FR:** FR-001
+- **Tasks:** TASK-011, TASK-012
+- **Acceptance criteria:** AC-FR001-04
+- **PRs:** none
+- **Completed:** 2026-12-29
+- **Evidence:** ignore rules checked with `git check-ignore`; `.env.example` keys match `docs/PRODUCT.md`; Rust 1.100.1 and Node 24.19.0 resolve; no source code added. `Cargo.toml`, `app/package.json`, `app/tsconfig.json` and `tauri.conf.json` are created with the skeleton in WI-008.
+
 ## WI-003 — Render constitution.md and synchronize SDD objects
 
 - **FR:** FR-001

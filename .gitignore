@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ecta: manuals and local data never go to the public repository
+input/
+data/
+*.pdf
+*.db
+*.db-shm
+*.db-wal
+
+# Node, Svelte and Tauri
+node_modules/
+.svelte-kit/
+app/src-tauri/gen/
+# The Python "lib/" rule above must not hide Svelte's src/lib
+!app/src/lib/

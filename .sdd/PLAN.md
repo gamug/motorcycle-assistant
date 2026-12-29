@@ -58,7 +58,7 @@ Then create or update all SDD objects under `.sdd/`—`SPEC.md`, `PLAN.md`, `TAS
 **Parent:** FR-001  
 **Depends on:** WI-003  
 **Acceptance criteria:** AC-FR001-04  
-**Status:** pending
+**Status:** done
 
 Create the directories, configuration locations, documentation locations, environment templates, container metadata, and other non-programmatic dependencies selected in `docs/PRODUCT.md`. Do not implement application source code in this WI.
 

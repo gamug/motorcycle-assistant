@@ -2,7 +2,7 @@
 
 Task register for the hierarchy `FR-001 > WI > Task` defined in [`PLAN.md`](./PLAN.md). Every task has exactly one parent Work Item.
 
-**Completed Work Items:** WI-001, WI-002, WI-003
+**Completed Work Items:** WI-001, WI-002, WI-003, WI-004
 
 `$SKILL_DIR` is the directory containing the `sdd-init` skill's `SKILL.md` (see "Running the tooling" there); commands run from the project root.
 
@@ -14,26 +14,6 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Tier:** cheap, medium, or strong (`medium` when Trivial is yes); one-line reason
 - **Trivial:** yes or no; one-line reason
 ```
-
-## WI-004 — Create folders and non-programmatic dependencies
-
-- [ ] **Done** (checked only when every task below is checked)
-
-### TASK-011 — Create the approved project structure
-
-- [ ] **Done**
-- **Work Item:** WI-004
-- **Depends on:** TASK-010
-- **Acceptance criteria:** AC-FR001-04
-- **Action:** Create approved folders, configuration locations, documentation paths, environment templates, and other non-programmatic dependencies.
-
-### TASK-012 — Verify non-programmatic dependencies
-
-- [ ] **Done**
-- **Work Item:** WI-004
-- **Depends on:** TASK-011
-- **Acceptance criteria:** AC-FR001-04
-- **Action:** Check that the structure matches PRODUCT.md and constitution.md without adding application source code.
 
 ## WI-005 — Set up the system environment
 

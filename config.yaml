@@ -1,0 +1,142 @@
+# Project configuration. Every value comes from docs/PRODUCT.md; its source
+# is recorded in the 'Configuration Decisions' table there.
+project:
+  name: Ecta Chatbot (rebuild)
+  kind: local desktop application with a command-line ingestion tool
+  excluded_components:
+  - backend server
+  - cloud hosting
+  - mobile app
+  - user accounts
+  source_dir: crates
+  tests_dir: crates/*/tests
+  integration_branch: master
+runtime:
+  language: Rust
+  version: 1.100.1
+  package_manager: cargo
+  lockfile: Cargo.lock
+  dependency_manifest: Cargo.toml
+project_structure:
+  tests:
+    rust_unit: beside the code
+    rust_integration: each crate's tests/ folder
+    frontend: beside the components in app/
+    fixtures: built from invented data; temporary databases and fakes for the LLM and embeddings
+  config:
+    rust_workspace: Cargo.toml
+    clippy: clippy.toml
+    rustfmt: rustfmt.toml
+    tauri: tauri.conf.json
+    frontend: app/package.json
+    typescript: app/tsconfig.json
+naming:
+  mappings:
+    assistant: Ecta
+    source document: manual
+    retrieved text unit: passage
+    motorcycle list: catalog
+    maker: brand
+    motorcycle model: model
+    fact store: knowledge graph
+ui:
+  has_interface: 'true'
+  kinds:
+  - desktop app
+agent:
+  instruction_file: CLAUDE.md
+  must_exist: 'true'
+  tracked: 'true'
+  init_command_if_missing: /init
+  must_reference:
+  - .sdd/constitution.md
+  - .sdd/SPEC.md
+  destructive_history_boundary:
+    rule: ask the user before any reset, checkout over changes, force-push or branch deletion
+  scope_expansion_requires_approval:
+  - new services or heavy dependencies
+  - database schema or provider changes
+  - paid bulk ingestion
+  leave_on_pr_branch: 'yes'
+agents:
+  enabled: 'true'
+  tiers:
+    cheap: claude-haiku-5-5
+    medium: claude-sonnet-5-6
+    strong: claude-opus-5-6
+long_running:
+  progress_library: indicatif
+commands:
+  dependency_install: cargo fetch --locked && npm --prefix app ci
+  test: cargo test --workspace && npm --prefix app test
+  ci_test: cargo test --workspace --locked && npm --prefix app test
+  lint: cargo clippy --all-targets -- -D warnings && npm --prefix app run lint
+  format_check: cargo fmt --check && npm --prefix app run format:check
+  type_check: cargo check --workspace --all-targets && npm --prefix app run check
+  pre_commit: bash scripts/check.sh
+quality:
+  ci_file: .github/workflows/validators.yml
+  ci_gate_order:
+  - cargo fmt --check
+  - cargo clippy --all-targets -- -D warnings
+  - cargo test --workspace --locked
+  - cargo audit
+  - npm --prefix app run format:check
+  - npm --prefix app run lint
+  - npm --prefix app run check
+  - npm --prefix app test
+  - gitleaks detect
+  - python scripts/validate_sdd.py tracking
+  - python scripts/validate_sdd.py design
+  commit_hook: cocogitto
+  secret_scanner: gitleaks
+code_git:
+  direct_commits_to_integration_branch: 'no'
+  unrelated_work_on_inflight_pr: goes to its own branch and pull request
+  commit_trailer: 'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>'
+  pr_trailer: 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+review:
+  min_rounds: '2'
+domain_sections:
+- title: Grounding and citations
+  rules:
+  - Every technical value and statement comes from retrieved manual text or from graph facts linked to it; no model-knowledge enrichment.
+  - Every citation gives file and page and is validated against the retrieved passages before the answer is shown.
+  - When no passage passes the relevance threshold, the answer says the information was not found and gives no technical values.
+- title: Motorcycle catalog
+  rules:
+  - Brand and model are separate fields with aliases, in a validated and versioned catalog that is the source of truth.
+  - An ambiguous or low-confidence match asks the mechanic to choose among candidates.
+- title: Retrieval and embeddings
+  rules:
+  - Retrieval is limited to the resolved motorcycle and general course material, and applies a relevance threshold.
+  - The embedding model and quantization are recorded with the stored vectors; a mismatch with the configuration refuses the search and reports it.
+- title: Knowledge graph
+  rules:
+  - Every entity and relation passes the graph schema and has a source file and page; rejected ones are reported.
+  - Each fact type (specifications, procedures, symptoms and causes, fault codes) is reviewed on a sample before release.
+- title: Manual ingestion
+  rules:
+  - Ingestion is idempotent and resumable and never duplicates passages.
+  - Every processed, skipped and failed file is reported with its reason.
+  - Text read with OCR is flagged.
+- title: Privacy and manual rights
+  rules:
+  - Only the data listed in adr-009 leaves the laptop.
+  - Manuals, provider keys and links to the manuals are never committed to Git.
+- title: Evaluation
+  rules:
+  - Changes to retrieval, models or prompts are measured against the evaluation set before merge.
+known_constraints:
+- Windows 11 only for the MVP.
+- App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.
+- Provider keys are held in Windows Credential Manager, never in the installer or in Git.
+- 'The repository is public: manuals and links to them are never committed.'
+- At most 3 LLM calls per question; no monthly budget is set for the MVP.
+- Usage rights of the manuals and provider terms are confirmed before bulk ingestion.
+- The Catena-X ontologies (CC-BY-4.0) are attributed in the app.
+governance:
+  version: 1.0.0
+  ratified: '2026-12-29'
+  last_amended: '2026-12-29'
+  amendment_log_source: .sdd/CHANGELOG.md

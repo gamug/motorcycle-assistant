@@ -1,0 +1,2 @@
+# clippy settings. The defaults apply until a change is agreed.
+# Warnings are errors through the lint command in config.yaml.

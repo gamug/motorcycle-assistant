@@ -1,0 +1,291 @@
+# Implementation Plan
+
+## FR-001 — Discover and initialize the project
+
+FR-001 is the initialization requirement, fulfilled by completing WI-001 through WI-006 in order. Product requirements, numbered from FR-002, are defined in `docs/PRODUCT.md` and `SPEC.md`.
+
+### Acceptance criteria
+
+The acceptance criteria `AC-FR001-01` through `AC-FR001-06` are defined in [`SPEC.md`](./SPEC.md#acceptance-criteria). Each Work Item below names the criterion it satisfies.
+
+## Work items
+
+### WI-001 — Run the discovery skill and create PRODUCT.md
+
+**Parent:** FR-001  
+**Depends on:** none  
+**Acceptance criteria:** AC-FR001-01  
+**Status:** done
+
+Run [`SKILL.md`](../skills/sdd-init/SKILL.md) through all six phases. Collect the user's problem definition, actors, workflows, requirements, user stories, stack evaluation, ADRs, environment and governance decisions, risks, and roadmap in `docs/PRODUCT.md`, built from the skill's `templates/product-template.md`, and seed the root `adr.md` from its ADRs. Discovery runs first: no other FR-001 work starts before it, and `validate_config.py` refuses to run until `docs/PRODUCT.md` is approved; it does not check `adr.md`, so the acceptance of the seeded ADRs is a manual exit criterion below.
+
+The skill must ask focused questions interactively. It must not guess missing inputs. When an answer is required, the question must state what decision is needed, why it affects the project, and what concrete options or examples the user should consider.
+
+**Exit criteria:** Every `UNRESOLVED:` decision has been resolved with the user, `docs/PRODUCT.md` records the user's approval and the hash of the approved content in its `## Approval` section, `validate_discovery.py docs/PRODUCT.md` passes without `--draft`, and every seeded ADR in `adr.md` is `Accepted` with `Approved by` and `Approved on` filled from the approver and first approval date recorded in `docs/PRODUCT.md`.
+
+### WI-002 — Create config.yaml
+
+**Parent:** FR-001  
+**Depends on:** WI-001 (approved `docs/PRODUCT.md` and accepted seeded ADRs)  
+**Acceptance criteria:** AC-FR001-02  
+**Status:** done
+
+Build root `config.yaml` from scratch with `validate_config.py scaffold`, which lists every key required by the generic `$SKILL_DIR/memory/constitution.md` template and the PRODUCT.md section each one usually comes from.
+
+1. Fill values that `docs/PRODUCT.md` states explicitly, with source `PRODUCT.md § <section>`. The cited section must have no subsections and contain each value (every item, for lists and maps) as a whole token.
+2. Define the project's domain sections (`domain_sections`) from the use cases, requirements, ADRs, and risks, and confirm them with the user. The template carries no domain rules of its own. Their source is always `user, YYYY-MM-DD`.
+3. Ask the user for every other value. A value PRODUCT.md only implies is proposed and confirmed, never written silently. Record answers with source `user, YYYY-MM-DD`.
+
+Every value and its source is recorded in the `Configuration Decisions` table of `docs/PRODUCT.md`. `validate_config.py check` must pass.
+
+**Exit criteria:** `check` passes: every key is defined and has a recorded source matching its value.
+
+### WI-003 — Render constitution.md and synchronize SDD objects
+
+**Parent:** FR-001  
+**Depends on:** WI-002  
+**Acceptance criteria:** AC-FR001-03  
+**Status:** done
+
+Render `.sdd/constitution.md` from root `config.yaml` and the immutable `$SKILL_DIR/memory/constitution.md` template with `validate_config.py render`. Rendering re-runs `check` and fails on any missing value or leftover placeholder; no questions are asked in this WI. The rendered file is never edited by hand: any later `config.yaml` change updates its `Configuration Decisions` row and re-runs `render`.
+
+Then create or update all SDD objects under `.sdd/`—`SPEC.md`, `PLAN.md`, `TASKS.md`, and `CHANGELOG.md`—to match the approved `docs/PRODUCT.md` definition while preserving the `FR > WI > Task` hierarchy and traceability. `FR-001` stays the initialization requirement; product requirements are numbered from `FR-002`. Task and Work Item progress starts being tracked in `.sdd/TASKS.md` here, with WI-001 to WI-003 recorded in `.sdd/CHANGELOG.md` and WI-004 to WI-006 open.
+
+**Exit criteria:** `validate_config.py render --verify` passes, and all SDD objects agree with `docs/PRODUCT.md`.
+
+### WI-004 — Create folders and non-programmatic dependencies
+
+**Parent:** FR-001  
+**Depends on:** WI-003  
+**Acceptance criteria:** AC-FR001-04  
+**Status:** done
+
+Create the directories, configuration locations, documentation locations, environment templates, container metadata, and other non-programmatic dependencies selected in `docs/PRODUCT.md`. Do not implement application source code in this WI.
+
+**Exit criteria:** Required non-programmatic project structure exists and matches the approved constitution and PRODUCT definition.
+
+### WI-005 — Set up the system environment
+
+**Parent:** FR-001  
+**Depends on:** WI-004  
+**Acceptance criteria:** AC-FR001-05  
+**Status:** pending
+
+Set up the development environment using the approach selected in `docs/PRODUCT.md`: devcontainer, Docker, host tooling, or an explicitly approved no-container setup. Configure runtimes, package managers, services, environment variables, quality tools, and CI prerequisites as applicable.
+
+**Exit criteria:** The selected environment can be created and the documented baseline checks can run without committed secrets. The Cargo and npm manifests arrive in WI-008, so until then the checks that need one are skipped with a message that says so.
+
+### WI-006 — Automate environment reproduction
+
+**Parent:** FR-001  
+**Depends on:** WI-005  
+**Acceptance criteria:** AC-FR001-06  
+**Status:** pending
+
+Create the automation needed to reproduce the environment setup from a clean checkout. Prefer `scripts/init.sh` when compatible with the approved environment; otherwise use the project-appropriate equivalent and document why. Configure the fork's pre-commit hook and `.github/workflows/validators.yml` with the project's own quality gates. Copy `validate_sdd.py` from the skill to `scripts/` unchanged and run `python scripts/validate_sdd.py tracking` and `python scripts/validate_sdd.py design` in CI, on pull requests and on pushes to the integration branch. The discovery and configuration validators serve initialization only and are not part of them.
+
+**Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate or dependency install is skipped, with a message, only while its manifest does not exist. `indicatif` is added to `Cargo.toml` in WI-008.
+
+The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run.
+
+## Product Work Items
+
+Each design record (architecture, contracts, risks, verification) and its tasks are added by a planning pull request before the Work Item starts, as the constitution's Agent tiers section describes.
+
+### WI-007 — Design the interface with the user
+
+**Parent:** FR-003  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-022  
+**Depends on:** WI-006  
+**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR009-01, AC-FR010-01, AC-FR011-01, AC-FR012-01, AC-FR022-01  
+**Interface work:** design  
+**Status:** pending
+
+Design the screens with the user in `docs/design/`: collect the UX stories, hold the design session, build the pages, and get the user's approval. This Work Item writes no interface code.
+
+**Exit criteria:** Every requirement it covers has a screen view, and the user has approved every page in `docs/design/decisions.md`.
+
+The design is in Spanish and includes a settings screen where the provider keys are entered.
+
+### WI-008 — Workspace, configuration, storage interfaces and library spikes
+
+**Parent:** FR-020  
+**Also covers:** none  
+**Depends on:** WI-006  
+**Acceptance criteria:** AC-FR020-01  
+**Interface work:** none  
+**Status:** pending
+
+Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
+
+**Exit criteria:** The storage contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
+
+AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
+
+### WI-009 — Motorcycle catalog and model resolution
+
+**Parent:** FR-002  
+**Also covers:** none  
+**Depends on:** WI-008  
+**Acceptance criteria:** AC-FR002-01  
+**Interface work:** none  
+**Status:** pending
+
+Build the versioned catalog from a draft generated from `brand.json`, review it, and resolve names and aliases to entries or candidates.
+
+**Exit criteria:** Resolution is at least 95% correct on a labelled set of 100 questions.
+
+### WI-010 — Manual ingestion on a pilot subset
+
+**Parent:** FR-013  
+**Also covers:** FR-014, FR-015  
+**Depends on:** WI-009  
+**Acceptance criteria:** AC-FR013-01, AC-FR014-01, AC-FR014-02, AC-FR015-01  
+**Interface work:** none  
+**Status:** pending
+
+Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and a report. Usage rights of the manuals are confirmed first.
+
+**Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
+
+Also delivers: the cost per ingested manual is measured and reported.
+
+### WI-011 — Evaluation set and retrieval harness
+
+**Parent:** FR-004  
+**Also covers:** none  
+**Depends on:** WI-010  
+**Acceptance criteria:** AC-FR004-01  
+**Interface work:** none  
+**Status:** pending
+
+Label at least 50 questions with their correct pages and build the harness that measures top-5 accuracy, index size, ingestion time and query latency.
+
+**Exit criteria:** The labelled evaluation set exists and the harness produces its report, tested with fake embeddings. Reports on real models come from WI-012.
+
+### WI-012 — Compare embedding models
+
+**Parent:** FR-021  
+**Also covers:** none  
+**Depends on:** WI-011  
+**Acceptance criteria:** AC-FR021-01  
+**Interface work:** none  
+**Status:** pending
+
+Run a small local multilingual model, a larger local one and Titan V2 on the pilot, measuring accuracy, disk use, compute time and cost (`adr-008`).
+
+**Exit criteria:** A report compares the three models at full precision.
+
+### WI-013 — Evaluate quantization and choose the index
+
+**Parent:** FR-021  
+**Also covers:** FR-022  
+**Depends on:** WI-012  
+**Acceptance criteria:** AC-FR021-01, AC-FR022-01  
+**Interface work:** none  
+**Status:** pending
+
+Compare 8-bit and binary vectors with full precision, record the model and quantization with the index and refuse mismatches. If no local storage option meets the target, ask the owner before returning to Amazon S3 Vectors.
+
+**Exit criteria:** The owner has chosen the model and quantization that meet at least 90% top-5, or decided on the fallback.
+
+### WI-014 — Knowledge graph schema
+
+**Parent:** FR-016  
+**Also covers:** none  
+**Depends on:** WI-008  
+**Acceptance criteria:** AC-FR016-01  
+**Interface work:** none  
+**Status:** pending
+
+Node and edge tables mapped from the Catena-X ontology and extended with workshop concepts.
+
+**Exit criteria:** The schema is created by migration and covers the four fact types.
+
+### WI-015 — Extract specifications for one model
+
+**Parent:** FR-017  
+**Also covers:** FR-018  
+**Depends on:** WI-010, WI-014  
+**Acceptance criteria:** AC-FR017-01, AC-FR018-01  
+**Interface work:** none  
+**Status:** pending
+
+Extract specifications with units and source pages, validate them and reject invalid ones.
+
+**Exit criteria:** A reviewed sample is accepted by the owner.
+
+### WI-016 — Extract procedures, symptoms and causes, and fault codes
+
+**Parent:** FR-017  
+**Also covers:** FR-018  
+**Depends on:** WI-015  
+**Acceptance criteria:** AC-FR017-01, AC-FR018-01  
+**Interface work:** none  
+**Status:** pending
+
+Add the remaining fact types one at a time, each with its own reviewed sample.
+
+**Exit criteria:** Each fact type has an accepted sample.
+
+### WI-017 — Grounded answer pipeline
+
+**Parent:** FR-004  
+**Also covers:** FR-005, FR-006, FR-011, FR-012, FR-019  
+**Depends on:** WI-013, WI-016  
+**Acceptance criteria:** AC-FR004-01, AC-FR005-01, AC-FR006-01, AC-FR011-01, AC-FR012-01, AC-FR019-01  
+**Interface work:** none  
+**Status:** pending
+
+Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and passages, answer with validated citations, at most 3 LLM calls.
+
+**Exit criteria:** The evaluation set meets the targets and every statement traces to a cited page.
+
+Also delivers: answers are in Spanish, and the cost per question is measured and reported.
+
+Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first token within 5 s, full answer within 30 s, 95th percentile) are measured.
+
+Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
+
+### WI-018 — Chat interface and conversations
+
+**Parent:** FR-003  
+**Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022  
+**Depends on:** WI-007, WI-017  
+**Acceptance criteria:** AC-FR003-01, AC-FR005-01, AC-FR006-01, AC-FR007-01, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR022-01  
+**Interface work:** code  
+**Status:** pending
+
+Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages.
+
+**Exit criteria:** The covered criteria pass and the screens match their approved pages.
+
+Also delivers: the interface is in Spanish, and a settings screen stores the provider keys in Windows Credential Manager.
+
+Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
+
+### WI-019 — Reports, coverage and Windows installer
+
+**Parent:** FR-009  
+**Also covers:** FR-010  
+**Depends on:** WI-007, WI-018  
+**Acceptance criteria:** AC-FR009-01, AC-FR010-01  
+**Interface work:** code  
+**Status:** pending
+
+Downloadable report, capability and coverage listing, and the Windows installer.
+
+**Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
+
+Also delivers: a database backup (`RSK-009`) and the Catena-X CC-BY-4.0 attribution shown in the app.
+
+Also delivers: user input is never used as a report file name.
+
+## Planning rules
+
+- `TASKS.md` contains the tasks of a Work Item once it is designed, with one explicit parent WI per task.
+- Work Items and tasks must be completed in dependency order.
+- Every Work Item has a `**Status:**` line: `pending`, `in progress`, or `done`. It is `done` exactly when the Work Item is in `CHANGELOG.md`.
+- Material ambiguity is a question for the user, not an implementation guess.
+- When `.sdd/constitution.md` has an "Agent tiers" section, the Manager's split of a Work Item into tasks, and the `Tier` and `Trivial` choice of each task, are reviewed in the planning pull request before the first task starts. The user can overrule them.
+- When `.sdd/constitution.md` has an "Interface design" section, the design Work Item is planned before any Work Item that writes interface code, and each of those Work Items depends on it. A screen added after it is done gets a new design Work Item of the same shape.

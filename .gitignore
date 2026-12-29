@@ -1,0 +1,36 @@
+# Secrets and local settings: the repository is public
+.env
+.env.*
+!.env.example
+.envrc
+
+# Manuals and local data
+/input/
+/data/
+*.pdf
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Rust and Tauri
+target/
+app/src-tauri/gen/
+
+# Node and Svelte
+node_modules/
+.svelte-kit/
+/app/build/
+/app/dist/
+
+# Python, used by the SDD scripts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Logs
+*.log

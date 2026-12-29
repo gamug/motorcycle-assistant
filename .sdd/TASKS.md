@@ -21,7 +21,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-021 — Create the Cargo workspace and typed configuration
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-008
 - **Depends on:** TASK-020
 - **Acceptance criteria:** AC-FR020-01

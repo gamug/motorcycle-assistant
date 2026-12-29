@@ -1,7 +1,10 @@
 //! The SQLite adapter of the storage interfaces (`adr-005`), with the schema of `adr-015`.
 //!
-//! Every operation is one transaction and ends within the store's timeout. The same writes to a
-//! new database give a byte-identical file.
+//! Every write is one transaction. The database work of an operation ends within the store's
+//! timeout, except the commit of a write: it is never cut off, so that an error never stands for a
+//! write that happened. SQLite's busy timeout bounds its wait for a lock, so a write can take up
+//! to about twice the store's timeout. The same writes to a new database give a byte-identical
+//! file.
 
 use std::error::Error;
 use std::future::Future;
@@ -14,7 +17,7 @@ use ecta_core::{
 };
 use sqlx::migrate::{MigrateError, Migrator};
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePool, SqlitePoolOptions, SqliteRow};
-use sqlx::{Row, Sqlite, SqliteConnection, Transaction};
+use sqlx::{AssertSqlSafe, Row, Sqlite, SqliteConnection, Transaction};
 
 static MIGRATOR: Migrator = sqlx::migrate!("./migrations");
 
@@ -22,6 +25,9 @@ const TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECTIONS: u32 = 4;
 /// SQLite's codes for a database or table that another connection has locked.
 const LOCKED: [u8; 2] = [5, 6];
+
+/// Whether sqlx's record of a migration still holds when it ran or how long it took.
+const UNFIXED: &str = "installed_on <> '1970-01-01 00:00:00' OR execution_time <> 0";
 
 /// Manuals, passages and vectors in one SQLite file.
 #[derive(Debug, Clone)]
@@ -36,7 +42,7 @@ impl SqliteStore {
         Self::open_with_timeout(path, TIMEOUT).await
     }
 
-    /// Like [`SqliteStore::open`], with another limit for each operation.
+    /// Like [`SqliteStore::open`], with another timeout.
     pub async fn open_with_timeout(path: &Path, timeout: Duration) -> Result<Self, StoreError> {
         let options = SqliteConnectOptions::new()
             .filename(path)
@@ -54,7 +60,9 @@ impl SqliteStore {
             .await
             .map_err(failure)?;
         let store = Self { pool, timeout };
-        store.within(store.migrate()).await?;
+        if let Some(transaction) = store.within(store.migrate()).await? {
+            transaction.commit().await.map_err(failure)?;
+        }
         Ok(store)
     }
 
@@ -63,18 +71,56 @@ impl SqliteStore {
         self.pool.close().await;
     }
 
-    async fn migrate(&self) -> Result<(), StoreError> {
-        MIGRATOR.run(&self.pool).await.map_err(migration_failure)?;
+    /// Applies the missing migrations. When that means writing, it returns the transaction to
+    /// commit. A database that is up to date is only read, so it opens while another writes.
+    async fn migrate(&self) -> Result<Option<Transaction<'static, Sqlite>>, StoreError> {
+        if !self.needs_migration().await? {
+            // Still checks that the database and the program agree on the migrations.
+            MIGRATOR.run(&self.pool).await.map_err(migration_failure)?;
+            return Ok(None);
+        }
+        // Under the write lock from the start, so that of two first openings the second waits and
+        // then finds the work done.
+        let mut transaction = self.writer().await?;
+        MIGRATOR
+            .run_direct(None, &mut *transaction, false)
+            .await
+            .map_err(migration_failure)?;
         // sqlx notes when each migration ran and how long it took. Nothing reads either, and
         // they would make two databases of the same writes differ.
-        sqlx::query(
-            "UPDATE _sqlx_migrations SET installed_on = '1970-01-01 00:00:00', execution_time = 0
-             WHERE installed_on <> '1970-01-01 00:00:00' OR execution_time <> 0",
+        let fix = format!(
+            "UPDATE _sqlx_migrations
+             SET installed_on = '1970-01-01 00:00:00', execution_time = 0 WHERE {UNFIXED}"
+        );
+        sqlx::query(AssertSqlSafe(fix))
+            .execute(&mut *transaction)
+            .await
+            .map_err(failure)?;
+        Ok(Some(transaction))
+    }
+
+    /// Whether a migration is missing or its record has yet to be fixed.
+    async fn needs_migration(&self) -> Result<bool, StoreError> {
+        let table: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM sqlite_schema WHERE name = '_sqlx_migrations'",
         )
-        .execute(&self.pool)
+        .fetch_one(&self.pool)
         .await
         .map_err(failure)?;
-        Ok(())
+        if table == 0 {
+            return Ok(true);
+        }
+        let query = format!("SELECT version, {UNFIXED} FROM _sqlx_migrations");
+        let applied: Vec<(i64, bool)> = sqlx::query_as(AssertSqlSafe(query))
+            .fetch_all(&self.pool)
+            .await
+            .map_err(failure)?;
+        let missing = MIGRATOR.iter().any(|migration| {
+            applied
+                .iter()
+                .all(|(version, _)| *version != migration.version)
+        });
+        Ok(missing || applied.iter().any(|(_, unfixed)| *unfixed))
     }
 
     async fn within<T>(
@@ -110,8 +156,7 @@ impl PassageStore for SqliteStore {
                 Ok(transaction)
             })
             .await?;
-        // Outside the timeout: giving up on a commit would not say whether it happened. The busy
-        // timeout still bounds it.
+        // Outside the timeout: giving up on a commit would not say whether it happened.
         transaction.commit().await.map_err(failure)
     }
 
@@ -186,7 +231,7 @@ impl VectorSearch for SqliteStore {
             .await?;
         let candidates = rows
             .iter()
-            .map(|row| candidate(row, vector.len()))
+            .map(|row| candidate(row, settings))
             .collect::<Result<Vec<_>, _>>()?;
         Ok(rank(vector, candidates, limit))
     }
@@ -291,7 +336,10 @@ async fn write(connection: &mut SqliteConnection, manual: &Manual) -> Result<(),
     Ok(())
 }
 
-fn candidate(row: &SqliteRow, dimensions: usize) -> Result<(PassageId, Vec<f32>), StoreError> {
+fn candidate(
+    row: &SqliteRow,
+    settings: &IndexSettings,
+) -> Result<(PassageId, Vec<f32>), StoreError> {
     let id = PassageId {
         manual: ManualId::new(row.try_get::<String, _>("manual_id").map_err(failure)?)?,
         page: row.try_get("page").map_err(failure)?,
@@ -299,13 +347,15 @@ fn candidate(row: &SqliteRow, dimensions: usize) -> Result<(PassageId, Vec<f32>)
     };
     let data: Vec<u8> = row.try_get("data").map_err(failure)?;
     let (values, rest) = data.as_chunks::<4>();
-    if values.len() != dimensions || !rest.is_empty() {
-        return Err(StoreError::Backend(
-            "a stored vector has the wrong size".into(),
-        ));
+    let vector: Vec<f32> = values
+        .iter()
+        .map(|bytes| f32::from_le_bytes(*bytes))
+        .collect();
+    // A damaged row would otherwise score as no number and take a place in the answer.
+    if !rest.is_empty() || settings.check_vector(&vector).is_err() {
+        return Err(StoreError::Backend("a stored vector cannot be used".into()));
     }
-    let vector = values.iter().map(|bytes| f32::from_le_bytes(*bytes));
-    Ok((id, vector.collect()))
+    Ok((id, vector))
 }
 
 /// A lock that outlasted the busy timeout and a wait for a connection are both timeouts.

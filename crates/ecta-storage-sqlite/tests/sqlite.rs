@@ -248,3 +248,132 @@ async fn a_query_on_a_locked_database_times_out() {
     let passage = store.passage(&first_passage()).await.expect("reads");
     assert_eq!(passage.expect("still there").text, "Invented: earlier.");
 }
+
+#[tokio::test]
+async fn opening_an_up_to_date_database_needs_no_write_lock() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    let mut other = raw(&path).await;
+    sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut other)
+        .await
+        .expect("takes the write lock");
+
+    let opened = SqliteStore::open_with_timeout(&path, Duration::from_millis(200)).await;
+    assert!(opened.is_ok(), "{opened:?}");
+}
+
+#[tokio::test]
+async fn first_opens_of_a_new_file_at_the_same_time_all_succeed() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    // A race does not happen every time, so it gets many chances.
+    for round in 0..30 {
+        let path = folder.path().join(format!("{round}.db"));
+        let (one, two, three) = tokio::join!(
+            SqliteStore::open(&path),
+            SqliteStore::open(&path),
+            SqliteStore::open(&path),
+        );
+        for opened in [one, two, three] {
+            let store = opened.unwrap_or_else(|error| panic!("round {round}: {error:?}"));
+            store.close().await;
+        }
+    }
+}
+
+#[tokio::test]
+async fn of_two_writers_at_once_with_different_settings_one_is_refused() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    let other = IndexSettings {
+        embedding_model: "another-model".to_owned(),
+        ..settings()
+    };
+    for round in 0..20 {
+        let path = folder.path().join(format!("{round}.db"));
+        let first = SqliteStore::open(&path).await.expect("opens");
+        let second = SqliteStore::open(&path).await.expect("opens");
+        let mut theirs = manual("Invented: theirs.");
+        theirs.id = ManualId::new("b".repeat(64)).expect("a valid ID");
+
+        let (mine, ours) = (settings(), manual("Invented: mine."));
+        let (one, two) = tokio::join!(
+            first.replace_manual(&mine, &ours),
+            second.replace_manual(&other, &theirs),
+        );
+        let (winner, refused) = match (one, two) {
+            (Ok(()), Err(error)) => (&mine, error),
+            (Err(error), Ok(())) => (&other, error),
+            results => panic!("round {round}: {results:?}"),
+        };
+        assert!(
+            matches!(refused, StoreError::SettingsMismatch { .. }),
+            "round {round}: {refused:?}"
+        );
+        let mut connection = raw(&path).await;
+        assert_eq!(rows(&mut connection, "manual").await, 1);
+        assert_eq!(rows(&mut connection, "passage_vector").await, 1);
+        let found = first.search(winner, &[1.0, 0.0], &Scope::General, 9).await;
+        assert_eq!(found.expect("the winner's settings").len(), 1);
+    }
+}
+
+#[tokio::test]
+async fn a_commit_that_cannot_get_the_lock_writes_nothing() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    let store = SqliteStore::open_with_timeout(&path, Duration::from_millis(200))
+        .await
+        .expect("opens");
+    store
+        .replace_manual(&settings(), &manual("Invented: earlier."))
+        .await
+        .expect("writes");
+    // A reader in a transaction lets a writer start, but not commit.
+    let mut other = raw(&path).await;
+    sqlx::query("BEGIN")
+        .execute(&mut other)
+        .await
+        .expect("begins");
+    assert_eq!(rows(&mut other, "manual").await, 1);
+
+    let write = store
+        .replace_manual(&settings(), &manual("Invented: later."))
+        .await;
+    assert!(matches!(write, Err(StoreError::Timeout)), "{write:?}");
+    sqlx::query("ROLLBACK")
+        .execute(&mut other)
+        .await
+        .expect("unlocks");
+
+    let passage = store.passage(&first_passage()).await.expect("reads");
+    assert_eq!(passage.expect("still there").text, "Invented: earlier.");
+    store
+        .replace_manual(&settings(), &manual("Invented: later."))
+        .await
+        .expect("the connection is usable again");
+}
+
+#[tokio::test]
+async fn a_stored_vector_without_a_cosine_is_refused() {
+    let (store, _folder, path) = new_store().await;
+    store
+        .replace_manual(&settings(), &manual("Invented: damaged."))
+        .await
+        .expect("writes");
+    let mut connection = raw(&path).await;
+    for damaged in [[0.0, 0.0], [f32::NAN, 1.0], [1.0, f32::INFINITY]] {
+        let data: Vec<u8> = damaged.iter().flat_map(|v: &f32| v.to_le_bytes()).collect();
+        sqlx::query("UPDATE passage_vector SET data = ?")
+            .bind(data)
+            .execute(&mut connection)
+            .await
+            .expect("damages the vector");
+        let found = store
+            .search(&settings(), &[1.0, 0.0], &Scope::General, 1)
+            .await;
+        assert!(
+            matches!(found, Err(StoreError::Backend(_))),
+            "{damaged:?}: {found:?}"
+        );
+    }
+}

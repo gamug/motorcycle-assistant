@@ -253,13 +253,15 @@ This section applies to Work Items from `FR-002` onward. A Work Item that had al
 ## {{this.title}}
 
 {{#each this.rules}}
-- {{this}} {{/each}}
+- {{this}}
+{{/each}}
 
 {{/each}} {{/if}}
 ## Project-specific constraints
 
 {{#each known_constraints}}
-- {{this}} {{/each}}
+- {{this}}
+{{/each}}
 
 ## Governance
 

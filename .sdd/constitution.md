@@ -271,42 +271,56 @@ bash scripts/check.sh             # all local gates
  
 ## Grounding and citations
 
-- Every technical value and statement comes from retrieved manual text or from graph facts linked to it; no model-knowledge enrichment. - Every citation gives file and page and is validated against the retrieved passages before the answer is shown. - When no passage passes the relevance threshold, the answer says the information was not found and gives no technical values. 
+- Every technical value and statement comes from retrieved manual text or from graph facts linked to it; no model-knowledge enrichment.
+- Every citation gives file and page and is validated against the retrieved passages before the answer is shown.
+- When no passage passes the relevance threshold, the answer says the information was not found and gives no technical values.
 
 
 ## Motorcycle catalog
 
-- Brand and model are separate fields with aliases, in a validated and versioned catalog that is the source of truth. - An ambiguous or low-confidence match asks the mechanic to choose among candidates. 
+- Brand and model are separate fields with aliases, in a validated and versioned catalog that is the source of truth.
+- An ambiguous or low-confidence match asks the mechanic to choose among candidates.
 
 
 ## Retrieval and embeddings
 
-- Retrieval is limited to the resolved motorcycle and general course material, and applies a relevance threshold. - The embedding model and quantization are recorded with the stored vectors; a mismatch with the configuration refuses the search and reports it. 
+- Retrieval is limited to the resolved motorcycle and general course material, and applies a relevance threshold.
+- The embedding model and quantization are recorded with the stored vectors; a mismatch with the configuration refuses the search and reports it.
 
 
 ## Knowledge graph
 
-- Every entity and relation passes the graph schema and has a source file and page; rejected ones are reported. - Each fact type (specifications, procedures, symptoms and causes, fault codes) is reviewed on a sample before release. 
+- Every entity and relation passes the graph schema and has a source file and page; rejected ones are reported.
+- Each fact type (specifications, procedures, symptoms and causes, fault codes) is reviewed on a sample before release.
 
 
 ## Manual ingestion
 
-- Ingestion is idempotent and resumable and never duplicates passages. - Every processed, skipped and failed file is reported with its reason. - Text read with OCR is flagged. 
+- Ingestion is idempotent and resumable and never duplicates passages.
+- Every processed, skipped and failed file is reported with its reason.
+- Text read with OCR is flagged.
 
 
 ## Privacy and manual rights
 
-- Only the data listed in adr-009 leaves the laptop. - Manuals, provider keys and links to the manuals are never committed to Git. 
+- Only the data listed in adr-009 leaves the laptop.
+- Manuals, provider keys and links to the manuals are never committed to Git.
 
 
 ## Evaluation
 
-- Changes to retrieval, models or prompts are measured against the evaluation set before merge. 
+- Changes to retrieval, models or prompts are measured against the evaluation set before merge.
 
  
 ## Project-specific constraints
 
-- Windows 11 only for the MVP. - App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM. - Provider keys are held in Windows Credential Manager, never in the installer or in Git. - The repository is public: manuals and links to them are never committed. - At most 3 LLM calls per question; no monthly budget is set for the MVP. - Usage rights of the manuals and provider terms are confirmed before bulk ingestion. - The Catena-X ontologies (CC-BY-4.0) are attributed in the app. 
+- Windows 11 only for the MVP.
+- App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.
+- Provider keys are held in Windows Credential Manager, never in the installer or in Git.
+- The repository is public: manuals and links to them are never committed.
+- At most 3 LLM calls per question; no monthly budget is set for the MVP.
+- Usage rights of the manuals and provider terms are confirmed before bulk ingestion.
+- The Catena-X ontologies (CC-BY-4.0) are attributed in the app.
 
 ## Governance
 

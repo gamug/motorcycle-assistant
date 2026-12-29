@@ -2,7 +2,7 @@
 
 ## FR-001 — Discover and initialize the project
 
-FR-001 is the only functional requirement. It is fulfilled by completing WI-001 through WI-006 in order. The project remains intentionally undefined until discovery produces `docs/PRODUCT.md`.
+FR-001 is the initialization requirement, fulfilled by completing WI-001 through WI-006 in order. Product requirements, numbered from FR-002, are defined in `docs/PRODUCT.md` and `SPEC.md`.
 
 ### Acceptance criteria
 
@@ -73,7 +73,7 @@ Create the directories, configuration locations, documentation locations, enviro
 
 Set up the development environment using the approach selected in `docs/PRODUCT.md`: devcontainer, Docker, host tooling, or an explicitly approved no-container setup. Configure runtimes, package managers, services, environment variables, quality tools, and CI prerequisites as applicable.
 
-**Exit criteria:** The selected environment can be created and the documented baseline checks can run without committed secrets.
+**Exit criteria:** The selected environment can be created and the documented baseline checks can run without committed secrets. The Cargo and npm manifests arrive in WI-008, so until then the checks that need one are skipped with a message that says so.
 
 ### WI-006 — Automate environment reproduction
 
@@ -84,7 +84,7 @@ Set up the development environment using the approach selected in `docs/PRODUCT.
 
 Create the automation needed to reproduce the environment setup from a clean checkout. Prefer `scripts/init.sh` when compatible with the approved environment; otherwise use the project-appropriate equivalent and document why. Configure the fork's pre-commit hook and `.github/workflows/validators.yml` with the project's own quality gates. Copy `validate_sdd.py` from the skill to `scripts/` unchanged and run `python scripts/validate_sdd.py tracking` and `python scripts/validate_sdd.py design` in CI, on pull requests and on pushes to the integration branch. The discovery and configuration validators serve initialization only and are not part of them.
 
-**Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`.
+**Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate is skipped, with a message, only while its manifest does not exist.
 
 ## Product Work Items
 
@@ -114,7 +114,7 @@ Design the screens with the user in `docs/design/`: collect the UX stories, hold
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
-**Exit criteria:** The storage contract tests pass and each spike has a written result.
+**Exit criteria:** The storage contract tests pass, each spike has a written result, and the hook and CI run every Rust and frontend gate with none skipped.
 
 ### WI-009 — Motorcycle catalog and model resolution
 

@@ -477,12 +477,29 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
     THEN the system does not search them and says why
   ```
 
+### FR-023 — Enter the provider keys
+
+**Interface:** yes
+
+The system shall let the mechanic enter the provider keys in the app and shall store them in Windows Credential Manager.
+
+Priority: Must Have. Traceability: `UC-001`.
+
+- **AC-FR023-01:**
+
+  ```gherkin
+  SCENARIO: Key entered
+    GIVEN the installed app without a provider key
+    WHEN the mechanic enters the key and saves it
+    THEN it is stored in Windows Credential Manager
+  ```
+
 ## Quality requirements
 
 Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
 
 - Answers and the interface are in Spanish: WI-007, WI-017, WI-018.
-- The installed app lets the mechanic enter the provider keys and stores them in Windows Credential Manager: WI-007, WI-018.
+- Provider keys are entered in the app and stored in Windows Credential Manager (`FR-023`): WI-007, WI-008, WI-018.
 - Cost per question and per ingested manual is measured and reported: WI-010, WI-017.
 - The database can be backed up (`RSK-009`) and the app shows the Catena-X CC-BY-4.0 attribution: WI-019.
 - Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else. WI-019.

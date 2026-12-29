@@ -16,7 +16,7 @@ fi
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-curl -fsSL -o "$tmp/pdfium.tgz" "$URL" || { echo "ERROR: could not download $URL" >&2; exit 1; }
+curl -fsSL --connect-timeout 20 --max-time 300 --retry 3 --retry-connrefused -o "$tmp/pdfium.tgz" "$URL" || { echo "ERROR: could not download $URL" >&2; exit 1; }
 echo "$SHA256  $tmp/pdfium.tgz" | sha256sum -c --quiet || { echo "ERROR: checksum mismatch, nothing installed" >&2; exit 1; }
 
 mkdir "$tmp/out"

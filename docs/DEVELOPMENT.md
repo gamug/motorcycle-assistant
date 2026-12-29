@@ -14,7 +14,7 @@ Windows 11, on the host (no containers). The repository is public: keep manuals,
 | cocogitto | 7.0.0 | `cargo install --locked cocogitto@7.0.0` |
 | cargo-audit | 0.23.0 | `cargo install --locked cargo-audit@0.23.0` |
 | gitleaks | 8.30.1 | `winget install Gitleaks.Gitleaks` |
-| Tesseract with `spa` and `eng` | 5.5.0 | `winget install UB-Mannheim.TesseractOCR`, then select Spanish data |
+| Tesseract with `spa` and `eng` | 5.5.0 | Installer from the [UB Mannheim page](https://github.com/UB-Mannheim/tesseract/wiki); under "Additional language data" select Spanish, then check with `tesseract --list-langs` |
 | PDFium | chromium/8244 | `bash scripts/fetch_pdfium.sh` |
 
 Tauri's command-line tool and the npm packages arrive with the code skeleton in WI-008.

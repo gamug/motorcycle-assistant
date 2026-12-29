@@ -86,7 +86,7 @@ Create the automation needed to reproduce the environment setup from a clean che
 
 **Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate or dependency install is skipped, with a message, only while its manifest does not exist. `indicatif` is added to `Cargo.toml` in WI-008.
 
-The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run. The `cocogitto` check ignores merge commits and the commits before the convention (up to `cea90da`).
+The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run. The `cocogitto` check ignores merge commits and the commits before the convention (up to `cea90da`), and requires the `[FR][WI][TASK]` suffix only from FR-002 on, because FR-001 tasks are exempt.
 
 ## Product Work Items
 

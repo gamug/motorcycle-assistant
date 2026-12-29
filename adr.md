@@ -1,0 +1,253 @@
+# Architecture Decision Records (ADRs)
+
+Live ADR log. Rules: the constitution's Architecture decisions section. Discovery snapshot: `docs/PRODUCT.md` § 5.
+
+### `adr-001`: Deterministic Pipeline Instead of Nested Agents
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Each question passes through an orchestrator, several sub-agents and one LLM call per retrieved chunk. Data moves between steps as free text and file paths.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Code controls the flow: classify and extract, resolve model, rewrite, retrieve, answer. LLM outputs are typed.
+- **Consequences (Positive)**: Testable steps, fewer calls, predictable routing.
+- **Consequences (Trade-offs)**: New conversation paths need code. Mitigated by one typed intent classifier.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-002`, `FR-005`, `FR-011`, `UC-001`
+- **External Docs**: N/A
+
+### `adr-002`: Answer Only From Retrieved Manual Text
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The legacy code asks the model to add its own knowledge to each passage before answering.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Remove enrichment. Pass original passages and validate every citation against them.
+- **Consequences (Positive)**: Verifiable answers and lower cost.
+- **Consequences (Trade-offs)**: Shorter answers when manuals are thin. Mitigated by saying so explicitly.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-005`, `FR-006`
+- **External Docs**: N/A
+
+### `adr-003`: Curated Versioned Catalog as the Source of Truth
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The catalog is derived from file names with long regular expressions and splits "brand-model" on the first hyphen, which breaks `can-am`.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Store brand and model as separate fields with aliases, in a validated and versioned catalog.
+- **Consequences (Positive)**: Reliable filtering and correctable entries.
+- **Consequences (Trade-offs)**: Needs a one-time review of 811 manual entries. Mitigated by generating a draft from the current `brand.json`.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-002`, `FR-003`, `FR-004`
+- **External Docs**: N/A
+
+### `adr-004`: Knowledge Graph in a SQL Database Based on the Catena-X Ontology
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Mechanical facts such as parts, faults, causes and specifications are relations that passage search alone does not capture. The owner plans to serve them from a knowledge graph in SQL, using `eclipse-tractusx/sldt-ontology-model` as the mechanical model.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Model the graph as node and edge tables. Reuse the relevant Catena-X vehicle, bill-of-material and reliability concepts, add workshop concepts in a project namespace, and populate it from the manuals.
+- **Consequences (Positive)**: No graph server, and structured queries with a source for every fact.
+- **Consequences (Trade-offs)**: The ontology is a schema without motorcycle data, so extraction and validation must be built. Queries are fixed, parameterized SQL (recursive CTEs for part hierarchies). The ontologies are CC-BY-4.0, so the app must attribute them.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-016`, `FR-017`, `FR-018`, `FR-019`
+- **External Docs**: N/A
+
+### `adr-005`: SQLite Behind Provider-Independent Storage Traits
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Graph, passages and vectors all need storage on one laptop with no server, and the provider may change later.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Domain code depends on repository and vector-search traits. SQLite is the first adapter, with its own migrations, accessed through `sqlx`.
+- **Consequences (Positive)**: One local file, nothing to administer, and the domain is testable with fakes.
+- **Consequences (Trade-offs)**: SQL dialects and vector support differ between providers, so a trait cannot hide all of it. Mitigated by one contract test suite that every adapter must pass.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-014`, `FR-016`, `FR-020`
+- **External Docs**: N/A
+
+### `adr-006`: Rust, Tauri and Svelte Instead of Python and Streamlit
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The legacy application is Python with a Streamlit web page. The owner chose to rebuild it as a desktop application.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Build a Cargo workspace with a domain crate, provider adapters, an ingestion tool and a Tauri 2 desktop app. The frontend is Svelte with TypeScript and talks to the core through Tauri commands and events.
+- **Consequences (Positive)**: Static types on both sides, native Windows installer and mature chat interface components.
+- **Consequences (Trade-offs)**: No legacy code is reused directly, there are two languages and toolchains, and Rust LLM and document libraries are less mature than Python's. Mitigated by early spikes on PDF text, OCR and LLM streaming.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-007`, `FR-013`, `FR-020`
+- **External Docs**: N/A
+
+### `adr-007`: Everything Runs on One Laptop With a Cloud LLM
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The only users are the workshop's mechanics, and a server or cloud hosting is not wanted for the MVP.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: The app, database, index and ingestion tool run on one Windows laptop, with no backend. The LLM is a cloud service. Provider keys are held in Windows Credential Manager, never in the installer or in Git.
+- **Consequences (Positive)**: No hosting cost or server to maintain, and manuals stay on the laptop except for the data listed in `adr-009`.
+- **Consequences (Trade-offs)**: Answers need internet access, one disk holds all data, and keys live on the laptop. Mitigated by clear offline errors, a backup copy of the database and keys restricted to the models used.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-012`, `FR-020`, `UC-001`
+- **External Docs**: N/A
+
+### `adr-008`: Choose the Embedding Model and Quantization by Measurement
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Vectors for about 20 GB of manuals must fit and be searched on a laptop. Cost in disk, compute and money matters, and the legacy system uses Titan embeddings with Amazon S3 Vectors.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Compare a small local multilingual model, a larger local one and Titan V2 on a pilot subset, each with full-precision, 8-bit and binary vectors. Choose the cheapest combination that meets the top-5 retrieval target, preferring local. If no local storage option meets it, ask the owner to approve returning to Amazon S3 Vectors search.
+- **Consequences (Positive)**: The choice rests on measured retrieval quality, disk size and speed.
+- **Consequences (Trade-offs)**: An evaluation set and harness are needed before full ingestion, and falling back to S3 Vectors adds a cloud dependency. Mitigated by the embedding and vector-search traits.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-021`, `FR-022`, `FR-004`
+- **External Docs**: N/A
+
+### `adr-009`: Data Sent to Outside Services
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Cloud models receive text from the workshop, so what leaves the laptop must be explicit.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: The LLM provider receives the mechanic's question, the conversation turns needed for context, retrieved passages and graph facts, and, during ingestion, manual page text for extraction. Amazon Bedrock receives passage and query text while Titan is evaluated or selected. No service receives the user's name, email or project details.
+- **Consequences (Positive)**: A fixed, reviewable list of outgoing data.
+- **Consequences (Trade-offs)**: Manual text reaches third parties, which depends on usage rights. Mitigated by confirming rights and provider data-retention terms before bulk ingestion.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-005`, `FR-017`, `FR-021`
+- **External Docs**: N/A
+
+### `adr-010`: `indicatif` for Long-Process Progress
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: Ingestion, graph extraction and embedding evaluation can run for hours and must show progress.
+- **Decision Drivers**: N/A
+- **Considered Options**: N/A
+- **Decision**: Use `indicatif` in a shared progress helper, with plain periodic lines when the output is not a terminal.
+- **Consequences (Positive)**: Consistent progress bars with little code.
+- **Consequences (Trade-offs)**: One more dependency. Mitigated by keeping it behind the helper.
+- **Mitigation**: N/A
+- **Rejected Options**: N/A
+- **Traceability**: `FR-014`, `FR-015`
+- **External Docs**: N/A

@@ -183,7 +183,7 @@ Build the versioned catalog from a draft generated from `brand.json`, review it,
 
 Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and a report. Usage rights of the manuals are confirmed first.
 
-Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs an amendment to `adr-007` and the constitution.
+Open for the planning pull request: whether ingestion runs on the workshop laptop or on the owner's computer, and how the index, graph and manuals then reach the laptop. An answer that moves ingestion off the laptop needs a new ADR that supersedes `adr-007`, and a constitution amendment.
 
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 

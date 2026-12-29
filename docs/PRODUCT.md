@@ -116,7 +116,7 @@
 | `FR-020` | Ubiquitous | The system shall access stored data only through a provider-independent interface, so the database provider can be chosen or replaced without changing domain logic. | Must Have | `UC-001`, `UC-003` |
 | `FR-021` | Ubiquitous | The system shall select the embedding model and vector quantization by configuration and record both with the stored vectors. | Must Have | `UC-001`, `UC-003` |
 | `FR-022` | Unwanted | IF the stored vectors were made with a different embedding model or quantization than the configured one, THEN the system shall refuse to search them and report the mismatch. | Must Have | `UC-001`, `UC-003` |
-| `FR-023` | Ubiquitous | The system shall answer with a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default. | Must Have | `UC-001` |
+| `FR-023` | Ubiquitous | The system shall use a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default. | Must Have | `UC-001` |
 | `FR-024` | Ubiquitous | The system shall keep conversations after the app closes, until the mechanic deletes them. | Should Have | `UC-001` |
 | `FR-025` | Event-Driven | WHEN the mechanic chooses to open a citation's page, the system shall show the cited manual at that page inside the app. | Should Have | `UC-001` |
 | `FR-026` | Ubiquitous | The system shall let the mechanic choose the language (Spanish or English), light or dark mode, text size and spacing, and shall remember the choice. | Should Have | `UC-001`, `UC-002` |

@@ -533,7 +533,7 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
 
 **Interface:** yes
 
-The system shall answer with a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default.
+The system shall use a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default.
 
 Priority: Must Have. Traceability: `UC-001`.
 

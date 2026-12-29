@@ -146,9 +146,9 @@ Rollout and rollback
 
 **Parent:** FR-020  
 **Also covers:** FR-023  
-**Depends on:** WI-006  
-**Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-05, AC-FR023-06  
-**Interface work:** none  
+**Depends on:** WI-006, WI-007  
+**Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-06  
+**Interface work:** code  
 **Status:** in progress
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
@@ -157,7 +157,7 @@ Create the Cargo workspace and Svelte app skeleton, typed configuration, storage
 
 AC-FR020-01 needs two storage implementations: add an in-memory one beside the SQLite adapter and run the same contract tests on both.
 
-Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-014`), which is the only store for saved keys in the installed app and ingestion tool; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
+Also delivers: a key-store trait for the provider keys, with three implementations: a Windows Credential Manager adapter (`adr-012`), which is the only store for saved keys in the installed app and ingestion tool; a read-only source that takes the keys from environment variables (`.env`), for development runs and the spikes only; and an in-memory fake for tests. Every other crate reads and writes keys only through this trait. This Work Item's planning pull request defines how a development run is told apart from an installed one. The library behind the adapter needs its own ADR, `Proposed` in this Work Item's planning pull request and `Accepted` by the owner before the adapter is written. WI-008 delivers the storage part of `AC-FR023-01`; WI-018 delivers the entry screen. The adapter's tests run in CI on Windows with an invented key under a test-only name, and remove it afterwards. The environment source is read-only, so it has its own tests: it returns a key that is set, reports a missing one, and refuses to write.
 
 **Design record**
 
@@ -193,13 +193,13 @@ Contracts
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
 
-First schema (approved by the owner before TASK-023)
+First schema (pending the owner's approval, which TASK-023 needs before it starts)
 - `manual(id TEXT PRIMARY KEY, file TEXT NOT NULL, general INTEGER NOT NULL)`; `id` is the SHA-256 of the file.
 - `manual_motorcycle(manual_id, catalog_entry_id)`, primary key on both.
 - `passage(manual_id, page, chunk, text, ocr)`, primary key `(manual_id, page, chunk)`.
 - `passage_vector(manual_id, page, chunk, data BLOB)`, same primary key.
 - `index_settings(id = 1, embedding_model, dimensions, quantization)`, one row.
-- Child rows are deleted with their manual. Catalog, graph and conversation tables belong to later Work Items.
+- Child rows are deleted with their manual by `ON DELETE CASCADE`. Catalog, graph and conversation tables belong to later Work Items.
 
 Spikes
 - Each has a report in `docs/spikes/`: question, command, versions and hashes, machine, counts and timings, result, and what the next Work Item should do. A report never contains manual text, manual file names, links or keys.
@@ -358,7 +358,7 @@ Open question for the owner, to settle in the planning pull request: does the so
 **Parent:** FR-003  
 **Also covers:** FR-005, FR-006, FR-007, FR-008, FR-011, FR-012, FR-022, FR-023, FR-024, FR-025, FR-026  
 **Depends on:** WI-007, WI-017  
-**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR023-05, AC-FR023-06, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
+**Acceptance criteria:** AC-FR003-01, AC-FR003-02, AC-FR005-01, AC-FR005-02, AC-FR005-03, AC-FR006-01, AC-FR007-01, AC-FR007-02, AC-FR008-01, AC-FR011-01, AC-FR012-01, AC-FR012-02, AC-FR022-01, AC-FR023-01, AC-FR023-02, AC-FR023-03, AC-FR023-04, AC-FR023-06, AC-FR024-01, AC-FR024-02, AC-FR025-01, AC-FR026-01, AC-FR026-02  
 **Interface work:** code  
 **Status:** pending
 

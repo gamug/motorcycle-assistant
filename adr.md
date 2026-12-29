@@ -254,10 +254,10 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-011`: The Installer Ships Every Runtime Dependency
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Proposed on**: 2026-12-29
-- **Approved by**: N/A
-- **Approved on**: N/A
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
 - **Rejected by**: N/A
 - **Rejected on**: N/A
 - **Rejection reason**: N/A

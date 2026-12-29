@@ -25,7 +25,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Work Item:** WI-005
 - **Depends on:** TASK-012
 - **Acceptance criteria:** AC-FR001-05
-- **Action:** Configure the approved devcontainer, Docker, host-only, or explicitly no-container environment. If this task adds a long process, it also creates the shared progress helper the constitution describes; otherwise it creates none. Install the library named in `long_running.progress_library` with the other approved dependencies, once an `Accepted` ADR covers it, unless the value is `none` or `own code`.
+- **Action:** Configure the approved devcontainer, Docker, host-only, or explicitly no-container environment. If this task adds a long process, it also creates the shared progress helper the constitution describes; otherwise it creates none. Install the library named in `long_running.progress_library` with the other approved dependencies (in WI-008, when `Cargo.toml` exists), once an `Accepted` ADR covers it, unless the value is `none` or `own code`.
 
 ### TASK-014 — Run baseline environment checks
 

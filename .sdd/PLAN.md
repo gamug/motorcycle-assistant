@@ -84,7 +84,7 @@ Set up the development environment using the approach selected in `docs/PRODUCT.
 
 Create the automation needed to reproduce the environment setup from a clean checkout. Prefer `scripts/init.sh` when compatible with the approved environment; otherwise use the project-appropriate equivalent and document why. Configure the fork's pre-commit hook and `.github/workflows/validators.yml` with the project's own quality gates. Copy `validate_sdd.py` from the skill to `scripts/` unchanged and run `python scripts/validate_sdd.py tracking` and `python scripts/validate_sdd.py design` in CI, on pull requests and on pushes to the integration branch. The discovery and configuration validators serve initialization only and are not part of them.
 
-**Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate is skipped, with a message, only while its manifest does not exist.
+**Exit criteria:** Re-running the initialization automation produces the documented environment or reports actionable errors, the procedure is documented for contributors, the pre-commit hook and CI run the project's quality gates, and CI runs `validate_sdd.py tracking` and `validate_sdd.py design`. A Rust or frontend gate or dependency install is skipped, with a message, only while its manifest does not exist. `indicatif` is added to `Cargo.toml` in WI-008.
 
 The pre-commit and pre-push hooks both run `scripts/check.sh`, which includes the `gitleaks` scan. CI runs the configured dependency install (`cargo fetch --locked`, `npm ci`) before any gate, so an out-of-date lockfile fails the run.
 
@@ -104,6 +104,8 @@ Each design record (architecture, contracts, risks, verification) and its tasks 
 Design the screens with the user in `docs/design/`: collect the UX stories, hold the design session, build the pages, and get the user's approval. This Work Item writes no interface code.
 
 **Exit criteria:** Every requirement it covers has a screen view, and the user has approved every page in `docs/design/decisions.md`.
+
+The design is in Spanish and includes a settings screen where the provider keys are entered.
 
 ### WI-008 — Workspace, configuration, storage interfaces and library spikes
 
@@ -146,6 +148,8 @@ Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and 
 
 **Exit criteria:** The pilot subset is ingested, a rerun adds nothing, and every failed file is reported.
 
+Also delivers: the cost per ingested manual is measured and reported.
+
 ### WI-011 — Evaluation set and retrieval harness
 
 **Parent:** FR-004  
@@ -157,7 +161,7 @@ Command-line ingestion: text per page, OCR, chunking, resumable checkpoints and 
 
 Label at least 50 questions with their correct pages and build the harness that measures top-5 accuracy, index size, ingestion time and query latency.
 
-**Exit criteria:** The harness produces a repeatable report on the pilot subset.
+**Exit criteria:** The labelled evaluation set exists and the harness produces its report, tested with fake embeddings. Reports on real models come from WI-012.
 
 ### WI-012 — Compare embedding models
 
@@ -237,6 +241,8 @@ Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and pass
 
 **Exit criteria:** The evaluation set meets the targets and every statement traces to a cited page.
 
+Also delivers: answers are in Spanish, and the cost per question is measured and reported.
+
 Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first token within 5 s, full answer within 30 s, 95th percentile) are measured.
 
 Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
@@ -254,6 +260,8 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
 
+Also delivers: the interface is in Spanish, and a settings screen stores the provider keys in Windows Credential Manager.
+
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
 
 ### WI-019 — Reports, coverage and Windows installer
@@ -269,11 +277,13 @@ Downloadable report, capability and coverage listing, and the Windows installer.
 
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
 
+Also delivers: a database backup (`RSK-009`) and the Catena-X CC-BY-4.0 attribution shown in the app.
+
 Also delivers: user input is never used as a report file name.
 
 ## Planning rules
 
-- `TASKS.md` must contain the tasks for these Work Items, with one explicit parent WI per task.
+- `TASKS.md` contains the tasks of a Work Item once it is designed, with one explicit parent WI per task.
 - Work Items and tasks must be completed in dependency order.
 - Every Work Item has a `**Status:**` line: `pending`, `in progress`, or `done`. It is `done` exactly when the Work Item is in `CHANGELOG.md`.
 - Material ambiguity is a question for the user, not an implementation guess.

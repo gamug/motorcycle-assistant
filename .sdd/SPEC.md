@@ -481,6 +481,10 @@ Priority: Must Have. Traceability: `UC-001`, `UC-003`.
 
 Approved in `docs/PRODUCT.md`; each is checked in the Work Item named.
 
+- Answers and the interface are in Spanish: WI-007, WI-017, WI-018.
+- The installed app lets the mechanic enter the provider keys and stores them in Windows Credential Manager: WI-007, WI-018.
+- Cost per question and per ingested manual is measured and reported: WI-010, WI-017.
+- The database can be backed up (`RSK-009`) and the app shows the Catena-X CC-BY-4.0 attribution: WI-019.
 - A follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`): WI-017.
 - First token within 5 s and full answer within 30 s, 95th percentile: WI-017.
 - Answers carry a safety notice (`RSK-001`): WI-018.

@@ -18,7 +18,7 @@ Windows 11, on the host (no containers). The repository is public: keep manuals,
 | Tesseract with `spa` and `eng` | 5.5.0 | Installer from the [UB Mannheim page](https://github.com/UB-Mannheim/tesseract/wiki); under "Additional language data" select Spanish, then run the Tesseract check below |
 | PDFium | chromium/8244 | `bash scripts/fetch_pdfium.sh` |
 
-Tauri's command-line tool and the npm packages arrive with the code skeleton in WI-008.
+Tauri's command-line tool and the other npm packages are development dependencies in `app/package.json`; `npm --prefix app ci` installs them.
 
 ## Set up a clean checkout
 
@@ -28,7 +28,7 @@ Install the tools above, then run from Git Bash:
 bash scripts/init.sh
 ```
 
-It reports every missing prerequisite at once, installs cocogitto and cargo-audit if absent, fetches PDFium, creates `.env` if there is none and turns on the Git hooks. It is safe to run again: after fixing a reported problem, run it once more.
+It reports every missing prerequisite at once, installs cocogitto and cargo-audit if absent, fetches PDFium, installs the locked crates and npm packages, creates `.env` if there is none and turns on the Git hooks. It is safe to run again: after fixing a reported problem, run it once more.
 
 ## Hooks and CI
 
@@ -42,7 +42,7 @@ The hooks check the files in the working tree, not only what is staged (the stag
 
 Beyond the gates in `config.yaml`, `check.sh` runs `cargo clippy --workspace --all-targets -- -D warnings`, so that no crate of the workspace is left unlinted.
 
-A frontend gate prints `SKIPPED` while `app/package.json` does not exist yet.
+CI keeps the downloaded crates and the `target/` folder in a cache (`actions/cache`), keyed on `rust-toolchain.toml` and `Cargo.lock`.
 
 To recover: if a hook fails, fix what it reports and commit again. To turn the hooks off on a machine, `git config --unset core.hooksPath`.
 
@@ -68,7 +68,24 @@ cargo test --workspace --locked
 cargo audit
 ```
 
-The npm checks are not run until WI-008 adds `app/package.json`. The scripts from WI-006 print a message for each one they skip.
+The frontend checks:
+
+```bash
+npm --prefix app ci
+npm --prefix app run format:check
+npm --prefix app run lint
+npm --prefix app run check
+npm --prefix app test
+```
+
+## Run and build the app
+
+```bash
+npm --prefix app run dev                          # run with a live-reloading frontend on port 1420
+npm --prefix app run tauri -- build --no-bundle   # build target/release/ecta-app.exe
+```
+
+The window is empty so far. There is no installer yet (WI-019).
 
 ## Code layout
 
@@ -77,6 +94,8 @@ The root `Cargo.toml` is a workspace; shared dependency versions are in its `[wo
 | Path | Holds |
 | :--- | :--- |
 | `crates/ecta-core` | Domain types and the typed settings; no database, UI or HTTP library |
+| `app/` | Svelte and TypeScript frontend, built with Vite; tests beside the components |
+| `app/src-tauri` | `ecta-app`, the Tauri crate of the desktop app |
 
 ## Settings
 

@@ -1,0 +1,13 @@
+[package]
+name = "ecta-app"
+description = "The Ecta desktop app: the Tauri shell around the Svelte interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+tauri.workspace = true

@@ -316,7 +316,8 @@ bash scripts/check.sh             # all local gates
 
 - Windows 11 only for the MVP.
 - App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.
-- Provider keys are held in Windows Credential Manager, never in the installer or in Git.
+- Provider keys the user saves are held in Windows Credential Manager. No provider key is ever in Git, CI, a published file or a log.
+- Only the owner's release build of the desktop app contains the owner's default LLM key, read at build time from the Git-ignored .env. This is the one exception to the rules that secrets are not hardcoded and do not appear in cache or build files.
 - The repository is public: manuals and links to them are never committed.
 - At most 3 LLM calls per question; no monthly budget is set for the MVP.
 - Usage rights of the manuals and provider terms are confirmed before bulk ingestion.
@@ -336,7 +337,7 @@ This constitution supersedes ad-hoc convention when the two conflict.
 - Reviewers cite the conflicting section when rejecting non-compliant work.
 - The rendered constitution records its version, effective date, and governance status from the approved project configuration.
 
-**Version**: 1.1.0  
+**Version**: 2.0.0  
 **Ratified**: 2026-12-29  
 **Last Amended**: 2026-12-29  
 

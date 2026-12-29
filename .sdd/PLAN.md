@@ -213,8 +213,8 @@ Risks
 - Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
 - A library falls short (`RSK-010`). Mitigation: the report names the fallback.
 
-Rerun exception, pending the owner's approval
-- TASK-027's real run calls a provider whose answers are not deterministic, so a fresh run on the same inputs may give different answers, token counts and cost in its result files and report. Everything else there, and every run against the local test server, is byte-identical. Timings stay in the state file. The owner approves this exception before the first real call.
+Rerun exception, approved by gamug on 2026-12-29
+- TASK-027's real run calls a provider whose answers are not deterministic, so a fresh run on the same inputs may give different answers, token counts and cost in its result files and report. Everything else there, and every run against the local test server, is byte-identical. Timings stay in the state file.
 
 Verification
 - `bash scripts/check.sh --ci` passes with no `SKIPPED` line.

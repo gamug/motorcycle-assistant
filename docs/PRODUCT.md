@@ -472,7 +472,7 @@ The Python code is not reused; port the ideas into Rust. Catalog data in `brand.
 - **Approved by**: gamug
 - **First approved on**: 2026-12-29
 - **Approved on**: 2026-12-29
-- **Approved content**: sha256:9ffadcd6712a4c6cd66ebec6a55be3dc38a7e3effd74aeff7506937a7b038f6c
+- **Approved content**: sha256:a6821467e00eb147e1b8ee7cbb6d2213935c9d603a7e0b0042e5d04051bdb2b8
 
 ## Configuration Decisions
 

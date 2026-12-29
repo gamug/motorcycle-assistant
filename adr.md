@@ -154,7 +154,7 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-007`: Everything Runs on One Laptop With a Cloud LLM
 
-- **Status**: Accepted
+- **Status**: Superseded
 - **Proposed on**: 2026-12-29
 - **Approved by**: gamug
 - **Approved on**: 2026-12-29
@@ -165,7 +165,7 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Deprecated on**: N/A
 - **Deprecation reason**: N/A
 - **Supersedes**: N/A
-- **Superseded By**: N/A
+- **Superseded By**: `adr-014`
 - **Context**: The only users are the workshop's mechanics, and a server or cloud hosting is not wanted for the MVP.
 - **Decision Drivers**: N/A
 - **Considered Options**: N/A
@@ -275,10 +275,10 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-012`: Windows Credential Manager Through `keyring-core`
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Proposed on**: 2026-12-29
-- **Approved by**: N/A
-- **Approved on**: N/A
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
 - **Rejected by**: N/A
 - **Rejected on**: N/A
 - **Rejection reason**: N/A
@@ -300,10 +300,10 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-013`: Baseline Libraries and Trial Model of the Workspace
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Proposed on**: 2026-12-29
-- **Approved by**: N/A
-- **Approved on**: N/A
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
 - **Rejected by**: N/A
 - **Rejected on**: N/A
 - **Rejection reason**: N/A
@@ -325,10 +325,10 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-014`: One Laptop, a Cloud LLM and a Built-In Default Key
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Proposed on**: 2026-12-29
-- **Approved by**: N/A
-- **Approved on**: N/A
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
 - **Rejected by**: N/A
 - **Rejected on**: N/A
 - **Rejection reason**: N/A
@@ -350,10 +350,10 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 
 ### `adr-015`: First Database Schema
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Proposed on**: 2026-12-29
-- **Approved by**: N/A
-- **Approved on**: N/A
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
 - **Rejected by**: N/A
 - **Rejected on**: N/A
 - **Rejection reason**: N/A

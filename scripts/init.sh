@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Reproduce the development environment from a clean checkout. Safe to run again.
+# Run from Git Bash. Prerequisites are listed in docs/DEVELOPMENT.md.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+problems=()
+need() { command -v "$1" >/dev/null || problems+=("$1 not found: $2"); }
+need rustup "install from https://rustup.rs"
+need cargo "install from https://rustup.rs"
+need node "install the version in .nvmrc"
+need npm "installed with Node"
+need python "uv python install 3.12, then put it on PATH"
+need gitleaks "winget install Gitleaks.Gitleaks"
+
+tesseract="${TESSERACT_PATH:-/c/Program Files/Tesseract-OCR/tesseract.exe}"
+if [ ! -x "$tesseract" ]; then
+  problems+=("Tesseract not found at $tesseract: see docs/DEVELOPMENT.md, or set TESSERACT_PATH")
+else
+  langs="$("$tesseract" --list-langs 2>&1 | tr -d '\r')"
+  for lang in spa eng; do
+    grep -qx "$lang" <<<"$langs" || problems+=("Tesseract has no '$lang' data: see docs/DEVELOPMENT.md")
+  done
+fi
+
+if command -v node >/dev/null && [ "$(node --version)" != "v$(tr -d '\r\n' < .nvmrc)" ]; then
+  problems+=("Node $(node --version) found, .nvmrc asks for $(tr -d '\r\n' < .nvmrc)")
+fi
+
+if command -v rustc >/dev/null; then
+  tmp="$(mktemp -d)"
+  printf 'fn main(){}' | rustc - -o "$tmp/linkcheck.exe" >/dev/null 2>&1 ||
+    problems+=("Rust cannot link: install Visual Studio Build Tools with 'Desktop development with C++'")
+  rm -rf "$tmp"
+fi
+
+hooks="$(git config --get core.hooksPath || true)"
+if [ -n "$hooks" ] && [ "$hooks" != "scripts/hooks" ]; then
+  problems+=("core.hooksPath is already '$hooks': unset it, or call scripts/hooks from there")
+fi
+
+if [ "${#problems[@]}" -gt 0 ]; then
+  echo "Environment not ready. Fix these and run again:" >&2
+  printf '  - %s\n' "${problems[@]}" >&2
+  exit 1
+fi
+
+command -v cog >/dev/null || cargo install --locked cocogitto@7.0.0
+command -v cargo-audit >/dev/null || cargo install --locked cargo-audit@0.23.0
+bash scripts/fetch_pdfium.sh
+[ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example: fill it in."; }
+git config core.hooksPath scripts/hooks
+if [ -f Cargo.toml ]; then cargo fetch --locked; else echo "SKIPPED (no Cargo.toml yet): cargo fetch"; fi
+if [ -f app/package.json ]; then npm --prefix app ci; else echo "SKIPPED (no app/package.json yet): npm ci"; fi
+echo "Environment ready."

@@ -20,6 +20,28 @@ Windows 11, on the host (no containers). The repository is public: keep manuals,
 
 Tauri's command-line tool and the npm packages arrive with the code skeleton in WI-008.
 
+## Set up a clean checkout
+
+Install the tools above, then run from Git Bash:
+
+```bash
+bash scripts/init.sh
+```
+
+It reports every missing prerequisite at once, installs cocogitto and cargo-audit if absent, fetches PDFium, creates `.env` if there is none and turns on the Git hooks. It is safe to run again: after fixing a reported problem, run it once more.
+
+## Hooks and CI
+
+| Where | Runs |
+| :--- | :--- |
+| `pre-commit`, `pre-push` | `bash scripts/check.sh`: format, lint, type checks, secret scan, SDD validators |
+| `commit-msg` | Conventional Commits ending in `[FR-nnn][WI-nnn][TASK-nnn]` (FR-001 needs only `[FR-001]`) |
+| CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests and `cargo audit` |
+
+A gate whose `Cargo.toml` or `app/package.json` does not exist yet prints `SKIPPED`.
+
+To recover: if a hook fails, fix what it reports and commit again. To turn the hooks off on a machine, `git config --unset core.hooksPath`.
+
 ## Baseline checks
 
 Run from the project root in Git Bash. Each command must succeed.

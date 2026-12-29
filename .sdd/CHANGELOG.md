@@ -80,4 +80,5 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 ## Constitution amendments
 
+- **2.0.0 (2026-12-29):** section Project-specific constraints. Replaced "Provider keys are held in Windows Credential Manager, never in the installer or in Git." with two rules: saved keys stay in Windows Credential Manager and no key is ever in Git, CI, a published file or a log; only the owner's release build contains the owner's default LLM key. Rationale: the owner's instruction, with the extraction risk accepted. Migration: none, no code exists yet; WI-008, WI-018 and WI-019 deliver it. See `adr-014`.
 - **1.1.0 (2026-12-29):** section Project-specific constraints. Added: "Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else." Rationale: the user's instruction. Migration: none, no code exists yet; WI-019 delivers it. See `adr-011`.

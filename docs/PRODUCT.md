@@ -116,7 +116,7 @@
 | `FR-020` | Ubiquitous | The system shall access stored data only through a provider-independent interface, so the database provider can be chosen or replaced without changing domain logic. | Must Have | `UC-001`, `UC-003` |
 | `FR-021` | Ubiquitous | The system shall select the embedding model and vector quantization by configuration and record both with the stored vectors. | Must Have | `UC-001`, `UC-003` |
 | `FR-022` | Unwanted | IF the stored vectors were made with a different embedding model or quantization than the configured one, THEN the system shall refuse to search them and report the mismatch. | Must Have | `UC-001`, `UC-003` |
-| `FR-023` | Ubiquitous | The system shall let the user enter, replace and remove the provider key in the app, check it when it is saved, and store it in Windows Credential Manager. | Must Have | `UC-001` |
+| `FR-023` | Ubiquitous | The system shall use a built-in default provider key, and shall let the user enter, replace and remove a key of their own in the app, check it when it is saved, store it in Windows Credential Manager and use it instead of the default. | Must Have | `UC-001` |
 | `FR-024` | Ubiquitous | The system shall keep conversations after the app closes, until the mechanic deletes them. | Should Have | `UC-001` |
 | `FR-025` | Event-Driven | WHEN the mechanic chooses to open a citation's page, the system shall show the cited manual at that page inside the app. | Should Have | `UC-001` |
 | `FR-026` | Ubiquitous | The system shall let the mechanic choose the language (Spanish or English), light or dark mode, text size and spacing, and shall remember the choice. | Should Have | `UC-001`, `UC-002` |
@@ -126,7 +126,7 @@
 ### Non-Functional Requirements
 
 - **Grounding**: No model-knowledge "enrichment" of retrieved passages.
-- **Security**: No provider credentials embedded in the distributed app; secrets in Windows Credential Manager; user input never used as a file name; rendered content sanitized; Tauri permissions limited to what each window needs.
+- **Security**: The owner's default LLM key is embedded only in the owner's release build; keys the user saves are in Windows Credential Manager; no key in Git, CI or a published file; user input never used as a file name; rendered content sanitized; Tauri permissions limited to what each window needs.
 - **Reliability**: Timeouts and bounded retries on every external call.
 - **Cost**: At most 3 LLM calls per question. No monthly budget is set for the MVP; the cost per question and per ingested manual is measured and reported.
 - **Resource economy**: Index size on disk, ingestion time and query latency are measured on the laptop before the embedding model and quantization are chosen.
@@ -361,7 +361,7 @@ Rust, Tauri, Svelte and TypeScript are the owner's decisions. Check each library
 - **Local services**: none; tests use temporary databases and fakes for the LLM and embeddings.
 - **Long processes**: Ingestion, graph extraction and embedding evaluation, with `indicatif` progress and resumable checkpoints.
 - **Editor configuration**: Template `.editorconfig`, `rust-analyzer`, the Tauri and Svelte extensions.
-- **Configuration variables**: `.env.example` for development with `AGENT_NAME`, `LANGUAGE`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_URL`, `LLM_TEMPERATURE`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `DATABASE_URL`, `EMBEDDINGS_PROVIDER`, `EMBEDDINGS_MODEL`, `EMBED_DIMENSIONS`, `VECTOR_QUANTIZATION`, `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TESSERACT_PATH`, `MANUALS_DIR`, `MANUALS_SOURCE_URL`; values in `.env`, outside Git. The installed app uses its settings and Windows Credential Manager.
+- **Configuration variables**: `.env.example` for development with `AGENT_NAME`, `LANGUAGE`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_URL`, `LLM_TEMPERATURE`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `DATABASE_URL`, `EMBEDDINGS_PROVIDER`, `EMBEDDINGS_MODEL`, `EMBED_DIMENSIONS`, `VECTOR_QUANTIZATION`, `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TESSERACT_PATH`, `MANUALS_DIR`, `MANUALS_SOURCE_URL`; values in `.env`, outside Git. The installed app uses its settings, Windows Credential Manager and its built-in default key, and reads no `.env`.
 - **Code quality**: `rustfmt`, `clippy` with warnings as errors, `cargo-audit`, Prettier, ESLint and `svelte-check`.
 - **Verification command**: `cargo test --workspace`
 
@@ -381,9 +381,10 @@ Rust, Tauri, Svelte and TypeScript are the owner's decisions. Check each library
 | `RSK-006` | Automatic extraction produces wrong graph facts. | High (3) | High (3) | **9** | Schema validation, source link per fact, reviewed sample before release. |
 | `RSK-007` | The automotive manufacturing ontology fits motorcycle repair poorly. | Medium (2) | High (3) | **6** | Pilot on one model; keep a small mapped subset and extend it. |
 | `RSK-008` | No local embedding model and quantization meets the retrieval target on the laptop. | Medium (2) | Medium (2) | **4** | Evaluate early; fall back to Titan or S3 Vectors with the owner's approval. |
-| `RSK-009` | Provider keys or data on the laptop are exposed or lost. | High (3) | Low (1) | **3** | Keys in Windows Credential Manager with restricted permissions; index and graph rebuilt from the manuals; loss of conversations accepted. |
+| `RSK-009` | Provider keys or data on the laptop are exposed or lost. | High (3) | Low (1) | **3** | Saved keys in Windows Credential Manager with restricted permissions; index and graph rebuilt from the manuals; loss of conversations accepted. |
 | `RSK-010` | Rust libraries for PDF, OCR, local embeddings or LLM streaming fall short. | Medium (2) | Medium (2) | **4** | Spike them in the first sprint. |
 | `RSK-011` | Covering every kind of repair question at once dilutes extraction quality. | Medium (2) | High (3) | **6** | Passages answer any question; validate the graph one fact type at a time, starting with specifications. |
+| `RSK-012` | The built-in key is extracted from the app and spent, or DeepSeek restricts the account. | High (3) | Medium (2) | **6** | Accepted by the owner. Small prepaid balance, private distribution, revocable key; the user can save another key. |
 
 ### Phased Roadmap
 
@@ -407,7 +408,7 @@ Rust, Tauri, Svelte and TypeScript are the owner's decisions. Check each library
 - **Coding agent**: Claude Code, `CLAUDE.md`, tracked, referencing `.sdd/constitution.md` and `.sdd/SPEC.md`.
 - **Agent limits**: Ask before adding services or heavy dependencies, changing the database schema or provider, or running paid bulk ingestion.
 - **Naming**: "Ecta" (assistant), "manual", "passage", "catalog", "brand", "model", "knowledge graph".
-- **Governance**: Constitution `1.1.0`, ratified on approval, changes in `.sdd/CHANGELOG.md`.
+- **Governance**: Constitution `2.0.0`, ratified on approval, changes in `.sdd/CHANGELOG.md`.
 
 ---
 
@@ -471,7 +472,7 @@ The Python code is not reused; port the ideas into Rust. Catalog data in `brand.
 - **Approved by**: gamug
 - **First approved on**: 2026-12-29
 - **Approved on**: 2026-12-29
-- **Approved content**: sha256:9ffadcd6712a4c6cd66ebec6a55be3dc38a7e3effd74aeff7506937a7b038f6c
+- **Approved content**: sha256:a6821467e00eb147e1b8ee7cbb6d2213935c9d603a7e0b0042e5d04051bdb2b8
 
 ## Configuration Decisions
 
@@ -508,8 +509,8 @@ values the user decided or confirmed. Lists and maps are recorded as compact JSO
 | `governance.amendment_log_source` | .sdd/CHANGELOG.md | PRODUCT.md § Governance & Workflow |
 | `governance.last_amended` | 2026-12-29 | user, 2026-12-29 |
 | `governance.ratified` | 2026-12-29 | user, 2026-12-29 |
-| `governance.version` | 1.1.0 | user, 2026-12-29 |
-| `known_constraints` | ["Windows 11 only for the MVP.","App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.","Provider keys are held in Windows Credential Manager, never in the installer or in Git.","The repository is public: manuals and links to them are never committed.","At most 3 LLM calls per question; no monthly budget is set for the MVP.","Usage rights of the manuals and provider terms are confirmed before bulk ingestion.","The Catena-X ontologies (CC-BY-4.0) are attributed in the app.","Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else."] | user, 2026-12-29 |
+| `governance.version` | 2.0.0 | user, 2026-12-29 |
+| `known_constraints` | ["Windows 11 only for the MVP.","App, database, index and ingestion run on one laptop with no backend server; answers need internet access for the cloud LLM.","Provider keys the user saves are held in Windows Credential Manager. No provider key is ever in Git, CI, a published file or a log.","Only the owner's release build of the desktop app contains the owner's default LLM key, read at build time from the Git-ignored .env. This is the one exception to the rules that secrets are not hardcoded and do not appear in cache or build files.","The repository is public: manuals and links to them are never committed.","At most 3 LLM calls per question; no monthly budget is set for the MVP.","Usage rights of the manuals and provider terms are confirmed before bulk ingestion.","The Catena-X ontologies (CC-BY-4.0) are attributed in the app.","Every runtime dependency of the desktop app ships inside the Windows installer; the mechanic installs nothing else."] | user, 2026-12-29 |
 | `long_running.progress_library` | indicatif | PRODUCT.md § Development Environment Setup |
 | `naming.mappings` | {"assistant":"Ecta","source document":"manual","retrieved text unit":"passage","motorcycle list":"catalog","maker":"brand","motorcycle model":"model","fact store":"knowledge graph"} | user, 2026-12-29 |
 | `project.excluded_components` | ["backend server","cloud hosting","mobile app","user accounts"] | user, 2026-12-29 |

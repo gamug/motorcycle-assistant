@@ -60,6 +60,11 @@ fn assert_unknown_name(content: &str) {
         matches!(error, SettingsError::UnknownName),
         "{content}: {error:?}"
     );
+    // The allowed names are ours, not input, and help to find the mistake.
+    let message = error.to_string();
+    for name in KNOWN_NAMES {
+        assert!(message.contains(name), "{message}");
+    }
 }
 
 fn assert_defaults(settings: &Settings) {

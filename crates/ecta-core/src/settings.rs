@@ -32,7 +32,9 @@ pub enum SettingsError {
     },
     #[error("the settings file is not valid JSON (line {line}, column {column})")]
     Syntax { line: usize, column: usize },
-    #[error("the settings file holds a name that is not a known setting")]
+    #[error(
+        "the settings file holds an unknown name; the settings are LLM_URL, LLM_MODEL and LLM_THINKING"
+    )]
     UnknownName,
     #[error("the settings file must hold one JSON object")]
     NotAnObject,

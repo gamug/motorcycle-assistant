@@ -90,7 +90,7 @@ Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Progra
 | `LLM_MODEL` | `deepseek-flash` | Text without spaces or control characters |
 | `LLM_THINKING` | off | `true` or `false` (in `settings.json`, without quotes) |
 
-An empty value means the default. `settings.json` never holds a key: a name it does not know is refused, and so is a name given twice. An error never repeats any text of the input, so it does not show the unknown name.
+An empty value means the default. `settings.json` never holds a key: a name it does not know is refused, and so is a name given twice. An error never repeats any text of the input, so it does not show the unknown name; it lists the allowed ones.
 
 ## Installer rule
 

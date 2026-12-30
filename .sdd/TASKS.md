@@ -21,7 +21,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-028 — Define, load and validate the catalog
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-009
 - **Depends on:** TASK-027
 - **Acceptance criteria:** AC-FR002-01

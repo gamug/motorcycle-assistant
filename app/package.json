@@ -7,7 +7,7 @@
     "node": "^24.15.0"
   },
   "scripts": {
-    "dev": "tauri dev",
+    "dev": "tauri dev --features dev-env",
     "tauri": "tauri",
     "vite:dev": "vite",
     "vite:build": "vite build",

@@ -6,8 +6,21 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[features]
+# Development runs only: the keys come from `.env` and the environment (`adr-012`). Never in a
+# build that carries the app's own files; `npm run dev` turns it on.
+dev-env = ["dep:ecta-dev-env"]
+
 [build-dependencies]
 tauri-build.workspace = true
 
 [dependencies]
+ecta-core.workspace = true
+ecta-dev-env = { workspace = true, optional = true }
+ecta-keys-windows.workspace = true
 tauri.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

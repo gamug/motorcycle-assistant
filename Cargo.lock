@@ -729,18 +729,52 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 name = "ecta-app"
 version = "0.1.0"
 dependencies = [
+ "ecta-core",
+ "ecta-dev-env",
+ "ecta-keys-windows",
  "tauri",
  "tauri-build",
+ "tempfile",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
 name = "ecta-core"
 version = "0.1.0"
 dependencies = [
+ "ecta-testkit",
  "serde",
  "serde_json",
  "tempfile",
  "thiserror 2.0.27",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
+name = "ecta-dev-env"
+version = "0.1.0"
+dependencies = [
+ "dotenvy",
+ "ecta-core",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "ecta-keys-windows"
+version = "0.1.0"
+dependencies = [
+ "ecta-core",
+ "ecta-resilience",
+ "ecta-testkit",
+ "keyring-core",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "windows-native-keyring-store",
+ "zeroize",
 ]
 
 [[package]]
@@ -1737,6 +1771,15 @@ checksum = "0fbe853b403ae61a04233030ae8a79d94975281ed9770a1f9e246732b534b28d"
 dependencies = [
  "bitflags",
  "serde",
+]
+
+[[package]]
+name = "keyring-core"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b62474079ee378452204a211fd13a2ba8fe769f6e57505bdf6265cc60aa951a2"
+dependencies = [
+ "log",
 ]
 
 [[package]]
@@ -4295,6 +4338,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
 
 [[package]]
+name = "windows-native-keyring-store"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "063426e76fdec7438d56bb777f67e318a84a25c707b07e575cb8b78e10c028f8"
+dependencies = [
+ "byteorder",
+ "keyring-core",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
 name = "windows-numerics"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4562,6 +4617,12 @@ dependencies = [
  "syn 3.0.12",
  "synstructure",
 ]
+
+[[package]]
+name = "zeroize"
+version = "1.9.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
 
 [[package]]
 name = "zerotrie"

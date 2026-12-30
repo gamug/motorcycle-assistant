@@ -34,13 +34,18 @@ It reports every missing prerequisite at once, installs cocogitto and cargo-audi
 
 | Where | Runs |
 | :--- | :--- |
-| `pre-commit`, `pre-push` | `bash scripts/check.sh`: format, lint, type checks, secret scan, interface design validator |
+| `pre-commit`, `pre-push` | `bash scripts/check.sh`: format, lint, type checks, secret scan, `.env` key check, tracked-installer check, interface design validator |
 | `commit-msg` | Conventional Commits ending in `[FR-nnn][WI-nnn][TASK-nnn]` (FR-001 needs only `[FR-001]`) |
-| CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests, `cargo audit` and Work Item tracking |
+| CI, on pull requests and pushes to `master` | `bash scripts/check.sh --ci`: all gates, including tests, the tests of the key check, `cargo audit` and Work Item tracking |
 
 The hooks check the files in the working tree, not only what is staged (the staged secret scan is the exception); CI checks the committed content.
 
-Beyond the gates in `config.yaml`, `check.sh` runs `cargo clippy --workspace --all-targets -- -D warnings`, so that no crate of the workspace is left unlinted.
+Beyond the gates in `config.yaml`, `check.sh` runs `cargo clippy --workspace --all-targets -- -D warnings`, so that no crate of the workspace is left unlinted, and the same for `ecta-app` with `--features dev-env`, so that the code of a development run stays compiled.
+
+Two more checks keep the keys out of the public repository:
+
+- `scripts/check_env_key.sh` fails, naming the files, when the value of `LLM_API_KEY` in `.env` is in a tracked or staged file. It does nothing without `.env` or with the key empty there, as in CI. With a key there, it also fails, naming the file, when a tracked or staged file starts with a UTF-16 byte order mark, because it cannot search that file. Only UTF-16 files that start with that mark are caught; UTF-16 text without one, such as what PowerShell 5.1 appends with `>>` to an ASCII file, is not. The key check compares against the `.env` of the current working tree, so a second worktree needs its own copy for the check to work. `bash scripts/test_check_env_key.sh` tests it in temporary repositories with invented keys.
+- `check.sh` fails when a program or installer (`.exe`, `.msi`, `.msix`, `.appx`) is tracked, because the owner's release build holds a key (`adr-014`). `.gitignore` leaves them out.
 
 CI keeps the downloaded crates and the `target/` folder in a cache (`actions/cache`), keyed on `rust-toolchain.toml` and `Cargo.lock`.
 
@@ -81,11 +86,35 @@ npm --prefix app test
 ## Run and build the app
 
 ```bash
-npm --prefix app run dev                          # run with a live-reloading frontend on port 1420
-npm --prefix app run tauri -- build --no-bundle   # build target/release/ecta-app.exe
+npm --prefix app run dev                          # development run, live-reloading frontend on port 1420
+npm --prefix app run tauri -- build --no-bundle   # installed run: build target/release/ecta-app.exe
+cargo build --release                             # every crate except ecta-dev-env
 ```
 
 The window is empty so far. There is no installer yet (WI-019).
+
+### Development runs and installed runs
+
+A development run is a build with the Cargo feature `dev-env`, which is off by default; `npm run dev` turns it on. Every other build, including `cargo run` and `tauri build`, is an installed run. Nothing changes this at run time.
+
+| | Development run | Installed run |
+| :--- | :--- | :--- |
+| Provider keys | Read from the process environment, then the repository's `.env`; they cannot be saved or removed | Saved in Windows Credential Manager as `Ecta/llm-api-key`, for this computer only |
+| `.env` | Read for the key | Never read |
+
+A development build cannot be released: with `dev-env`, `cargo build -p ecta-app --release` and `tauri build`, also with `--debug`, fail with a message that says so. A test fails if `ecta-app` depends on `ecta-dev-env` with its default features. `ecta-dev-env` is not among the workspace's default members, so a plain `cargo build`, `cargo clippy` or `cargo test` at the root leaves it out; add `--workspace` to include it.
+
+The key is the saved one. Without it, a build that carries a default key uses that one, only for `https://api.deepseek.com` (`adr-014`). No build carries one yet (WI-019).
+
+### Logs
+
+The app writes `ecta.log` in `%LOCALAPPDATA%\dev.ecta.desktop\logs`. At 5 MB it becomes `ecta.log.1`, replacing the older one. Only events of the `ecta` crates are written, and none holds a key or text of a manual or a question. If the file cannot be written the app goes on and says so once on the error stream, which only a development run shows.
+
+### Tests and Windows Credential Manager
+
+`cargo test --workspace` saves and removes invented keys in Windows Credential Manager under names that start with `Ecta-test/`. A test run that is stopped halfway can leave one behind; `cmdkey /list` shows it, and `cmdkey /delete:<its name>` removes it.
+
+The credential libraries (`keyring-core` and its Windows store) make intermediate copies of a key in memory that the adapter cannot clear.
 
 ## Code layout
 
@@ -93,7 +122,12 @@ The root `Cargo.toml` is a workspace; shared dependency versions are in its `[wo
 
 | Path | Holds |
 | :--- | :--- |
-| `crates/ecta-core` | Domain types and the typed settings; no database, UI or HTTP library |
+| `crates/ecta-core` | Domain types, the typed settings, and the storage and key-store traits; no database, UI or HTTP library |
+| `crates/ecta-keys-windows` | The key store in Windows Credential Manager (`adr-012`) |
+| `crates/ecta-dev-env` | The read-only key source of development runs |
+| `crates/ecta-storage-sqlite` | The SQLite adapter of the storage traits and its migrations |
+| `crates/ecta-resilience` | Time limit, retries and circuit breaker of the calls outside the program |
+| `crates/ecta-testkit` | In-memory implementations and contract tests; only a dev-dependency |
 | `app/` | Svelte and TypeScript frontend, built with Vite; tests beside the components |
 | `app/src-tauri` | `ecta-app`, the Tauri crate of the desktop app |
 

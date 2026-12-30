@@ -10,10 +10,13 @@ use std::process::{Command, Output};
 use std::time::{Duration, Instant};
 
 use ecta_core::{KeyName, KeyStore};
+use ecta_progress::{OpenError, Run};
 use serde_json::Value;
 use server::{Reply, Server};
+use spike_llm::Stop;
+use spike_llm::chat::{Question, TEMPLATES, Templates};
 use spike_llm::ledger::Ledger;
-use spike_llm::run::{check_url, key_store};
+use spike_llm::run::{check_url, identity, key_store, open_ledger};
 use tempfile::{TempDir, tempdir};
 
 const KEY: &str = "sk-invented-key-of-the-tests";
@@ -525,11 +528,10 @@ fn a_lost_or_damaged_result_is_asked_again_and_the_status_does_not_say_finished(
         .replace("25", "99");
     fs::write(fixture.unit(1, "q1-json-off"), changed).expect("writes");
     let status = fixture.status();
-    assert!(!status.contains(": finished"), "{status}");
-    assert!(
-        status.contains("2 result files are lost or damaged"),
-        "{status}"
-    );
+    // Our own words: nothing here depends on how the progress library words its status.
+    let expected = "run 1: 2 result files are lost or damaged; run the same command again to \
+                    resume\ndone: 17 of 19\n";
+    assert!(status.starts_with(expected), "{status}");
     succeed(&mut fixture.run());
     assert_eq!(fixture.asked(), UNITS + 2);
     assert_eq!(fixture.results(1), before);
@@ -655,4 +657,87 @@ fn the_key_is_sent_only_to_the_provider_or_to_this_computer() {
     ] {
         assert!(check_url(url).is_err(), "{url}");
     }
+}
+
+#[test]
+fn a_resume_after_a_changed_template_or_token_limit_is_refused() {
+    let questions: Vec<Question> =
+        serde_json::from_str(include_str!("../src/questions.json")).expect("questions");
+    let made =
+        |templates: &Templates| identity("http://127.0.0.1:9", "a-model", &questions, templates);
+    let changes = [
+        Templates {
+            system: "Another prompt.",
+            ..TEMPLATES
+        },
+        Templates {
+            json: " Another json instruction.",
+            ..TEMPLATES
+        },
+        Templates {
+            max_tokens: TEMPLATES.max_tokens + 1,
+            ..TEMPLATES
+        },
+        Templates {
+            max_tokens_thinking: TEMPLATES.max_tokens_thinking + 1,
+            ..TEMPLATES
+        },
+        // The two limits swapped leave the largest as it was.
+        Templates {
+            max_tokens: TEMPLATES.max_tokens_thinking,
+            max_tokens_thinking: TEMPLATES.max_tokens,
+            ..TEMPLATES
+        },
+    ];
+    for templates in changes {
+        let folder = tempdir().expect("a folder");
+        drop(Run::open(folder.path(), made(&TEMPLATES), false).expect("begins"));
+        drop(Run::open(folder.path(), made(&TEMPLATES), false).expect("resumes"));
+        let resumed = Run::open(folder.path(), made(&templates), false);
+        assert!(
+            matches!(resumed, Err(OpenError::Changed(_))),
+            "{templates:?}"
+        );
+    }
+}
+
+#[test]
+fn the_saved_state_records_the_request_templates_and_each_limit() {
+    let fixture = Fixture::new();
+    succeed(&mut fixture.run());
+    let state = fs::read(fixture.data().join("runs/run-001/state.json")).expect("a state");
+    let state: Value = serde_json::from_slice(&state).expect("JSON");
+    let settings = &state["identity"]["settings"];
+    assert_eq!(settings["max_tokens"], "800");
+    assert_eq!(settings["max_tokens_thinking"], "4000");
+    let templates = &state["identity"]["versions"]["request_templates"];
+    assert_eq!(templates.as_str().map(str::len), Some(64), "{state}");
+}
+
+/// Only the ledger is opened, in an invented repository: nothing is asked of the provider.
+#[test]
+fn another_data_folder_does_not_reset_the_ledger_of_the_provider() {
+    let provider = "https://api.deepseek.com";
+    let repository = tempdir().expect("a folder");
+    let (first, second) = (repository.path().join("a"), repository.path().join("b"));
+    let open = |data: &Path| open_ledger(provider, data, repository.path());
+    let ledger = repository.path().join("data/spike-llm/ledger.json");
+    open(&first).expect("opens").reserve("u", 5).expect("room");
+    fs::remove_file(&ledger).expect("removes");
+    match open(&second) {
+        Err(Stop::Failed(why)) => assert!(why.contains("ledger is missing"), "{why}"),
+        _ => panic!("a removed ledger was started again"),
+    }
+}
+
+/// A ledger from before it left a mark: the results in its own folder stand for it.
+#[test]
+fn results_in_the_folder_of_the_provider_ledger_count_whatever_the_data_folder() {
+    let repository = tempdir().expect("a folder");
+    let units = repository.path().join("data/spike-llm/runs/run-001/units");
+    fs::create_dir_all(&units).expect("folders");
+    fs::write(units.join("u.json"), "{}").expect("writes");
+    let elsewhere = repository.path().join("elsewhere");
+    let opened = open_ledger("https://api.deepseek.com", &elsewhere, repository.path());
+    assert!(opened.is_err());
 }

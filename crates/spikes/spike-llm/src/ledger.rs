@@ -19,6 +19,8 @@ pub enum Refusal {
     /// Another run holds the ledger.
     Busy,
     Damaged,
+    /// There was one and it is not there.
+    Missing,
     Calls,
     Cost,
     Write,
@@ -56,7 +58,12 @@ impl Ledger {
         }
         let entries = match fs::read(path) {
             Ok(bytes) => serde_json::from_slice(&bytes).map_err(|_| Refusal::Damaged)?,
-            Err(error) if error.kind() == io::ErrorKind::NotFound => Vec::new(),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                if was_used(path) {
+                    return Err(Refusal::Missing);
+                }
+                Vec::new()
+            }
             Err(_) => return Err(Refusal::Damaged),
         };
         Ok(Self {
@@ -82,6 +89,11 @@ impl Ledger {
         });
         if self.save().is_err() {
             self.entries.pop();
+            return Err(Refusal::Write);
+        }
+        // Left beside the ledger once it holds a call, so that its removal is seen.
+        let mark = mark(&self.path);
+        if !mark.exists() && write_atomic(&mark, b"a ledger was started here\n").is_err() {
             return Err(Refusal::Write);
         }
         Ok(self.entries.len() - 1)
@@ -112,11 +124,27 @@ impl Ledger {
     }
 }
 
-/// The calls of a ledger and their cost at most, without holding it. `None` if it is damaged.
+fn mark(path: &Path) -> PathBuf {
+    path.with_extension("used")
+}
+
+/// Whether any run under the folder has a saved result.
+pub fn has_results(folder: &Path) -> bool {
+    let entries = |folder: &Path| fs::read_dir(folder).into_iter().flatten().flatten();
+    entries(&folder.join("runs")).any(|run| entries(&run.path().join("units")).next().is_some())
+}
+
+/// Whether there was a ledger here: it left its mark, or results are saved beside it.
+fn was_used(path: &Path) -> bool {
+    mark(path).exists() || path.parent().is_some_and(has_results)
+}
+
+/// The calls of a ledger and their cost at most, without holding it. `None` if it is damaged, or
+/// missing where there was one.
 pub fn totals(path: &Path) -> Option<(usize, u64)> {
     let entries: Vec<Entry> = match fs::read(path) {
         Ok(bytes) => serde_json::from_slice(&bytes).ok()?,
-        Err(error) if error.kind() == io::ErrorKind::NotFound => Vec::new(),
+        Err(error) if error.kind() == io::ErrorKind::NotFound && !was_used(path) => Vec::new(),
         Err(_) => return None,
     };
     let spent = entries

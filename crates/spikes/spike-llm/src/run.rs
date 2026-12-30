@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::Stop;
-use crate::chat::{self, Answer, Call, Format, Question, Request, Unit, Usage};
+use crate::chat::{self, Answer, Call, Format, Question, Request, Templates, Unit, Usage};
 use crate::ledger::{self, Ledger, MAX_CALLS, Refusal};
 
 const PROVIDER: &str = "https://api.deepseek.com";
@@ -64,6 +64,26 @@ pub fn check_url(url: &str) -> Result<(), String> {
         Err(format!(
             "the address must be {PROVIDER} or a server on this computer"
         ))
+    }
+}
+
+/// What a run is made with: it continues only with the same.
+pub fn identity(url: &str, model: &str, questions: &[Question], templates: &Templates) -> Identity {
+    let canonical = serde_json::to_vec(questions).unwrap_or_default();
+    let requests = hash(chat::template_requests(templates).as_bytes());
+    let limit = |name: &str, tokens: u32| (name.to_owned(), tokens.to_string());
+    Identity {
+        inputs: BTreeMap::from([("questions".to_owned(), hash(&canonical))]),
+        versions: BTreeMap::from([
+            ("program".to_owned(), env!("CARGO_PKG_VERSION").to_owned()),
+            ("request_templates".to_owned(), requests),
+        ]),
+        settings: BTreeMap::from([
+            ("url".to_owned(), url.to_owned()),
+            ("model".to_owned(), model.to_owned()),
+            limit("max_tokens", templates.max_tokens),
+            limit("max_tokens_thinking", templates.max_tokens_thinking),
+        ]),
     }
 }
 
@@ -163,27 +183,25 @@ fn describe(refusal: &Refusal) -> &'static str {
     match refusal {
         Refusal::Busy => "another run is using the ledger",
         Refusal::Damaged => "the ledger is damaged; it is never reset, so nothing is sent",
+        Refusal::Missing => {
+            "the ledger is missing although there was one or results are saved; put it back, it \
+             is never started again"
+        }
         Refusal::Calls => "ledger.calls: the limit of 30 calls is reached; no restart resets it",
         Refusal::Cost => "ledger.cost: the next call could pass the limit of 1 USD",
         Refusal::Write => "ledger.write: the ledger cannot be saved",
     }
 }
 
-fn has_results(data: &Path) -> bool {
-    let entries = |folder: &Path| fs::read_dir(folder).into_iter().flatten().flatten();
-    entries(&data.join("runs")).any(|run| entries(&run.path().join("units")).next().is_some())
-}
-
-/// The ledger must be there once any result is: without it the count would start again.
-fn open_ledger(config: &Config) -> Result<Ledger, Stop> {
-    let path = ledger::path(&config.url, &config.data, &config.repository);
-    if !path.exists() && has_results(&config.data) {
-        return Err(Stop::Failed(
-            "the ledger is missing although results are saved; put it back before going on"
-                .to_owned(),
-        ));
+/// Opens the ledger of the address. Without its file, the count would start again: the ledger
+/// refuses that for what is beside it, and results under `data` refuse it here.
+pub fn open_ledger(url: &str, data: &Path, repository: &Path) -> Result<Ledger, Stop> {
+    let path = ledger::path(url, data, repository);
+    let refused = |refusal: Refusal| Stop::Failed(describe(&refusal).to_owned());
+    if !path.exists() && ledger::has_results(data) {
+        return Err(refused(Refusal::Missing));
     }
-    Ledger::open(&path).map_err(|refusal| Stop::Failed(describe(&refusal).to_owned()))
+    Ledger::open(&path).map_err(refused)
 }
 
 struct Asker<'a> {
@@ -197,7 +215,7 @@ struct Asker<'a> {
 impl Asker<'_> {
     /// One attempt: recorded at its worst cost, then sent, then settled at its real cost.
     async fn attempt(&self, unit: &Unit, body: &[u8]) -> Result<Answer, Call> {
-        let worst = chat::worst_cost(body, unit.max_tokens());
+        let worst = chat::worst_cost(body, unit.max_tokens(&chat::TEMPLATES));
         let entry = self
             .ledger
             .borrow_mut()
@@ -225,7 +243,7 @@ impl Asker<'_> {
     }
 
     async fn ask(&self, unit: &Unit) -> Result<Answer, String> {
-        let body = chat::body(&self.config.model, unit)
+        let body = chat::body(&self.config.model, unit, &chat::TEMPLATES)
             .to_string()
             .into_bytes();
         self.calls
@@ -308,25 +326,13 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
         .await
         .map_err(|error| Stop::Failed(format!("reading the key: {error}")))?
         .ok_or_else(|| Stop::Failed("no key: set LLM_API_KEY in .env".to_owned()))?;
-    let ledger = open_ledger(config)?;
-    let canonical = serde_json::to_vec(&questions).unwrap_or_default();
-    let identity = Identity {
-        inputs: BTreeMap::from([("questions".to_owned(), hash(&canonical))]),
-        versions: BTreeMap::from([("program".to_owned(), env!("CARGO_PKG_VERSION").to_owned())]),
-        settings: BTreeMap::from([
-            ("url".to_owned(), settings.llm_url().to_owned()),
-            ("model".to_owned(), settings.llm_model().to_owned()),
-            (
-                "max_tokens".to_owned(),
-                units
-                    .iter()
-                    .map(Unit::max_tokens)
-                    .max()
-                    .unwrap_or(0)
-                    .to_string(),
-            ),
-        ]),
-    };
+    let ledger = open_ledger(&config.url, &config.data, &config.repository)?;
+    let identity = identity(
+        settings.llm_url(),
+        settings.llm_model(),
+        &questions,
+        &chat::TEMPLATES,
+    );
     let mut run = Run::open(&config.data.join("runs"), identity, config.restart)
         .map_err(|error| Stop::Failed(format!("opening the saved progress: {error}")))?;
     if let Some(number) = run.restart_continued() {
@@ -465,17 +471,24 @@ pub fn status(config: &Config) -> String {
             .filter(|(unit, _)| Saved::read(&folder, unit).is_none())
             .count();
         if lost > 0 {
-            text = text.replacen(
-                ": finished",
-                ": stopped before the end; run the same command again to resume",
-                1,
+            // Our own words, so that no wording of the progress library can leave "finished".
+            let number = folder
+                .file_name()
+                .and_then(|name| name.to_str())
+                .and_then(|name| name.strip_prefix("run-"))
+                .and_then(|number| number.parse::<u32>().ok())
+                .unwrap_or_default();
+            let good = done["done"].as_object().map_or(0, |all| all.len() - lost);
+            text = format!(
+                "run {number}: {lost} result files are lost or damaged; run the same command \
+                 again to resume\ndone: {good} of {}",
+                done["total"].as_u64().unwrap_or_default()
             );
-            text += &format!("\n{lost} result files are lost or damaged");
         }
     }
     let path = ledger::path(&config.url, &config.data, &config.repository);
     match ledger::totals(&path) {
         Some((calls, spent)) => format!("{}\n{}", text.trim_end(), count(calls, spent)),
-        None => format!("{}\nthe ledger is damaged", text.trim_end()),
+        None => format!("{}\nthe ledger is damaged or missing", text.trim_end()),
     }
 }

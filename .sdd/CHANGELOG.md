@@ -20,9 +20,9 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **FR:** FR-020
 - **Tasks:** TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027
 - **Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-06
-- **PRs:** #9, #10, #11, #12, #13, #14, #15
+- **PRs:** #9, #10, #11, #12, #13, #14, #15, #16
 - **Completed:** 2026-12-30
-- **Evidence:** on 2026-12-30, 147 workspace tests and 1 frontend test pass, and the 107 tests of the spikes, which CI does not run; the storage contract passes on the in-memory and SQLite implementations and the key-store contract on the in-memory fake and Windows Credential Manager; reports `docs/spikes/pdf-text.md`, `ocr.md`, `local-embeddings.md` and `llm-streaming.md`; one real LLM run of 19 calls, no retry, at most 0.002769 USD of the approved 30 calls and 1 USD. `AC-FR023-01` is delivered for storage only; WI-018 delivers the entry screen.
+- **Evidence:** on 2026-12-30, 147 workspace tests and 1 frontend test pass, and the 113 tests of the spikes, which CI does not run; the storage contract passes on the in-memory and SQLite implementations and the key-store contract on the in-memory fake and Windows Credential Manager; reports `docs/spikes/pdf-text.md`, `ocr.md`, `local-embeddings.md` and `llm-streaming.md`; one real LLM run of 19 calls, no retry, at most 0.002769 USD of the approved 30 calls and 1 USD. `AC-FR023-01` is delivered for storage only; WI-018 delivers the entry screen.
 
 Left open:
 

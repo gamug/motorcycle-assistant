@@ -23,6 +23,25 @@ const HIT_PRICE: u64 = 6;
 const MISS_PRICE: u64 = 300;
 const OUTPUT_PRICE: u64 = 1200;
 
+/// The fixed parts of a request.
+#[derive(Debug, Clone, Copy)]
+pub struct Templates {
+    pub system: &'static str,
+    /// Added to the system prompt of a JSON answer.
+    pub json: &'static str,
+    pub max_tokens: u32,
+    pub max_tokens_thinking: u32,
+}
+
+pub const TEMPLATES: Templates = Templates {
+    system: "You help a motorcycle mechanic. Answer briefly, only from the numbered passages, in \
+             the language of the question.",
+    json: " Reply with one json object and nothing else, such as \
+           {\"answer\": \"text\", \"passages\": [1]}.",
+    max_tokens: MAX_TOKENS,
+    max_tokens_thinking: MAX_TOKENS_THINKING,
+};
+
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Question {
     pub id: String,
@@ -64,11 +83,11 @@ impl Unit {
         }
     }
 
-    pub fn max_tokens(&self) -> u32 {
+    pub fn max_tokens(&self, templates: &Templates) -> u32 {
         if self.thinking {
-            MAX_TOKENS_THINKING
+            templates.max_tokens_thinking
         } else {
-            MAX_TOKENS
+            templates.max_tokens
         }
     }
 }
@@ -94,15 +113,10 @@ pub fn plan(questions: &[Question]) -> Vec<Unit> {
 }
 
 /// The request body. It names no user.
-pub fn body(model: &str, unit: &Unit) -> Value {
-    let mut system = "You help a motorcycle mechanic. Answer briefly, only from the numbered \
-                      passages, in the language of the question."
-        .to_owned();
+pub fn body(model: &str, unit: &Unit, templates: &Templates) -> Value {
+    let mut system = templates.system.to_owned();
     if unit.format == Format::Json {
-        system.push_str(
-            " Reply with one json object and nothing else, such as \
-             {\"answer\": \"text\", \"passages\": [1]}.",
-        );
+        system.push_str(templates.json);
     }
     let mut user = String::new();
     for (number, passage) in unit.question.passages.iter().enumerate() {
@@ -118,13 +132,28 @@ pub fn body(model: &str, unit: &Unit) -> Value {
         ],
         "stream": true,
         "stream_options": {"include_usage": true},
-        "max_tokens": unit.max_tokens(),
+        "max_tokens": unit.max_tokens(templates),
         "thinking": {"type": thinking},
     });
     if unit.format == Format::Json {
         body["response_format"] = json!({"type": "json_object"});
     }
     body
+}
+
+/// The requests of an invented question with every fixed part in them, so that a change to a
+/// prompt or to the shape of a request can be told.
+pub fn template_requests(templates: &Templates) -> String {
+    let question = Question {
+        id: "q".to_owned(),
+        question: "question".to_owned(),
+        passages: vec!["passage".to_owned()],
+    };
+    [("text", false), ("json", true)]
+        .map(|(kind, thinking)| {
+            body("", &Unit::new(&question, kind, thinking, ""), templates).to_string()
+        })
+        .join("\n")
 }
 
 /// The most one attempt can cost: a token is at least one byte of the request, with room for what

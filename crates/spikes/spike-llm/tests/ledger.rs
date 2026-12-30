@@ -103,3 +103,27 @@ fn the_ledger_of_the_provider_is_in_the_repository_whatever_the_data_folder() {
         );
     }
 }
+
+#[test]
+fn a_ledger_removed_after_use_is_not_started_again() {
+    let folder = tempdir().expect("a folder");
+    let path = folder.path().join("ledger.json");
+    Ledger::open(&path)
+        .expect("opens")
+        .reserve("u", 5)
+        .expect("room");
+    fs::remove_file(&path).expect("removes");
+    assert!(matches!(Ledger::open(&path), Err(Refusal::Missing)));
+    assert_eq!(ledger::totals(&path), None, "not shown as no calls at all");
+    assert!(!path.exists());
+}
+
+#[test]
+fn results_beside_a_missing_ledger_refuse_it() {
+    let folder = tempdir().expect("a folder");
+    let units = folder.path().join("runs/run-001/units");
+    fs::create_dir_all(&units).expect("folders");
+    fs::write(units.join("u.json"), "{}").expect("writes");
+    let path = folder.path().join("ledger.json");
+    assert!(matches!(Ledger::open(&path), Err(Refusal::Missing)));
+}

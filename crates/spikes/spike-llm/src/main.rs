@@ -85,7 +85,15 @@ async fn command() -> Result<String, Stop> {
         progress_interval: options.millis("--progress-interval-ms", 5_000)?,
         repository,
     };
-    let interrupt_after = options.number("--interrupt-after-ms")?;
+    // Zero interrupts before anything starts.
+    let interrupt_after = options
+        .take("--interrupt-after-ms")?
+        .map(|value| {
+            value
+                .parse::<u64>()
+                .map_err(|_| Stop::Failed("--interrupt-after-ms needs a number".to_owned()))
+        })
+        .transpose()?;
     // The argument is not repeated: it may be a path.
     if !options.0.is_empty() {
         return Err(Stop::Failed("unknown argument".to_owned()));
@@ -94,7 +102,9 @@ async fn command() -> Result<String, Stop> {
         "status" => Ok(run::status(&config)),
         "run" => {
             let interrupt = Interrupt::listen();
-            if let Some(after) = interrupt_after {
+            if interrupt_after == Some(0) {
+                interrupt.trigger();
+            } else if let Some(after) = interrupt_after {
                 let interrupt = interrupt.clone();
                 tokio::spawn(async move {
                     tokio::time::sleep(Duration::from_millis(after)).await;

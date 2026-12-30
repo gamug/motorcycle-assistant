@@ -10,13 +10,13 @@ use std::process::{Command, Output};
 use std::time::{Duration, Instant};
 
 use ecta_core::{KeyName, KeyStore};
-use ecta_progress::{OpenError, Run};
+use ecta_progress::{Bars, Interrupt, OpenError, Run};
 use serde_json::Value;
 use server::{Reply, Server};
 use spike_llm::Stop;
 use spike_llm::chat::{Question, TEMPLATES, Templates};
 use spike_llm::ledger::Ledger;
-use spike_llm::run::{check_url, identity, key_store, open_ledger};
+use spike_llm::run::{self, Config, check_url, identity, key_store, open_ledger};
 use tempfile::{TempDir, tempdir};
 
 const KEY: &str = "sk-invented-key-of-the-tests";
@@ -134,6 +134,14 @@ fn interrupted(command: &mut Command) -> String {
     let text = text(&output);
     assert_eq!(output.status.code(), Some(130), "{text}");
     text
+}
+
+fn assert_no_resume_hint(output: &str) {
+    assert!(!output.contains("run the same command again"), "{output}");
+    assert!(
+        output.contains("running it again sends nothing more"),
+        "{output}"
+    );
 }
 
 fn all_files(folder: &Path, found: &mut Vec<PathBuf>) {
@@ -454,6 +462,7 @@ fn a_restart_keeps_the_call_count_and_continues_its_own_unfinished_run() {
     succeed(&mut fixture.run());
     let output = refused(fixture.run().arg("--restart"));
     assert!(output.contains("30 calls"), "{output}");
+    assert_no_resume_hint(&output);
     assert_eq!((fixture.asked(), fixture.ledger().0), (30, 30));
     assert_eq!(fixture.results(2).len(), 30 - UNITS);
     let output = refused(fixture.run().arg("--restart"));
@@ -476,6 +485,7 @@ fn a_call_that_could_pass_one_dollar_is_not_sent() {
     drop(ledger);
     let output = refused(&mut fixture.run());
     assert!(output.contains("1 USD"), "{output}");
+    assert_no_resume_hint(&output);
     assert_eq!(fixture.asked(), 0);
 }
 
@@ -740,4 +750,97 @@ fn results_in_the_folder_of_the_provider_ledger_count_whatever_the_data_folder()
     let elsewhere = repository.path().join("elsewhere");
     let opened = open_ledger("https://api.deepseek.com", &elsewhere, repository.path());
     assert!(opened.is_err());
+}
+
+/// The address is refused by the run itself, before the key or the ledger. Only the library is
+/// called, in an invented repository, and the host cannot resolve: a broken check sends nothing
+/// and writes nothing real.
+#[test]
+fn a_run_to_another_address_stops_before_the_key_and_the_ledger() {
+    let repository = tempdir().expect("a folder");
+    let env = "LLM_API_KEY=sk-invented-in-a-file\n";
+    fs::write(repository.path().join(".env"), env).expect("writes");
+    let config = Config {
+        url: "https://nowhere.invalid".to_owned(),
+        model: "a-model".to_owned(),
+        questions: None,
+        data: repository.path().join("elsewhere"),
+        repository: repository.path().to_owned(),
+        restart: false,
+        bars: Bars::Off,
+        idle_timeout: Duration::from_secs(3),
+        total_timeout: Duration::from_secs(10),
+        retry_wait: Duration::from_millis(20),
+        progress_interval: Duration::from_secs(5),
+    };
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+        .expect("a runtime");
+    let ended = runtime.block_on(async { run::run(&config, &Interrupt::listen()).await });
+    match ended {
+        Err(Stop::Failed(why)) => assert!(why.starts_with("the address must be"), "{why}"),
+        other => panic!("{other:?}"),
+    }
+    assert!(!repository.path().join("data").exists(), "no ledger");
+    assert!(!config.data.exists(), "no run");
+}
+
+#[test]
+fn a_redirect_is_not_followed() {
+    let fixture = Fixture::new();
+    let other = Server::start();
+    let to = format!("{}/chat/completions", other.url());
+    fixture.server.always(Some(Reply::Redirect(to)));
+    let output = refused(&mut fixture.run());
+    assert!(output.contains("llm.http.307"), "{output}");
+    assert_eq!((fixture.asked(), other.requests().len()), (1, 0));
+}
+
+#[test]
+fn a_test_server_is_asked_directly_whatever_proxy_is_set() {
+    let fixture = Fixture::new();
+    let proxy = Server::start();
+    let mut command = fixture.run();
+    command
+        .env_remove("NO_PROXY")
+        .env_remove("ALL_PROXY")
+        .env("HTTP_PROXY", proxy.url());
+    succeed(&mut command);
+    assert_eq!((fixture.asked(), proxy.requests().len()), (UNITS, 0));
+}
+
+/// The ledger's own folder is empty here: only the results under the data folder say that there
+/// was one. Only the ledger is opened, in an invented repository.
+#[test]
+fn results_under_the_data_folder_refuse_a_missing_ledger_of_the_provider() {
+    let repository = tempdir().expect("a folder");
+    let data = repository.path().join("elsewhere");
+    fs::create_dir_all(data.join("runs/run-001/units")).expect("folders");
+    fs::write(data.join("runs/run-001/units/u.json"), "{}").expect("writes");
+    let opened = open_ledger("https://api.deepseek.com", &data, repository.path());
+    match opened {
+        Err(Stop::Failed(why)) => assert!(why.contains("ledger is missing"), "{why}"),
+        _ => panic!("the count was started again"),
+    }
+    assert!(
+        !repository
+            .path()
+            .join("data/spike-llm/ledger.json")
+            .exists()
+    );
+}
+
+#[test]
+fn an_interruption_between_units_starts_and_sends_nothing_more() {
+    let fixture = Fixture::new();
+    let output = interrupted(fixture.run().args(["--interrupt-after-ms", "0"]));
+    assert!(
+        output.contains(&format!("stopped while asking {FIRST}")),
+        "{output}"
+    );
+    assert_eq!((fixture.asked(), fixture.ledger().0), (0, 0));
+    let state = fs::read(fixture.data().join("runs/run-001/state.json")).expect("a state");
+    let state: Value = serde_json::from_slice(&state).expect("JSON");
+    assert!(state["running"].is_null(), "a unit was started: {state}");
 }

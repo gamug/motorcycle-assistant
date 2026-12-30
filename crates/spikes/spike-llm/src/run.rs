@@ -1,6 +1,6 @@
 //! The long process: asks every planned unit that has no saved result, and can stop and resume.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
@@ -210,6 +210,8 @@ struct Asker<'a> {
     key: ApiKey,
     calls: Resilient,
     ledger: RefCell<Ledger>,
+    /// The ledger refused a call for one of its limits, which no later run lifts.
+    limit_reached: Cell<bool>,
 }
 
 impl Asker<'_> {
@@ -220,7 +222,12 @@ impl Asker<'_> {
             .ledger
             .borrow_mut()
             .reserve(&unit.id, worst)
-            .map_err(|refusal| Call::Refused(describe(&refusal)))?;
+            .map_err(|refusal| {
+                if matches!(refusal, Refusal::Calls | Refusal::Cost) {
+                    self.limit_reached.set(true);
+                }
+                Call::Refused(describe(&refusal))
+            })?;
         let request = Request {
             url: &self.config.url,
             key: &self.key,
@@ -360,6 +367,7 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
             breaker_open: config.total_timeout,
         }),
         ledger: RefCell::new(ledger),
+        limit_reached: Cell::new(false),
     };
     let asked = ask_all(&asker, &mut run, &units, interrupt).await;
     let (calls, spent) = {
@@ -369,7 +377,15 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
     let counted = count(calls, spent);
     match asked {
         Ok(()) => Ok(format!("{}{counted}", summary(&run, &units))),
-        Err(Stop::Failed(step)) => Err(Stop::Failed(format!("{}\n{counted}", run.stop(&step)))),
+        Err(Stop::Failed(step)) => {
+            let mut message = run.stop(&step);
+            if asker.limit_reached.get() {
+                message = format!(
+                    "stopped while {step}; the limit holds, so running it again sends nothing more"
+                );
+            }
+            Err(Stop::Failed(format!("{message}\n{counted}")))
+        }
         Err(Stop::Interrupted(step)) => Err(Stop::Interrupted(run.stop(&step))),
     }
 }

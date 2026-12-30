@@ -22,14 +22,19 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-06
 - **PRs:** #9, #10, #11, #12, #13, #14, #15, #16
 - **Completed:** 2026-12-30
-- **Evidence:** on 2026-12-30, 147 workspace tests and 1 frontend test pass, and the 113 tests of the spikes, which CI does not run; the storage contract passes on the in-memory and SQLite implementations and the key-store contract on the in-memory fake and Windows Credential Manager; reports `docs/spikes/pdf-text.md`, `ocr.md`, `local-embeddings.md` and `llm-streaming.md`; one real LLM run of 19 calls, no retry, at most 0.002769 USD of the approved 30 calls and 1 USD. `AC-FR023-01` is delivered for storage only; WI-018 delivers the entry screen.
+- **Evidence:** on 2026-12-30, 147 workspace tests and 1 frontend test pass, and the 118 tests of the spikes, which CI does not run; the storage contract passes on the in-memory and SQLite implementations and the key-store contract on the in-memory fake and Windows Credential Manager; reports `docs/spikes/pdf-text.md`, `ocr.md`, `local-embeddings.md` and `llm-streaming.md`; one real LLM run of 19 calls, no retry, at most 0.002769 USD of the approved 30 calls and 1 USD. `AC-FR023-01` is delivered for storage only; WI-018 delivers the entry screen. `AC-FR023-06` is delivered as the rule that chooses the key, tested with an invented default; WI-018 delivers it on screen and WI-019 builds in the real key.
 
 Left open:
 
 - Local embeddings: the run with the network switched off was not done (TASK-026); `docs/spikes/local-embeddings.md` gives the commands.
 - Local embeddings, for the product: ONNX Runtime's telemetry is on by default and no traffic was captured; a processor without AVX2 was not tried; the program imports `DirectML.dll`, so the installer must rely on Windows' copy or carry one; `candle` was not tried.
+- PDF text and OCR (WI-010, WI-015): tables and columns can come out in the wrong order; OCR misreads table numbers without low confidence, and its accuracy on the real manuals is unknown; two manuals need a closer look: M07, mostly characters that are neither letters nor digits, unexplained, and M10, with text under full-page images.
+- Installer (WI-019): the licences of the Tesseract libraries and of `DirectML.dll` were not reviewed.
+- App (WI-018): `connect-src ipc:` in the content security policy, the navigation guard and a single running copy.
 - LLM streaming: a real Ctrl+C was not tried (the tests interrupt with a timer); 401, 402, 429 and loss of the network were seen only against a local server or a closed port; whether DeepSeek stops billing a cancelled request, and what it billed for the run, were not checked.
-- The libraries tried by the spikes need their own ADR before the product uses them, and their licences were not reviewed.
+- LLM streaming: the real run was made before the last code change and not repeated, because 11 of the 30 approved calls remain and a full run needs 19.
+- CI does not build or test the spike workspace.
+- The libraries tried by the spikes need their own ADR before the product uses them.
 
 ## WI-007 — Design the interface with the user
 

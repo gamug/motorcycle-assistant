@@ -163,7 +163,7 @@ cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-p
 
 `--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder, unless the newest run is unfinished and has the same inputs, versions and settings; then it continues that run and says so. It takes the path of Tesseract from `--tesseract` or the `TESSERACT_PATH` environment variable, with the default install path otherwise. Unlike `scripts/init.sh`, it does not read `.env`.
 
-The LLM spike sends invented questions to DeepSeek with `LLM_API_KEY` from the environment or `.env`, so it costs money. Its ledger, `data/spike-llm/ledger.json`, allows 30 calls and 1 USD in total; never delete it. It is a debug build: `ecta-dev-env` fails a release one, so build the spikes one package at a time with `--release`.
+The LLM spike sends invented questions to DeepSeek with `LLM_API_KEY` from the environment or `.env`, so it costs money. Its ledger, `data/spike-llm/ledger.json`, allows 30 calls and 1 USD in total; never delete it. The first real run used 19 calls, so only 11 remain: another full run needs 19, would stop partway and needs a new approval. It is a debug build: `ecta-dev-env` fails a release one, so build the spikes one package at a time with `--release`.
 
 ```bash
 cargo run --locked --manifest-path crates/spikes/Cargo.toml -p spike-llm            # run or resume

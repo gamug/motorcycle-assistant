@@ -14,6 +14,8 @@ use serde_json::{Value, json};
 pub enum Reply {
     Sound,
     Status(u16),
+    /// Sends the request on to this address, keeping the method and the body.
+    Redirect(String),
     /// Never answers.
     Silent,
     /// The first text, then nothing, keeping the connection open.
@@ -184,6 +186,13 @@ fn answer(mut stream: TcpStream, plan: &Mutex<Plan>) {
             let _ = write!(
                 stream,
                 "HTTP/1.1 {code} Invented\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
+            );
+            return;
+        }
+        Reply::Redirect(to) => {
+            let _ = write!(
+                stream,
+                "HTTP/1.1 307 Invented\r\nlocation: {to}\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
             );
             return;
         }

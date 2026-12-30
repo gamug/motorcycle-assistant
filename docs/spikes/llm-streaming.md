@@ -26,7 +26,7 @@ cargo run --locked --manifest-path crates/spikes/Cargo.toml -p spike-llm -- stat
 - It is a debug build: `ecta-dev-env`, which reads `LLM_API_KEY` from the environment or `.env`, fails a release build.
 - 19 planned calls: each of 3 questions twice with thinking off and on, in turns; each once with JSON output, off and on; and one that is cancelled. Each request holds the two passages of its question, `max_tokens` (800, or 4000 with thinking) and `"thinking": {"type": "enabled" or "disabled"}`. No effort is set, so thinking uses the provider's default. It holds no `user_id`.
 - One call with its retries is a unit of work, saved in `data/spike-llm/runs/`. The same command resumes; changed questions, address, model, request templates (the prompts and the shape of the request), either `max_tokens` limit or program version stop it, and `--restart` begins a new folder. A saved result that is lost or damaged is asked again.
-- `data/spike-llm/ledger.json` records each attempt with its worst cost before it is sent, and its real cost afterwards. It allows 30 calls and 1 USD. No restart or setting resets it, `--data` does not move it, a second run cannot use it at the same time, and a damaged ledger stops the run. So does a removed one: it leaves a mark beside itself (`ledger.used`) and is also known by the results saved beside it, whatever `--data` says. Deleting the whole `data/spike-llm/` folder does reset the count; no local file can prevent that.
+- `data/spike-llm/ledger.json` records each attempt with its worst cost before it is sent, and its real cost afterwards. It allows 30 calls and 1 USD. No restart or setting resets it, `--data` does not move it, a second run cannot use it at the same time, and a damaged ledger stops the run. So does a removed one: it leaves a mark beside itself (`ledger.used`) and is also known by the results saved beside it, whatever `--data` says. The count can be reset by hand, which no local file can prevent. The ledger of the real run has no `ledger.used` mark yet (it gets one at its next call), so until then deleting `ledger.json` and `runs/` resets it; afterwards the mark has to go too, as with the whole `data/spike-llm/` folder. Each checkout of the repository has its own ledger, so the limit is per checkout.
 - Retries: at most 3 attempts a unit, all made by `ecta-resilience`, with waits of 1 and 2 s, for too many requests, a server error, no connection, a time limit or a broken stream. A rejected key, no balance or any other refusal stops the run at once. The limits are 60 s without new bytes (keep-alive comments are bytes) and 300 s for a unit.
 - Two things are assumed, not checked against a bill: that a request DeepSeek turns down with a 4xx costs nothing, and that the published prices below are the ones charged.
 - An `HTTPS_PROXY` or `ALL_PROXY` environment variable applies to the provider: the request then goes through that proxy in an HTTPS tunnel, which shows it the host name but not the key or the text, unless it intercepts TLS. The Windows proxy settings are not read. No proxy is used for a test server.
@@ -37,7 +37,9 @@ Machine: AMD Ryzen 7 7735HS, Windows 11. Rust 1.100.1, `reqwest` 0.13.6 with Win
 
 ## The real run
 
-**The figures below come from the code at commit `e255c29`, and the run was not repeated.** After it, the saved identity gained the request templates and both token limits, and the ledger guard was tightened, so the command now refuses to resume that saved run (the requests themselves did not change).
+**The figures below come from the code at commit `e255c29`, and the run was not repeated.** After it, the saved identity gained the request templates and both token limits, and the ledger guard was tightened, so the command now refuses to resume that saved run (the requests themselves did not change). The questions of the run are those whose hash its `state.json` records: `f5cc9e6c03672cd60eaf8b4fbd33fa6c42729a52119ae9ad06851e4feb57b741` (SHA-256 of the questions as compact JSON).
+
+**Another full run needs 19 calls and only 11 of the 30 remain**, so it would stop partway and needs a new approval.
 
 One run, on Wednesday 2026-12-30 at 07:22 UTC, finished in about 15 s: 19 units, 19 calls, no retry. The same command run again sent nothing. Its result files are in the Git-ignored `data/` of the machine that ran it. A new run would give other answers, times and counts (the plan's rerun exception).
 
@@ -83,7 +85,7 @@ The codes of the refusals are those of [DeepSeek's error page](https://api-docs.
 
 ## Interruption
 
-On Ctrl+C or Ctrl+Break the run names the unit it was asking, says to run the same command again and ends with code 130. The tests interrupt it with a timer (`--interrupt-after-ms`, kept because a test cannot send a console Ctrl+C on Windows without unsafe calls or another library) while it waits for an answer, reads one, or waits before a retry. **A real Ctrl+C was not tried.** An interrupted call stays counted at its worst cost.
+On Ctrl+C or Ctrl+Break the run names the unit it was asking, says to run the same command again and ends with code 130. The tests interrupt it with a timer (`--interrupt-after-ms`, kept because a test cannot send a console Ctrl+C on Windows without unsafe calls or another library) while it waits for an answer, reads one, or waits before a retry. **A real Ctrl+C was not tried.** An interrupted call stays counted at its worst cost. At the call or cost limit the run does not say to run it again: it says that doing so sends nothing more. `status` still words such a run as one to resume.
 
 ## What the next Work Items should do
 

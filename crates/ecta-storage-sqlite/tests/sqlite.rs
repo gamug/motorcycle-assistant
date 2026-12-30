@@ -233,9 +233,7 @@ async fn a_query_on_a_locked_database_times_out() {
         .await
         .expect("writes");
     store.close().await;
-    let mut limits = quick();
-    limits.policy.breaker_open = Duration::from_secs(5);
-    let store = SqliteStore::open_with(&path, limits).await.expect("opens");
+    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
     let mut other = raw(&path).await;
     sqlx::query("BEGIN EXCLUSIVE")
         .execute(&mut other)
@@ -467,7 +465,10 @@ async fn a_write_that_finds_the_database_busy_is_run_again() {
 async fn five_failures_open_the_breaker_until_a_trial_succeeds() {
     let (store, _folder, path) = new_store().await;
     store.close().await;
-    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
+    // Open long enough that a loaded machine asks while it still is.
+    let mut limits = quick();
+    limits.policy.breaker_open = Duration::from_secs(2);
+    let store = SqliteStore::open_with(&path, limits).await.expect("opens");
     let mut other = raw(&path).await;
     sqlx::query("BEGIN EXCLUSIVE")
         .execute(&mut other)
@@ -490,7 +491,7 @@ async fn five_failures_open_the_breaker_until_a_trial_succeeds() {
         .await;
     assert!(matches!(write, Err(StoreError::Unavailable)), "{write:?}");
 
-    sleep(Duration::from_millis(5100)).await;
+    sleep(Duration::from_millis(2100)).await;
     assert_eq!(store.passage(&first_passage()).await.expect("reads"), None);
 }
 
@@ -606,4 +607,67 @@ async fn removed_text_does_not_stay_in_the_file() {
     assert!(store.remove_manual(&manual("").id).await.expect("removes"));
     store.close().await;
     assert!(!holds());
+}
+
+/// One attempt that waits as long as it takes: no retry can hide a transaction that does not
+/// wait for the write lock.
+fn single_attempt() -> SqliteLimits {
+    let mut limits = quick();
+    limits.policy.max_attempts = 1;
+    limits.policy.total_timeout = Duration::from_secs(60);
+    limits.busy_wait = Duration::from_secs(30);
+    limits
+}
+
+#[tokio::test]
+async fn a_write_waits_for_the_write_lock_from_the_start() {
+    let (store, _folder, path) = new_store().await;
+    store.close().await;
+    let store = SqliteStore::open_with(&path, single_attempt())
+        .await
+        .expect("opens");
+    let mut other = raw(&path).await;
+    sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut other)
+        .await
+        .expect("takes the write lock");
+
+    // A transaction that read first and asked for the lock later would be refused at once.
+    let manual = manual("Invented: waited.");
+    let settings = settings();
+    let (written, ()) = tokio::join!(store.replace_manual(&settings, &manual), hold(&mut other));
+    written.expect("the one attempt waits and writes");
+}
+
+#[tokio::test]
+async fn a_first_opening_waits_for_the_write_lock_from_the_start() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    let path = folder.path().join("ecta.db");
+    let options = SqliteConnectOptions::new()
+        .filename(&path)
+        .create_if_missing(true);
+    let mut other = SqliteConnection::connect_with(&options)
+        .await
+        .expect("creates the file");
+    // As a database with a migration still to apply: the opening reads its record first, and a
+    // transaction that has read is refused the write lock at once. (On a file without the
+    // table, the first statement already writes, and would wait either way.)
+    sqlx::query(
+        "CREATE TABLE _sqlx_migrations (version BIGINT PRIMARY KEY, description TEXT NOT NULL,
+         installed_on TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, success BOOLEAN NOT NULL,
+         checksum BLOB NOT NULL, execution_time BIGINT NOT NULL)",
+    )
+    .execute(&mut other)
+    .await
+    .expect("creates sqlx's table");
+    sqlx::query("BEGIN IMMEDIATE")
+        .execute(&mut other)
+        .await
+        .expect("takes the write lock");
+
+    let (opened, ()) = tokio::join!(
+        SqliteStore::open_with(&path, single_attempt()),
+        hold(&mut other)
+    );
+    opened.expect("the one attempt waits and migrates");
 }

@@ -260,6 +260,8 @@ Also delivers: the cost per ingested manual is measured and reported.
 
 Also delivers: a corrected manual is a new file with a new `id`, so ingesting it removes the old `id` (`adr-015`).
 
+Also delivers: the ingestion log keeps only events from `ecta` crates, because the warnings of the `sqlx` pool include error text (`adr-016`).
+
 ### WI-011 — Evaluation set and retrieval harness
 
 **Parent:** FR-004  

@@ -110,6 +110,8 @@ pub enum StoreError {
     Timeout,
     #[error("the storage is unavailable after repeated failures; try again shortly")]
     Unavailable,
+    /// The `Debug` output and the source chain of this can hold the database's own message,
+    /// which may quote what was stored: callers must not log them.
     #[error("the storage failed")]
     Backend(#[source] Box<dyn std::error::Error + Send + Sync>),
 }

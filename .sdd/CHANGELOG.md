@@ -15,6 +15,26 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 
 `PRs` may be `none` only for `FR-001` Work Items. Open the last pull request first, then add its number here in a follow-up commit. `validate_sdd.py tracking` fails on the commit before the number is added; only the head of the pull request has to pass. A closed Work Item is not reopened: further work gets a new one.
 
+## WI-009 — Motorcycle catalog and model resolution
+
+- **FR:** FR-002
+- **Tasks:** TASK-028, TASK-029, TASK-030, TASK-031
+- **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
+- **PRs:** #17, #18, #19, #20
+- **Completed:** 2026-12-30
+- **Evidence:** on 2026-12-30, 209 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 96 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93 and 96; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions. The pull request of TASK-031 is not yet numbered; add its number to `PRs`.
+
+Four questions fail, by cause:
+
+- A name that the label expects lacks something typed: two "XT1200Z" names lack "Super Tenere" (q044); "Flex Cyclone" lacks 125 (q046); "GSX150 Gixxer" lacks "fi" (q067). q046 answers `Match` for an expected entry, "Flex 125", where a choice was expected.
+- "Gold Wing GL1800" is not covered, and Honda's other 1800 is offered to confirm (q093).
+
+Left open:
+
+- WI-011 measures the accuracy again with real questions from mechanics.
+- A misspelled brand of fewer than 5 letters is not noticed, and a full and unique model name then still gives a `Match`.
+- A name with no brand in the catalog or in NOT_COVERED, such as "primavera 150", gives `NotNamed`; WI-017 must settle what the conversation does then.
+
 ## WI-008 — Workspace, configuration, storage interfaces and library spikes
 
 - **FR:** FR-020

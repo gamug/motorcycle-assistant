@@ -237,7 +237,7 @@ Rollout and rollback
 **Depends on:** WI-008  
 **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03  
 **Interface work:** none  
-**Status:** in progress
+**Status:** done
 
 Build the versioned catalog from a draft generated from `brand.json`, review it, and resolve names and aliases to entries or candidates.
 

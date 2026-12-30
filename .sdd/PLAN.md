@@ -199,6 +199,7 @@ Contracts
 - Windows Credential Manager can bring back a removed key when another write runs at the same moment. `ecta-keys-windows` therefore runs one operation at a time in the whole program, and holds that turn until Windows answers, even after a timeout. This does not cover two programs at once, so only the app saves or removes keys, the ingestion tool only reads them, and WI-018 lets one copy of the app run at a time.
 - Every adapter that calls a database, a network service or another program runs the call through `ecta-resilience` and limits how many run at once. For SQLite: 10 s in total, 4 connections, at most 3 attempts with waits of 100 and 200 ms, and only for a busy or locked database. After 5 operations in a row fail because the database is unavailable, calls fail at once with `Unavailable` for 30 s, then one trial is allowed. Opening and migrating has its own limit of 60 s. Waits for a lock run longer than their nominal time, and the commit is outside the 10 s limit, so a write can exceed it by the wait on a locked database; the same holds for opening and its 60 s.
 - Logging (`adr-016`): libraries emit `tracing` events, and only programs and tests write them. `ecta-resilience` and the adapters log each retry, each failure and the breaker, with the operation, a stable code and no text of an error. The app writes its log file in TASK-024; ingestion does in WI-010.
+- `ecta-progress`: the same command continues a stopped run. `--restart` begins a new folder, unless the newest run is unfinished and has the same inputs, versions and settings; then it continues that run and says so.
 
 First schema: `adr-015`, which the owner accepts before TASK-023 starts.
 
@@ -210,7 +211,7 @@ Spikes
 | :--- | :--- | :--- | :--- | :--- |
 | PDF text | Does `pdfium-render`, whose newest bindings target build 8179, work with our PDFium 8244? Are accents, tables and two columns in usable order? How do we detect a page without text? Pages per second? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/pdf-text.md` | Received |
 | OCR | Character and number accuracy in Spanish and English? Is Tesseract's confidence good enough to flag bad pages? Best resolution? Seconds per page? What must the installer carry? | Invented PDF and a sample of the 11 manuals in `input/` | `docs/spikes/ocr.md` | Received |
-| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Received; a `candle` trial needs `model.safetensors`, about 471 MB more, so ask first |
+| Local embeddings | Does it run offline after the download? Same vectors on every run? Passages per second and memory? What do the runtime and model add to the installer? If ONNX Runtime is hard to ship, does `candle` work? | Invented passages | `docs/spikes/local-embeddings.md` | Received; the owner approved on 2026-12-29 a `candle` trial, only if ONNX Runtime is hard to ship; it needs `model.safetensors`, about 471 MB more |
 | LLM streaming | Time to first text and to the full answer? Does JSON output that we validate work while streaming (`adr-001`)? Can a request be cancelled? Can we tell a rejected key from no internet (`AC-FR023-02`, `-03`)? Are tokens and cost reported? | Invented question and passages | `docs/spikes/llm-streaming.md` | Received |
 
 Risks
@@ -264,6 +265,14 @@ Also delivers: a corrected manual is a new file with a new `id`, so ingesting it
 Also delivers: the ingestion log keeps only events from `ecta` crates, because the warnings of the `sqlx` pool include error text (`adr-016`).
 
 Also delivers: the ingestion tool only reads the saved provider key and never saves or removes one (see the WI-008 design record). If no key is saved, it stops and says to save one in the app.
+
+Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the planning pull request:
+- PDFium returns text in the order the PDF writes it, so tables and columns can come out scrambled. Ordering by position needs its own design and test before passages are made from such pages.
+- Even on fair invented scans, OCR with `spa+eng` lost or misread 3 to 6 of 36 table numbers at 150 to 300 dpi, with a confidence above 90. Confidence flags unreadable pages, never correct values.
+- `spa+eng` loses Spanish accents that `spa` keeps. How a manual's language is known is open.
+- A page that always fails is recorded with its reason and ingestion goes on. A page where OCR finds no words is reported, not treated as empty.
+- One sampled manual has about 52,000 characters on a typical page, almost none of them letters or digits, and another has text under full-page images. Both are examined before they are ingested.
+- `pdfium-render` needs its own ADR before the product uses it.
 
 ### WI-011 — Evaluation set and retrieval harness
 
@@ -331,6 +340,8 @@ Node and edge tables mapped from the Catena-X ontology and extended with worksho
 Extract specifications with units and source pages, validate them and reject invalid ones.
 
 **Exit criteria:** A reviewed sample is accepted by the owner.
+
+Input from the OCR spike: a specification read with OCR is not accepted as a graph fact on OCR confidence alone. The planning pull request asks the owner how such values are checked.
 
 ### WI-016 — Extract procedures, symptoms and causes, and fault codes
 

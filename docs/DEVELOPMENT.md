@@ -128,12 +128,32 @@ The root `Cargo.toml` is a workspace; shared dependency versions are in its `[wo
 | `crates/ecta-storage-sqlite` | The SQLite adapter of the storage traits and its migrations |
 | `crates/ecta-resilience` | Time limit, retries and circuit breaker of the calls outside the program |
 | `crates/ecta-testkit` | In-memory implementations and contract tests; only a dev-dependency |
+| `crates/ecta-progress` | Progress, saved state and atomic writes of long processes |
+| `crates/spikes` | Library spikes: a workspace of its own, not built by CI, nothing in it ships |
 | `app/` | Svelte and TypeScript frontend, built with Vite; tests beside the components |
 | `app/src-tauri` | `ecta-app`, the Tauri crate of the desktop app |
 
+## Spikes
+
+The reports are in `docs/spikes/`. The spikes need PDFium and Tesseract, and their tests run only by hand:
+
+```bash
+cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr
+cargo audit --file crates/spikes/Cargo.lock
+```
+
+The PDF and OCR spike reads the manuals in `input/` and saves counts in `data/spike-pdf-ocr/`, both Git-ignored. It is a long process (4 to 8 minutes):
+
+```bash
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr            # run or resume
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr -- status  # what is done and left
+```
+
+`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder, unless the newest run is unfinished and has the same inputs, versions and settings; then it continues that run and says so. It takes the path of Tesseract from `--tesseract` or the `TESSERACT_PATH` environment variable, with the default install path otherwise. Unlike `scripts/init.sh`, it does not read `.env`.
+
 ## Settings
 
-Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Program Files\Tesseract-OCR\tesseract.exe`.
+Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Program Files\Tesseract-OCR\tesseract.exe`; `scripts/init.sh` reads it from there.
 
 `ecta-core` checks these application settings when it loads them, from named values or from a `settings.json` file. No program reads them yet.
 

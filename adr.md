@@ -227,6 +227,7 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: N/A
 - **Traceability**: `FR-005`, `FR-017`, `FR-021`
 - **External Docs**: N/A
+- **Amendment (2026-12-30)**: while the first catalog is reviewed (TASK-029), web search services and the public pages opened from them receive motorcycle brand and model names, and nothing else (`adr-017`); approved by gamug
 
 ### `adr-010`: `indicatif` for Long-Process Progress
 
@@ -378,6 +379,7 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: Creating every table now would fix the catalog, graph and conversation designs before they exist. Text on each passage repeats data and allows spelling differences.
 - **Traceability**: `FR-014`, `FR-020`, `FR-021`, `FR-022`, `adr-005`, WI-008
 - **External Docs**: N/A
+- **Amendment (2026-12-30)**: `catalog_entry_id` keeps no foreign key, because the catalog is a file (`adr-017`); programs check the ID against that file; approved by gamug
 
 ### `adr-016`: Logging, Tauri's Build Crate and Bundled SQLite
 
@@ -403,3 +405,28 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: `log` has weaker support for structured fields and spans. Our own code would repeat what `tracing` does.
 - **Traceability**: `FR-012`, `FR-020`, `adr-005`, `adr-006`, `adr-013`, WI-008
 - **External Docs**: https://docs.rs/tracing
+
+### `adr-017`: Motorcycle Catalog as One Versioned File
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-30
+- **Approved by**: gamug
+- **Approved on**: 2026-12-30
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: `adr-003` requires a validated and versioned catalog but does not say where it is stored. `adr-015` leaves `catalog_entry_id` without a foreign key until WI-009 adds the catalog.
+- **Decision Drivers**: One source of truth; changes that can be reviewed; the same catalog in the app and the ingestion tool; no new library.
+- **Considered Options**: (1) one JSON file in the repository; (2) a database table; (3) a file copied into a table.
+- **Decision**: The catalog is `catalog/catalog.json`, in the public repository, with brands, models, aliases and the names used in the old list. It never holds manual file names or links. Each program includes the file when it is built. There is no catalog table and no foreign key: a program that writes or uses a `catalog_entry_id` checks it against the file and reports an ID that is not there. An ID is never changed, removed or reused once a manual has been ingested with it. `version` increases with every change to the file. While the first catalog is reviewed, the agent may search the web for motorcycle brand and model names, and for nothing else.
+- **Consequences (Positive)**: Every change is visible in Git, the checks run on the real catalog, and no migration is needed.
+- **Consequences (Trade-offs)**: Anyone can see which motorcycles the manuals cover. The database cannot reject an unknown ID by itself. A catalog change needs a new build of the programs.
+- **Mitigation**: Loading the catalog refuses invalid content, and WI-010 tests that an unknown ID is refused.
+- **Rejected Options**: A table hides changes from review. A file and a table can disagree.
+- **Traceability**: `FR-002`, `FR-003`, `FR-010`, `adr-003`, `adr-009`, `adr-015`, WI-009
+- **External Docs**: N/A

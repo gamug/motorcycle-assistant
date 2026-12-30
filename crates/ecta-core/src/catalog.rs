@@ -2,6 +2,7 @@
 //! This module reads no files; each program passes the text it was built with.
 
 mod normalize;
+mod resolve;
 
 use std::collections::{HashMap, HashSet};
 use std::fmt;
@@ -13,6 +14,7 @@ use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 use normalize::{Group, normalize, split};
+pub use resolve::{ChoiceReason, Resolution};
 
 /// The only layout of the file that can be read.
 const SCHEMA: u64 = 1;
@@ -46,6 +48,8 @@ pub struct Catalog {
     entries: Vec<Entry>,
     /// The position of each ID in `entries`.
     positions: HashMap<String, usize>,
+    /// What resolution looks names up in.
+    index: resolve::Index,
 }
 
 /// Why a catalog was refused. An entry is named by its ID, or by its position, such as `#3`,
@@ -159,6 +163,7 @@ impl Catalog {
             }
         }
         Ok(Self {
+            index: resolve::Index::new(&file.entries),
             entries: file.entries,
             positions,
         })

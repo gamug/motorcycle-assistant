@@ -1,5 +1,7 @@
-//! Rules 1 and 3 of the resolution of names (`adr-017`, the design record of WI-009). Loading
-//! compares names with them; resolution applies them to names and messages.
+//! Rules 1 to 3 of the resolution of names (`adr-017`, the design record of WI-009). Loading
+//! compares names with rules 1 and 3; resolution applies them to names, and all three to messages.
+
+use std::collections::HashSet;
 
 /// The accented letters rule 1 replaces, and the plain letter of each.
 const PLAIN_LETTERS: [(&str, char); 7] = [
@@ -19,6 +21,14 @@ const UNITS: [&str; 25] = [
 ];
 
 const VOLTAGES: [&str; 6] = ["5", "6", "9", "12", "14", "24"];
+
+/// What rule 2 leaves in place of a masked part.
+const MASK: char = '\0';
+
+/// The words after which a number is a grade or a standard.
+const BEFORE_GRADE: [&str; 4] = ["sae", "dot", "api", "iso"];
+
+const YEARS: std::ops::RangeInclusive<u32> = 1970..=2039;
 
 /// A part of a normalized text.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -51,33 +61,126 @@ fn is_combining_mark(c: char) -> bool {
         | '\u{20d0}'..='\u{20ff}' | '\u{fe20}'..='\u{fe2f}')
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Digits,
+    Letters,
+    Other,
+}
+
+fn kind(c: char) -> Kind {
+    if c.is_ascii_digit() {
+        Kind::Digits
+    } else if c.is_alphabetic() {
+        Kind::Letters
+    } else {
+        Kind::Other
+    }
+}
+
+/// A text as its runs of digits, of letters and of anything else.
+fn runs(text: &str) -> Vec<(Kind, &str)> {
+    let mut runs = Vec::new();
+    let mut rest = text;
+    while let Some(first) = rest.chars().next() {
+        let of_first = kind(first);
+        let end = rest.find(|c| kind(c) != of_first).unwrap_or(rest.len());
+        let (run, after) = rest.split_at(end);
+        runs.push((of_first, run));
+        rest = after;
+    }
+    runs
+}
+
+/// Rule 2, for a message that [`normalize`] made: oil grades, numbers after "sae", "dot", "api"
+/// or "iso", decimals, years that no name has, punctuation and new lines become breaks. Hyphens
+/// and parentheses are parts of names and stay.
+pub(crate) fn mask(normalized: &str, name_numbers: &HashSet<String>) -> String {
+    let runs = runs(normalized);
+    let text = |i: usize| runs.get(i).map_or("", |&(_, run)| run);
+    let is = |i: usize, wanted: Kind| runs.get(i).is_some_and(|&(kind, _)| kind == wanted);
+    let mut masked = vec![false; runs.len()];
+    for (i, &(kind, run)) in runs.iter().enumerate() {
+        match kind {
+            Kind::Other => {
+                masked[i] |= run.chars().any(|c| {
+                    !(c == '-' || c == '(' || c == ')' || c.is_whitespace())
+                        || matches!(c, '\n'..='\r' | '\u{85}' | '\u{2028}' | '\u{2029}')
+                });
+            }
+            Kind::Letters => {
+                let number = if is(i + 1, Kind::Digits) {
+                    i + 1
+                } else {
+                    i + 2
+                };
+                let apart = number == i + 1 || text(i + 1).chars().all(|c| c == ' ' || c == '-');
+                if BEFORE_GRADE.contains(&run) && apart && is(number, Kind::Digits) {
+                    masked[number] = true;
+                }
+            }
+            Kind::Digits => {
+                if matches!(text(i + 1), "." | ",") && is(i + 2, Kind::Digits) {
+                    masked[i..i + 3].fill(true);
+                }
+                // An oil grade, such as 10w40 or 20w-50, that is a word of its own.
+                let alone = i == 0 || is(i - 1, Kind::Other);
+                let second = if text(i + 2) == "-" { i + 3 } else { i + 2 };
+                if alone
+                    && run.len() <= 2
+                    && text(i + 1) == "w"
+                    && is(second, Kind::Digits)
+                    && text(second).len() == 2
+                    && !is(second + 1, Kind::Letters)
+                {
+                    masked[i..=second].fill(true);
+                }
+                let year = run.len() == 4 && run.parse().is_ok_and(|n: u32| YEARS.contains(&n));
+                masked[i] |= year && !name_numbers.contains(run);
+            }
+        }
+    }
+    runs.iter()
+        .zip(masked)
+        .map(|(&(_, run), masked)| {
+            if masked {
+                MASK.to_string()
+            } else {
+                run.to_owned()
+            }
+        })
+        .collect()
+}
+
 /// Rule 3, for a text that [`normalize`] made: runs of letters and runs of digits, without "cc",
 /// and with a break in place of each number that has a unit.
 pub(crate) fn split(normalized: &str) -> Vec<Group> {
-    let mut groups = Vec::new();
-    let mut rest = normalized;
-    while let Some(first) = rest.chars().next() {
-        let digits = first.is_ascii_digit();
-        let letters = first.is_alphabetic();
-        let same = |c: char| {
-            if digits {
-                c.is_ascii_digit()
-            } else if letters {
-                c.is_alphabetic()
-            } else {
-                !c.is_ascii_digit() && !c.is_alphabetic()
-            }
+    split_joined(normalized)
+        .into_iter()
+        .map(|(group, _)| group)
+        .collect()
+}
+
+/// [`split`], saying also of each group whether the next one is written against it, directly or
+/// with a hyphen. What [`mask`] masked is a break.
+pub(crate) fn split_joined(normalized: &str) -> Vec<(Group, bool)> {
+    let runs = runs(normalized);
+    let mut groups: Vec<(Group, bool)> = Vec::new();
+    for (i, &(kind, run)) in runs.iter().enumerate() {
+        let next = if runs.get(i + 1).is_some_and(|&(_, run)| run == "-") {
+            i + 2
+        } else {
+            i + 1
         };
-        let end = rest.find(|c| !same(c)).unwrap_or(rest.len());
-        let (run, after) = rest.split_at(end);
-        rest = after;
-        if digits {
-            groups.push(Group::Number(run.to_owned()));
-        } else if letters && run != "cc" {
-            match groups.last_mut() {
-                Some(last) if is_unit_of(run, last) => *last = Group::Break,
-                _ => groups.push(Group::Letters(run.to_owned())),
-            }
+        let joined = runs.get(next).is_some_and(|&(kind, _)| kind != Kind::Other);
+        match kind {
+            Kind::Digits => groups.push((Group::Number(run.to_owned()), joined)),
+            Kind::Letters if run != "cc" => match groups.last_mut() {
+                Some(last) if is_unit_of(run, &last.0) => *last = (Group::Break, false),
+                _ => groups.push((Group::Letters(run.to_owned()), joined)),
+            },
+            Kind::Other if run.contains(MASK) => groups.push((Group::Break, false)),
+            _ => {}
         }
     }
     groups

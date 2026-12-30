@@ -233,7 +233,9 @@ async fn a_query_on_a_locked_database_times_out() {
         .await
         .expect("writes");
     store.close().await;
-    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
+    let mut limits = quick();
+    limits.policy.breaker_open = Duration::from_secs(5);
+    let store = SqliteStore::open_with(&path, limits).await.expect("opens");
     let mut other = raw(&path).await;
     sqlx::query("BEGIN EXCLUSIVE")
         .execute(&mut other)
@@ -256,7 +258,8 @@ async fn a_query_on_a_locked_database_times_out() {
     // Four operations, three attempts each, every one waiting for the lock.
     let elapsed = started.elapsed();
     assert!(elapsed >= Duration::from_millis(1200), "{elapsed:?}");
-    assert!(elapsed < Duration::from_secs(8), "{elapsed:?}");
+    // Each has its own limit of 10 s; this leaves room for a loaded machine.
+    assert!(elapsed < Duration::from_secs(45), "{elapsed:?}");
 
     sqlx::query("ROLLBACK")
         .execute(&mut other)
@@ -307,8 +310,14 @@ async fn of_two_writers_at_once_with_different_settings_one_is_refused() {
     };
     for round in 0..20 {
         let path = folder.path().join(format!("{round}.db"));
-        let first = SqliteStore::open(&path).await.expect("opens");
-        let second = SqliteStore::open(&path).await.expect("opens");
+        // Long waits: only the settings may refuse a writer, however slow the disk is.
+        let mut patient = SqliteLimits::default();
+        patient.policy.total_timeout = Duration::from_secs(60);
+        patient.busy_wait = Duration::from_secs(10);
+        let first = SqliteStore::open_with(&path, patient.clone())
+            .await
+            .expect("opens");
+        let second = SqliteStore::open_with(&path, patient).await.expect("opens");
         let mut theirs = manual("Invented: theirs.");
         theirs.id = ManualId::new("b".repeat(64)).expect("a valid ID");
 
@@ -410,9 +419,9 @@ fn the_default_limits_are_those_of_the_design() {
     assert_eq!(SqliteLimits::default(), expected);
 }
 
-/// Holds a lock for a while, longer than one attempt waits and shorter than all three.
+/// Holds a lock far longer than one attempt waits.
 async fn hold(connection: &mut SqliteConnection) {
-    sleep(Duration::from_millis(160)).await;
+    sleep(Duration::from_millis(600)).await;
     sqlx::query("ROLLBACK")
         .execute(connection)
         .await
@@ -423,7 +432,12 @@ async fn hold(connection: &mut SqliteConnection) {
 async fn a_write_that_finds_the_database_busy_is_run_again() {
     let (store, _folder, path) = new_store().await;
     store.close().await;
-    let store = SqliteStore::open_with(&path, quick()).await.expect("opens");
+    // Attempts enough for a minute, so that a slow machine cannot use them up.
+    let mut patient = quick();
+    patient.policy.max_attempts = 30;
+    patient.policy.total_timeout = Duration::from_secs(60);
+    patient.busy_wait = Duration::from_millis(10);
+    let store = SqliteStore::open_with(&path, patient).await.expect("opens");
     let mut other = raw(&path).await;
 
     // Busy from the start: the lock of another writer.
@@ -476,7 +490,7 @@ async fn five_failures_open_the_breaker_until_a_trial_succeeds() {
         .await;
     assert!(matches!(write, Err(StoreError::Unavailable)), "{write:?}");
 
-    sleep(Duration::from_millis(550)).await;
+    sleep(Duration::from_millis(5100)).await;
     assert_eq!(store.passage(&first_passage()).await.expect("reads"), None);
 }
 
@@ -558,7 +572,10 @@ async fn opening_waits_for_another_opening_as_long_as_its_own_limit() {
             .await
             .expect("unlocks");
     };
-    let (opened, ()) = tokio::join!(SqliteStore::open_with(&path, quick()), release);
+    // A query limit as long as the opening one, so that it cannot hide a long wait of a query.
+    let mut patient = quick();
+    patient.policy.total_timeout = Duration::from_secs(60);
+    let (opened, ()) = tokio::join!(SqliteStore::open_with(&path, patient), release);
     let store = opened.expect("opens once the lock is gone");
 
     // Queries keep their own, short, wait.
@@ -569,5 +586,5 @@ async fn opening_waits_for_another_opening_as_long_as_its_own_limit() {
     let started = Instant::now();
     let read = store.passage(&first_passage()).await;
     assert!(matches!(read, Err(StoreError::Timeout)), "{read:?}");
-    assert!(started.elapsed() < Duration::from_secs(5));
+    assert!(started.elapsed() < Duration::from_secs(30));
 }

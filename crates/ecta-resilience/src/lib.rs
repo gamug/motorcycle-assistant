@@ -151,9 +151,13 @@ impl Resilient {
 
     fn record(&self, admission: &Admission<'_>, unavailable: bool) {
         let mut breaker = self.breaker();
+        // An open breaker is closed by its trial alone: an answer to an operation let through
+        // before it opened says nothing about now.
         if !unavailable {
-            breaker.failures = 0;
-            breaker.open_until = None;
+            if admission.trial || breaker.open_until.is_none() {
+                breaker.failures = 0;
+                breaker.open_until = None;
+            }
             return;
         }
         breaker.failures = breaker.failures.saturating_add(1);

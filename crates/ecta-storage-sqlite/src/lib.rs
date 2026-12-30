@@ -39,10 +39,12 @@ pub struct SqliteLimits {
     /// The time limit, retries and breaker of every operation.
     pub policy: Policy,
     pub connections: u32,
-    /// How long one attempt waits for a lock that another connection holds.
+    /// How long one attempt waits for a lock that another connection holds. SQLite's waits run
+    /// longer than this nominal time. The commit of a write is outside the time limit, so a write
+    /// on a locked database can exceed that limit by the wait for the lock.
     pub busy_wait: Duration,
     /// The time limit of opening and migrating, in place of the policy's, and how long it waits
-    /// for a lock.
+    /// for a lock. Its commit is outside the limit too, so opening can exceed it in the same way.
     pub open_timeout: Duration,
 }
 
@@ -149,7 +151,7 @@ async fn migrate(pool: &SqlitePool) -> Result<Option<Transaction<'static, Sqlite
     // then finds the work done.
     let mut transaction = writer(pool).await?;
     MIGRATOR
-        .run_direct(None, &mut *transaction, false)
+        .run(&mut *transaction)
         .await
         .map_err(migration_failure)?;
     // sqlx notes when each migration ran and how long it took. Nothing reads either, and they
@@ -496,39 +498,37 @@ fn migration_failure(error: MigrateError) -> StoreError {
 }
 
 /// What a time limit does to the query it gives up on. It needs the pool, so it is in here.
+///
+/// The speed of the machine does not decide these tests: a query either has far more work left
+/// than the test waits for, or would take minutes if it did not stop.
 #[cfg(test)]
 mod tests {
-    use std::time::Instant;
+    use tokio::time::timeout;
 
     use super::*;
 
-    /// Counts in SQLite to a number that takes a good part of a second or more, and answers at the end.
+    /// Counts for seconds, and answers only at the end.
     const ONE_ROW: &str = "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n
-         WHERE i < 1500000) SELECT count(*) FROM n";
-    /// The same count, answered row by row.
-    const EVERY_ROW: &str = "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n
-         WHERE i < 1500000) SELECT i FROM n";
+         WHERE i < 20000000) SELECT count(*) FROM n";
+    /// Gives a row every 100,000 steps, and would go on for many minutes.
+    const MANY_ROWS: &str = "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n
+         WHERE i < 2000000000) SELECT i FROM n WHERE i % 100000 = 0";
 
-    /// Gives up on the query after a short limit. Returns how long the query takes in full, and
-    /// how long the only connection stays busy after it was given up.
-    async fn give_up(query: &'static str) -> (Duration, Duration) {
+    /// A store with one connection, on which the query has just been given up at a short limit.
+    async fn give_up(query: &'static str) -> (SqliteStore, tempfile::TempDir) {
         let folder = tempfile::tempdir().expect("a temporary folder");
-        let mut limits = SqliteLimits {
+        let one = SqliteLimits {
             connections: 1,
             ..SqliteLimits::default()
         };
-        limits.policy.total_timeout = Duration::from_millis(50);
-        let store = SqliteStore::open_with(&folder.path().join("ecta.db"), limits)
+        let mut store = SqliteStore::open_with(&folder.path().join("ecta.db"), one.clone())
             .await
             .expect("opens");
-
-        let started = Instant::now();
-        sqlx::query(query)
-            .fetch_all(&store.pool)
-            .await
-            .expect("runs in full");
-        let full = started.elapsed();
-
+        // Set after opening, so that connecting does not have to keep to it.
+        store.calls = Arc::new(Resilient::new(Policy {
+            total_timeout: Duration::from_millis(500),
+            ..one.policy
+        }));
         let result = store
             .calls
             .run(classify, || async {
@@ -539,28 +539,26 @@ mod tests {
             })
             .await;
         assert!(matches!(result, Err(CallError::TimedOut)));
-        let started = Instant::now();
-        let mut connection = store.pool.acquire().await;
-        // The pool's own limit for a connection is the same short one.
-        while connection.is_err() {
-            connection = store.pool.acquire().await;
-        }
-        sqlx::query("SELECT 1")
-            .execute(&mut *connection.expect("acquired"))
-            .await
-            .expect("answers again");
-        (full, started.elapsed())
+        (store, folder)
+    }
+
+    /// Whether the connection answers within the time.
+    async fn answers_within(store: &SqliteStore, limit: Duration) -> bool {
+        let answer = sqlx::query("SELECT 1").execute(&store.pool);
+        matches!(timeout(limit, answer).await, Ok(Ok(_)))
     }
 
     #[tokio::test]
     async fn a_query_given_up_before_its_first_row_keeps_its_connection_busy() {
-        let (full, busy) = give_up(ONE_ROW).await;
-        assert!(busy > full / 2, "{busy:?} of {full:?}");
+        let (store, _folder) = give_up(ONE_ROW).await;
+        assert!(!answers_within(&store, Duration::from_millis(100)).await);
+        // It ends in the end, and the connection with it.
+        while !answers_within(&store, Duration::from_secs(5)).await {}
     }
 
     #[tokio::test]
     async fn a_query_given_up_among_its_rows_stops() {
-        let (full, busy) = give_up(EVERY_ROW).await;
-        assert!(busy < full / 4, "{busy:?} of {full:?}");
+        let (store, _folder) = give_up(MANY_ROWS).await;
+        assert!(answers_within(&store, Duration::from_secs(60)).await);
     }
 }

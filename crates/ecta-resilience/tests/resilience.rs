@@ -264,3 +264,49 @@ async fn only_one_trial_runs_and_a_cancelled_one_gives_up_its_place() {
 
     assert!(lets_through(&resilient).await);
 }
+
+/// An operation that is let through at once and gives its answer after `after`. It waits in its
+/// last step, which the time limit does not cut off.
+async fn late(resilient: &Resilient, after: Duration, answer: Result<u32, Failure>) -> Outcome {
+    resilient
+        .run_then(
+            classify,
+            || ready(Ok(())),
+            |()| async move {
+                sleep(after).await;
+                answer
+            },
+        )
+        .await
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_late_failure_does_not_extend_the_open_time() {
+    let resilient = resilient();
+    // The first is let through before the second opens the breaker.
+    tokio::join!(
+        late(&resilient, seconds(20), Err(Failure::Unavailable)),
+        fail(&resilient, 5, Failure::Unavailable),
+    )
+    .0
+    .expect_err("the late operation fails");
+    advance(seconds(10)).await;
+    assert!(lets_through(&resilient).await, "30 s after the opening");
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_late_answer_does_not_close_the_breaker() {
+    for answer in [Ok(1), Err(Failure::Refused)] {
+        let resilient = resilient();
+        let (result, ()) = tokio::join!(
+            late(&resilient, seconds(20), answer),
+            fail(&resilient, 5, Failure::Unavailable),
+        );
+        assert_eq!(result, answer.map_err(Error::Failed));
+        assert!(!lets_through(&resilient).await);
+        advance(seconds(10)).await;
+        // The trial still decides.
+        fail(&resilient, 1, Failure::Unavailable).await;
+        assert!(!lets_through(&resilient).await);
+    }
+}

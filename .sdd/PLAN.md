@@ -250,7 +250,7 @@ Owner's answers (2026-12-30)
 - Typing mistakes are tolerated and always confirmed with a choice: "yeah, proceed with it".
 - The list is published: "Yes, publish". Ecta answers at once for a "Full, unique name". A wrong short code: "Show choices".
 - Review of the list: "Check yourself the problematic names verifying that in web".
-- Test questions: "You 30, agent 70". The owner's 30 are published with the others.
+- Test questions: first "You 30, agent 70", then replaced on 2026-12-30 by: "about my 30 questions, I don't have it yet and it won't arrive soon. Tailore the 100 questions yourself and proceed with this silver data meanwhile we can get the stuff from mechanics".
 - A code in parentheses left out: "Confirm first". A wrong code with a brand and number: "Show brand choices".
 - A name that is only a number or a common word may need its brand, and a number-only name is confirmed: "Yes".
 
@@ -306,11 +306,12 @@ Evidence and limits
 - Counts come from read-only scripts on the `brand.json` whose SHA-256 is in TASK-029: 811 entries, 794 with a model, 673 different brand and model pairs, 672 without general courses, and 11 fewer when spelling variants are merged. `docs/catalog.md` replaces them with the final counts.
 - A prototype that was not kept gave no wrong `Match` on the 672 names, and offered the right entry in 93% to 97% of cases with one mistake in a long word. The rules changed after it, so it guided the design and proves nothing; TASK-031 measures the final rules.
 - 362 of the 673 pairs have no word of 4 or more letters. For them only the brand can be corrected; a wrong code gives choices, `Unknown` or, without a brand, `NotNamed`.
-- One letter with a number that is not a full name, such as "r15", gives `NotNamed` when no brand is named, because "m8" and "m10" are bolts. The owner's 30 questions show whether mechanics write this; if they do, the rule goes back to the Manager.
+- One letter with a number that is not a full name, such as "r15", gives `NotNamed` when no brand is named, because "m8" and "m10" are bolts. Real questions from mechanics will show whether they write this; if they do, the rule is reconsidered.
 
 Accuracy
 - A labelled question holds the message and the expected result. `Match`, `Unknown` and `NotNamed` are correct when equal. `Choose` is correct when every expected entry is offered.
 - At least 95 of the 100 are correct, and none gives a `Match` to a wrong motorcycle. The report gives the first score, before any change made because of the set, and the final one.
+- The 100 questions are written by an agent and are provisional. A score of 95 closes the Work Item, but does not show how real mechanics type.
 
 Risks
 - The word lists are tuned to known sentences. Mitigation: the labelled questions are written before the matching code by another agent, which does not read these rules.
@@ -345,6 +346,8 @@ Also delivers: the ingestion tool only reads the saved provider key and never sa
 
 Also delivers: manuals are linked to catalog entries through `sources`, and an ID that is not in the catalog is refused (`adr-017`). An old entry without a model is first completed from its decision in `catalog/decisions.json`; one that was left out is reported as skipped, with the reason.
 
+Also delivers: before a manual is ingested for a name that was kept whole or is listed under "Possible duplicates left apart" in `docs/catalog.md`, the owner settles that name, because its ID then becomes permanent (`adr-017`). The pilot subset leaves these out.
+
 Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the planning pull request:
 - PDFium returns text in the order the PDF writes it, so tables and columns can come out scrambled. Ordering by position needs its own design and test before passages are made from such pages.
 - Even on fair invented scans, OCR with `spa+eng` lost or misread 3 to 6 of 36 table numbers at 150 to 300 dpi, with a confidence above 90. Confidence flags unreadable pages, never correct values.
@@ -373,6 +376,8 @@ Label at least 50 questions with their correct pages and build the harness that 
 The evaluation set includes some questions in English.
 
 **Exit criteria:** The labelled evaluation set exists and the harness produces its report, tested with fake embeddings. Reports on real models come from WI-012.
+
+Also delivers: when the owner has real questions from mechanics, they replace 30 of the 100 in `catalog/questions.json` and the accuracy of `resolve` is measured again.
 
 ### WI-012 — Compare embedding models
 

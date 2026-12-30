@@ -104,6 +104,18 @@
       ]
     },
     {
+      "kind": "keep",
+      "sources": [
+        {"brand": "akt", "model": "flex 125"},
+        {"brand": "akt", "model": "flex cyclone"}
+      ],
+      "reason": "A shop lists parts for \"Flex 125\" and \"Flex 125 Cyclone\" as two references. Nothing proves that they are one motorcycle, so they stay apart.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motoperformance.shop/producto/arbol-de-levas-akt-flex-125/"
+      ]
+    },
+    {
       "kind": "split",
       "sources": [
         {"brand": "akt", "model": "new evo 125-150"}
@@ -243,10 +255,11 @@
       "sources": [
         {"brand": "bajaj", "model": "boxer (ks - es - titanium)"}
       ],
-      "reason": "KS and ES are the kick and the electric starter of one motorcycle.",
+      "reason": "KS and ES are the kick and the electric starter, and Titanium is a version with more equipment. The name has no engine size, so a split would guess which Boxer each one is.",
       "decided_by": "web",
       "evidence": [
-        "https://www.bajajauto.com/en-co/bikes"
+        "https://www.bajajauto.com/en-co/bikes",
+        "https://bimotos.com/moto/bajaj-boxer-es-titannium"
       ]
     },
     {
@@ -280,15 +293,12 @@
       ]
     },
     {
-      "kind": "merge",
+      "kind": "keep",
       "sources": [
         {"brand": "bajaj", "model": "dominar 400 ud all new"},
         {"brand": "bajaj", "model": "dominar 400 ug all new"}
       ],
-      "entries": [
-        {"model": "Dominar 400 UG All New"}
-      ],
-      "reason": "UD is a misspelling of UG, the upgrade of 2019.",
+      "reason": "UG is the version of 2019, with another engine and fork. No page names a UD: it may be a misspelling of UG, but nothing proves it, so the two stay apart.",
       "decided_by": "web",
       "evidence": [
         "https://bikeindia.in/?p=33503"
@@ -303,7 +313,7 @@
       "entries": [
         {"model": "Platina 100"}
       ],
-      "reason": "The last number may be a part of the manual or a version of the motorcycle. The owner chose on 2026-12-30: merge both as Platina 100.",
+      "reason": "The last number may be a part of the old name with no meaning, or a version of the motorcycle. The owner chose on 2026-12-30: merge both as Platina 100.",
       "decided_by": "owner",
       "evidence": [
         "https://en.wikipedia.org/wiki/Bajaj_Platina"
@@ -1048,18 +1058,20 @@
       ]
     },
     {
-      "kind": "merge",
+      "kind": "split",
       "sources": [
         {"brand": "kawasaki", "model": "victor (s-m)"},
         {"brand": "kawasaki", "model": "victor m-s"}
       ],
       "entries": [
-        {"model": "Victor", "aliases": ["Victor S", "Victor M", "Victor 150"]}
+        {"model": "Victor S"},
+        {"model": "Victor M"}
       ],
-      "reason": "One motorcycle, the Victor 150: S and M have another rear brake.",
+      "reason": "Two versions with their own names: in Colombia the S has a drum rear brake and the M a disc, with other wheels.",
       "decided_by": "web",
       "evidence": [
-        "https://www.ecured.cu/Kawasaki_Victor_150"
+        "https://comotos.co/kawasaki-victor-150-m-s-ninja-150-ss/",
+        "https://demotos.com.co/pruebas-de-manejo/kawasaki-victor-adrenalina-pura/"
       ]
     },
     {
@@ -1071,7 +1083,7 @@
       "entries": [
         {"model": "Z800", "aliases": ["ZR800"]}
       ],
-      "reason": "ZR800 is the factory code of the Z800.",
+      "reason": "ZR800 is the factory code of every Z800, without a model year.",
       "decided_by": "web",
       "evidence": [
         "https://louis.eu/magazin/rund-ums-bike/bike-datenbank/kawasaki-z-800/zr800a/3010"
@@ -1256,7 +1268,7 @@
       "sources": [
         {"brand": "suzuki", "model": "gsf650 (a-s-sa-f)(k7)"}
       ],
-      "reason": "Versions of one Bandit: with a fairing, with ABS or with both.",
+      "reason": "A, S and SA are versions of one Bandit: with ABS, with a fairing, and with both. No GSF650F was found: the F may be the GSX650F, a motorcycle of 2008. A split would guess, so the name stays whole.",
       "decided_by": "web",
       "evidence": [
         "https://en.wikipedia.org/wiki/Suzuki_Bandit_series"
@@ -1293,15 +1305,12 @@
       ]
     },
     {
-      "kind": "merge",
+      "kind": "keep",
       "sources": [
         {"brand": "suzuki", "model": "gsxr 750 (k8-k9)"},
         {"brand": "suzuki", "model": "gsxr750 (k8)"}
       ],
-      "entries": [
-        {"model": "GSXR750 (K8-K9)", "aliases": ["GSXR750 (K8)"]}
-      ],
-      "reason": "The K8 and K9 are one generation, and the first name includes the second.",
+      "reason": "K8 and K9 are model years, 2008 and 2009. One name covers one year and the other two, so they stay apart.",
       "decided_by": "web",
       "evidence": [
         "https://en.wikipedia.org/wiki/Suzuki_GSX-R750"
@@ -1344,7 +1353,7 @@
       "entries": [
         {"model": "V-Strom DL650", "aliases": ["V-Strom 650"]}
       ],
-      "reason": "DL650 is the code of the V-Strom 650. The names with a year or with ABS keep entries of their own.",
+      "reason": "DL650 is the factory code of every V-Strom 650, without a model year. The names with a year or with ABS keep entries of their own.",
       "decided_by": "web",
       "evidence": [
         "https://en.wikipedia.org/wiki/Suzuki_V-Strom_650"
@@ -1675,7 +1684,7 @@
       "entries": [
         {"model": "VMAX 1200", "aliases": ["VMX12"]}
       ],
-      "reason": "VMX12 is the factory code of the V-Max 1200.",
+      "reason": "VMX12 is the factory code of every V-Max 1200, without a model year.",
       "decided_by": "web",
       "evidence": [
         "https://motorcyclenews.com/bike-reviews/yamaha/v-max/1991"
@@ -1896,7 +1905,7 @@
       "entries": [
         {"model": "YZ250FN (5NL1)", "aliases": ["YZ250FN"]}
       ],
-      "reason": "N is the letter for 2001, the first year of the YZ250F. The code in parentheses only completes the name.",
+      "reason": "N is the letter for 2001, the first year of the YZ250F. Both names have that year, and 5NL1 only completes the second.",
       "decided_by": "web",
       "evidence": [
         "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/",

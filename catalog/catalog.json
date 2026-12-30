@@ -683,6 +683,18 @@
       ]
     },
     {
+      "id": "bajaj-dominar-400-ud-all-new",
+      "brand": "Bajaj",
+      "model": "Dominar 400 UD All New",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 400 ud all new"
+        }
+      ]
+    },
+    {
       "id": "bajaj-dominar-400-ug",
       "brand": "Bajaj",
       "model": "Dominar 400 UG",
@@ -700,10 +712,6 @@
       "model": "Dominar 400 UG All New",
       "aliases": [],
       "sources": [
-        {
-          "brand": "bajaj",
-          "model": "dominar 400 ud all new"
-        },
         {
           "brand": "bajaj",
           "model": "dominar 400 ug all new"
@@ -3755,14 +3763,26 @@
       ]
     },
     {
-      "id": "kawasaki-victor",
+      "id": "kawasaki-victor-m",
       "brand": "Kawasaki",
-      "model": "Victor",
-      "aliases": [
-        "Victor S",
-        "Victor M",
-        "Victor 150"
-      ],
+      "model": "Victor M",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "victor (s-m)"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "victor m-s"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-victor-s",
+      "brand": "Kawasaki",
+      "model": "Victor S",
+      "aliases": [],
       "sources": [
         {
           "brand": "kawasaki",
@@ -4891,6 +4911,18 @@
       ]
     },
     {
+      "id": "suzuki-gsxr-750-k8-k9",
+      "brand": "Suzuki",
+      "model": "Gsxr 750 (K8-K9)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr 750 (k8-k9)"
+        }
+      ]
+    },
+    {
       "id": "suzuki-gsxr600-k8",
       "brand": "Suzuki",
       "model": "Gsxr600 (K8)",
@@ -4927,17 +4959,11 @@
       ]
     },
     {
-      "id": "suzuki-gsxr750-k8-k9",
+      "id": "suzuki-gsxr750-k8",
       "brand": "Suzuki",
-      "model": "GSXR750 (K8-K9)",
-      "aliases": [
-        "GSXR750 (K8)"
-      ],
+      "model": "Gsxr750 (K8)",
+      "aliases": [],
       "sources": [
-        {
-          "brand": "suzuki",
-          "model": "gsxr 750 (k8-k9)"
-        },
         {
           "brand": "suzuki",
           "model": "gsxr750 (k8)"

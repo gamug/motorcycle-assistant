@@ -39,12 +39,15 @@ fn changed(from: &str, to: &str) -> String {
 }
 
 #[test]
-fn the_invented_catalog_loads_in_file_order() {
-    let catalog = Catalog::from_json(CATALOG_JSON).expect("a valid catalog");
+fn the_invented_catalog_loads_and_entries_keep_the_order_of_the_file() {
+    let invented = Catalog::from_json(CATALOG_JSON).expect("a valid catalog");
+    assert_eq!(invented.entries().len(), 7);
 
-    let ids: Vec<&str> = catalog.entries().iter().map(|e| e.id.as_str()).collect();
-    assert_eq!(ids.len(), 7);
-    assert!(ids.is_sorted(), "{ids:?}");
+    let unsorted = catalog(&[entry("b", "Lumo", "B1", &[]), entry("a", "Lumo", "A1", &[])]);
+    let loaded = Catalog::from_json(&unsorted).expect("a valid catalog");
+
+    let ids: Vec<&str> = loaded.entries().iter().map(|e| e.id.as_str()).collect();
+    assert_eq!(ids, ["b", "a"]);
 }
 
 #[test]
@@ -124,6 +127,26 @@ fn an_empty_text_is_refused() {
             other => panic!("{expected_field}: {other}"),
         }
     }
+}
+
+#[test]
+fn a_text_of_only_whitespace_is_empty() {
+    for blank in [" ", r"\t\n", "\u{a0}\u{3000}"] {
+        let text = changed(r#""model":"A1""#, &format!(r#""model":"{blank}""#));
+        assert!(
+            matches!(
+                refusal(&text),
+                CatalogError::EmptyText { field: "model", .. }
+            ),
+            "{blank:?}"
+        );
+    }
+
+    let id = changed(r#""id":"lumo-a1""#, r#""id":"  ""#);
+    assert!(matches!(
+        refusal(&id),
+        CatalogError::EmptyText { entry, field: "id" } if entry == "#1"
+    ));
 }
 
 #[test]

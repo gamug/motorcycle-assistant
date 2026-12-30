@@ -200,7 +200,7 @@ fn check_texts(entry: &Entry, position: usize) -> Result<(), CatalogError> {
     .into_iter()
     .chain(aliases)
     .chain(sources)
-    .find(|(_, text)| text.is_empty());
+    .find(|(_, text)| text.trim().is_empty());
     match empty {
         Some((field, _)) => Err(CatalogError::EmptyText {
             entry: label(&entry.id, position),
@@ -212,7 +212,7 @@ fn check_texts(entry: &Entry, position: usize) -> Result<(), CatalogError> {
 
 /// How an error names an entry.
 fn label(id: &str, position: usize) -> String {
-    if id.is_empty() {
+    if id.trim().is_empty() {
         format!("#{}", position + 1)
     } else {
         id.to_owned()

@@ -252,6 +252,7 @@ Owner's answers (2026-12-30)
 - Review of the list: "Check yourself the problematic names verifying that in web".
 - Test questions: "You 30, agent 70". The owner's 30 are published with the others.
 - A code in parentheses left out: "Confirm first". A wrong code with a brand and number: "Show brand choices".
+- A name that is only a number or a common word may need its brand, and a number-only name is confirmed: "Yes".
 
 Scope
 - A `catalog` module in `ecta-core`, the catalog file, the script that made it, and the labelled questions. No screen, table, crate or library is added (`adr-017`).
@@ -288,7 +289,7 @@ Rules of `resolve`
     c. only if the mention has a family word: the entries with all its family words and numbers, ignoring codes, filtered by the named brand, as corrected;
     d. only if the mention has letters and no family word: the entries of any brand whose names contain the mention, together with the named brand's entries with the same number when it is 50 or more, as corrected.
     If no step gives any, the mention is unknown when it has a family word, a brand and a number of 50 or more, or a code of 2 or more letters and a number of 10 or more. The brand is not part of the mention's letters.
-11. A mention is exact when nothing was corrected, it equals a full name that has letters, and it has one candidate. Order candidates by exact full name, fewest groups, brand, then model.
+11. A mention is exact when nothing was corrected, it equals a full name that has letters, and it has one candidate. A name that is only a number is therefore always confirmed. Order candidates by exact full name, fewest groups, brand, then model.
 12. `Match` needs exactly one candidate overall, every mention exact and no unknown mention. Any other candidates give `Choose`. No candidates give `Unknown` when a mention is unknown, otherwise `NotNamed`. The reason is `Corrected` if any mention is corrected; otherwise `Ambiguous` if the message has more than one mention; otherwise `Incomplete`.
 
 Examples of rules 9 and 10

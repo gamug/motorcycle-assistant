@@ -137,6 +137,14 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN the system resolves it to that entry without asking
   ```
 
+  ```gherkin
+  SCENARIO: Name that is only a number or a common word
+    GIVEN a motorcycle whose full name is only a number, one common word or fewer than 4 letters
+    WHEN the mechanic names it without its brand
+    THEN the system may report that no motorcycle was named
+    AND a name that is only a number is confirmed with a choice even with its brand
+  ```
+
 - **AC-FR002-03:**
 
   ```gherkin

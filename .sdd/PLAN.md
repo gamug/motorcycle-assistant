@@ -288,9 +288,9 @@ Rules of `resolve`
     b. only if the mention has a family word: the entries of any brand whose names contain the mention, as corrected;
     c. only if the mention has a family word: the entries with all its family words and numbers, ignoring codes, filtered by the named brand, as corrected;
     d. only if the mention has letters and no family word: the entries of any brand whose names contain the mention, together with the named brand's entries with the same number when it is 50 or more, as corrected.
-    e. only if the mention ends in a number under 50 and has another number: the candidates of steps a to d without that last number, as corrected.
+    e. tried directly after step a, only if the mention ends in a number under 50 and has another number: the candidates of steps a to d without that last number, as corrected.
     If no step gives any, the mention is unknown in each of these cases: it has a family word; or a brand is named and it has a number of 50 or more; or it has a code of 2 or more letters and a number of 10 or more. The brand is not part of the mention's letters.
-11. A mention is exact when nothing was corrected, it equals a full name that has letters, and it has one candidate. A name that is only a number is therefore always confirmed. Order candidates by exact full name, fewest groups, brand, then model.
+11. A mention is exact when nothing was corrected, it equals a full name that has letters, it has one candidate, and the next group is not a VARIANT word. VARIANT words, directly after a name with no STOP word, break or brand between, mean another version: adventure black cafe classic cross custom dakar deluxe edition elite enduro limited max motard naked plus racer racing rally scrambler special sport street supermoto tourer touring trail. A name that is only a number is therefore always confirmed. Order candidates by exact full name, fewest groups, brand, then model.
 12. `Match` needs exactly one candidate overall, every mention exact and no unknown mention. Any other candidates give `Choose`. No candidates give `Unknown` when a mention is unknown, otherwise `NotNamed`. The reason is `Corrected` if any mention is corrected, or has candidates that rule 10 marks as corrected; otherwise `Ambiguous` if the message has more than one mention; otherwise `Incomplete`.
 
 Examples of rules 9 and 10
@@ -312,6 +312,8 @@ Evidence and limits
 - Two motorcycles written with only a brand between them, such as "pulsar ns200 honda 333", can be read as one name and give `Unknown`. With "y" or "o" between them they are read apart.
 - A GENERIC word with a number that the catalog does not have, such as "tiger 900", gives `NotNamed` when no brand is named.
 - A name in NOT_COVERED_MODELS is recognized only as one word. Written as two words, it can show the brand's motorcycles instead.
+- A version word that is not in VARIANT, typed after a full name, is ignored, and the name still gives a `Match`.
+- The limit of 1 second for 10,000 characters holds in a release build: the worst contrived message took 0.31 s, and 2.2 s in a debug build.
 - "pulsar" is also a Spanish verb, so "al pulsar el boton" can add the Pulsars as choices. A misspelled brand of fewer than 5 letters is not noticed; a full and unique model name then still gives a `Match`.
 - One letter with a number that is not a full name, such as "r15", gives `NotNamed` when no brand is named, because "m8" and "m10" are bolts. Real questions from mechanics will show whether they write this; if they do, the rule is reconsidered.
 
@@ -471,6 +473,8 @@ Deterministic pipeline: classify, resolve, rewrite, retrieve from graph and pass
 **Exit criteria:** The evaluation set meets the targets and every statement traces to a cited page.
 
 Also delivers: answers are in the chosen language, and the cost per question is measured and reported.
+
+Also delivers: a limit on the length of a question, checked before `resolve` runs.
 
 Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 

@@ -250,6 +250,36 @@ fn a_copy_number_after_a_name_is_left_out_and_confirmed() {
     );
 }
 
+const VARIANT: &str = "adventure black cafe classic cross custom dakar deluxe edition elite enduro \
+    limited max motard naked plus racer racing rally scrambler special sport street supermoto \
+    tourer touring trail";
+
+#[test]
+fn a_version_word_after_a_full_name_is_never_answered_at_once() {
+    let catalog = catalog();
+    let names: HashSet<String> = catalog
+        .entries()
+        .iter()
+        .flat_map(|entry| full_names(entry).map(|name| squashed(name)))
+        .collect();
+    let mut failures = Vec::new();
+    for entry in catalog.entries() {
+        // "(Hero)" is a brand, so it stands between its name and the word, and rule 11 does not
+        // reach over a brand.
+        for name in full_names(entry).filter(|name| !name.ends_with("(Hero)")) {
+            for variant in VARIANT.split_whitespace() {
+                let longer = format!("{name} {variant}");
+                let message = format!("{} {longer}", entry.brand);
+                let result = catalog.resolve(&message);
+                if matches!(result, Resolution::Match(_)) && !names.contains(&squashed(&longer)) {
+                    failures.push(format!("{message}: {result:?}"));
+                }
+            }
+        }
+    }
+    assert_none(&failures);
+}
+
 #[test]
 fn workshop_sentences_without_a_motorcycle_name_none() {
     let catalog = catalog();

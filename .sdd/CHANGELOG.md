@@ -22,11 +22,12 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
 - **PRs:** #17, #18, #19, #20, #21
 - **Completed:** 2026-12-30
-- **Evidence:** on 2026-12-30, 211 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 96 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93 and 96; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions.
+- **Evidence:** on 2026-12-30, 214 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 95 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93, 96 and, after the review fixes, 95; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions. A message of 10,000 characters is resolved within 1 second in a release build: the worst contrived message took 0.31 s, and 2.2 s in a debug build.
 
-Four questions fail, by cause:
+Five questions fail, by cause:
 
 - A name that the label expects lacks something typed: two "XT1200Z" names lack "Super Tenere" (q044); "Flex Cyclone" lacks 125 (q046); "GSX150 Gixxer" lacks "fi" (q067). q046 answers `Match` for an expected entry, "Flex 125", where a choice was expected.
+- "xt660x (10s9)" offers only the "10S3" and "10S5" versions of four expected, because step e of rule 10 leaves out the last number (q077).
 - "Gold Wing GL1800" is not covered, and Honda's other 1800 is offered to confirm (q093).
 
 Left open:

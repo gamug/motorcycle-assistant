@@ -25,6 +25,11 @@ const NOT_TYPOS: &str = "baja bajan bajar bajas bajo block bota botan bruta brut
     sondas spot store supera supero tener tenerle tenerse timer torneado trace traces traer trick \
     truck volt voltea volts";
 
+/// Words that, directly after a name, mean another version of it (rule 11).
+const VARIANT: &str = "adventure black cafe classic cross custom dakar deluxe edition elite enduro \
+    limited max motard naked plus racer racing rally scrambler special sport street supermoto \
+    tourer touring trail";
+
 /// Brands the catalog does not have (rule 6). Naming one is an unknown mention.
 const NOT_COVERED: &str = "vespa piaggio peugeot guzzi agusta derbi gilera lambretta norton jawa \
     ural gasgas sherco husaberg buell daelim hyosung lifan loncin zontes voge haojue jialing \
@@ -417,9 +422,26 @@ impl Index {
         })
     }
 
+    /// Rule 10: steps a to d, with step e tried directly after step a.
+    fn candidates(&self, typed: &[Group], brands: &BTreeSet<String>) -> (BTreeSet<usize>, bool) {
+        let (entries, fallback) = self.steps_a_to_d(typed, brands);
+        // Step e: a small number after another one is left out, and the choice is confirmed.
+        if (fallback || entries.is_empty())
+            && let Some((last, rest)) = typed.split_last()
+            && number(last).is_some_and(|n| !at_least(n, 50))
+            && rest.iter().any(|group| number(group).is_some())
+        {
+            let (without_it, _) = self.steps_a_to_d(rest, brands);
+            if !without_it.is_empty() {
+                return (without_it, true);
+            }
+        }
+        (entries, fallback)
+    }
+
     /// Steps a to d of rule 10, each only when the ones before give nothing, and whether the
     /// candidates come from a step that marks them as corrected.
-    fn candidates(&self, typed: &[Group], brands: &BTreeSet<String>) -> (BTreeSet<usize>, bool) {
+    fn steps_a_to_d(&self, typed: &[Group], brands: &BTreeSet<String>) -> (BTreeSet<usize>, bool) {
         let in_brand =
             |name: &Name| brands.is_empty() || brands.contains(&self.brand_of[name.entry]);
         let containing = self.entries_where(|name| in_brand(name) && name.contains(typed));
@@ -558,6 +580,8 @@ struct Typed {
     /// The next group is written against this one.
     joined: bool,
     corrected: bool,
+    /// What was typed is a [`VARIANT`] word, whether or not a reading corrects it.
+    variant: bool,
     /// The brand written just before this group, and the one just after.
     brand_before: Option<String>,
     brand_after: Option<String>,
@@ -715,15 +739,6 @@ impl Resolver<'_> {
             fallback,
             unknown: false,
         };
-        // Step e: a small number after another one is left out, and the choice is confirmed.
-        if found.entries.is_empty()
-            && let Some((last, rest)) = typed.split_last()
-            && number(last).is_some_and(|n| !at_least(n, 50))
-            && rest.iter().any(|group| number(group).is_some())
-        {
-            found.entries = index.candidates(rest, brands).0;
-            found.fallback = true;
-        }
         if found.entries.is_empty() {
             let code = words.iter().any(|w| (2..=3).contains(&w.chars().count()));
             found.unknown = !families.is_empty()
@@ -792,8 +807,12 @@ impl Resolver<'_> {
                     }
                 }
             }
-            // Rule 11.
+            // Rule 11. A brand, a STOP word or a break before the word sets it apart.
+            let another_version = typed
+                .get(end)
+                .is_some_and(|next| next.variant && next.brand_before.is_none());
             let exact = !corrected
+                && !another_version
                 && !found.fallback
                 && found.entries.len() == 1
                 && found.entries.is_subset(&found.named)
@@ -980,6 +999,7 @@ fn reading(index: &Index, split: &[(Group, bool)], replaced: &HashMap<&str, &str
             group: group.clone(),
             joined: split[at].1,
             corrected: correction(&split[at].0).is_some(),
+            variant: letters(&split[at].0).is_some_and(|word| listed(VARIANT, word)),
             brand_before: brand_before.take(),
             brand_after: None,
         });

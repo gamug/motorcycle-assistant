@@ -448,6 +448,51 @@ fn a_small_last_number_beside_another_is_left_out_and_confirmed() {
 }
 
 #[test]
+fn a_version_word_after_a_full_name_is_confirmed() {
+    let catalog = of(&[("KTM", "Duke 390"), ("Honda", "XR150L")]);
+    check(
+        &catalog,
+        "ktm duke 390 adventure",
+        choose(Incomplete, &["KTM-Duke 390"]),
+    );
+    check(
+        &catalog,
+        "honda xr150l rally",
+        choose(Incomplete, &["Honda-XR150L"]),
+    );
+    check(
+        &catalog,
+        "honda xr150l pierde aceite",
+        found("Honda-XR150L"),
+    );
+    check(
+        &catalog,
+        "la duke 390 de rally no prende",
+        found("KTM-Duke 390"),
+    );
+    check(
+        &catalog,
+        "honda xr150l, sport o normal",
+        found("Honda-XR150L"),
+    );
+}
+
+#[test]
+fn a_small_last_number_is_left_out_before_the_later_steps() {
+    let catalog = of(&[
+        ("Honda", "XR150L"),
+        ("Honda", "CB150"),
+        ("Bajaj", "Pulsar 200 UG"),
+    ]);
+    for message in ["honda xr 150 l 2", "honda xr150l 3 meses parada"] {
+        check(&catalog, message, choose(Corrected, &["Honda-XR150L"]));
+    }
+    check(&catalog, "pulsar 205 3 meses parada", Unknown);
+    // Only a number under 50 is left out.
+    check(&catalog, "pulsar 200 ug 300", Unknown);
+}
+
+#[test]
 fn numbers_of_the_workshop_are_not_motorcycles() {
     let catalog = of(&[
         ("Lumo", "RS 40"),

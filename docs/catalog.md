@@ -85,14 +85,16 @@ A question is correct when the result is the labelled one; a choice is correct w
 | Rules 6 and 9 changed, after reading the questions about motorcycles that are not covered | 87 | 0 |
 | Rules 4, 6, 8 and 9 changed, after reading the failed questions | 93 | 0 |
 | Well-known models that the catalog does not have added | 96 | 0 |
+| Review fixes: a version word after a full name is confirmed, and step e of rule 10 is tried directly after step a | 95 | 0 |
 
-Only the first score is uninfluenced by the questions. Each later one comes after someone read questions or failures, so it is not an independent measure. The score of each step can be run again at its commit, in the order of the table: `93433dc`, `26a115d`, `167acdd` and `e822873`. That the writer of the list of the fourth step had not seen the questions rests on the record of the session.
+Only the first score is uninfluenced by the questions. Each later one comes after someone read questions or failures, so it is not an independent measure. The score of each step can be run again at its commit, in the order of the table: `93433dc`, `26a115d`, `167acdd` and `e822873`. At the first three the accuracy test is marked ignored, so it needs `--include-ignored`: `cargo test -p ecta-core --locked --test real_questions -- --include-ignored --nocapture`. That the writer of the list of the fourth step had not seen the questions rests on the record of the session.
 
-Four questions still fail:
+Five questions still fail:
 
 - "super tenere 1200" does not offer "XT1200Z (23P1)" and "(23PB)", whose names lack "Super Tenere".
 - "flex 125" answers "Flex 125" at once, and the label also expects "Flex Cyclone", whose name has no 125. The table does not count it in its last column, because the answered motorcycle is one of the expected ones.
 - "gixer fi" does not offer "GSX150 Gixxer", whose name has no "fi".
+- "xt660x (10s9)", a code that does not exist, offers only "XT660X (10S3)" and "(10S5)", and the label also expects "XT660X" and "XT660X (S)": step e leaves out the last number, 9, before the later steps are tried. This failure is new with the last step.
 - "Gold Wing GL1800" is not covered, but Honda has another 1800, which is offered to confirm.
 
 ### Words added to the lists

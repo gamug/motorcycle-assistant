@@ -4,6 +4,14 @@
 !.env.example
 .envrc
 
+# Programs and installers: a release build holds the default key (adr-014)
+*.exe
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
 # Manuals and local data
 /input/
 /data/

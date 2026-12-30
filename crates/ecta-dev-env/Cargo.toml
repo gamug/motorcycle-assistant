@@ -1,0 +1,15 @@
+[package]
+name = "ecta-dev-env"
+description = "Keys from `.env` and the environment, for development builds only."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+dotenvy.workspace = true
+ecta-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

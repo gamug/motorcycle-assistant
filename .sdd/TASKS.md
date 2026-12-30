@@ -57,7 +57,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-024 — Add the key store and separate development from installed builds
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-008
 - **Depends on:** TASK-022, TASK-023
 - **Acceptance criteria:** AC-FR023-01, AC-FR023-06

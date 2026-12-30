@@ -2,6 +2,18 @@
 members = [
     "app/src-tauri",
     "crates/ecta-core",
+    "crates/ecta-dev-env",
+    "crates/ecta-keys-windows",
+    "crates/ecta-resilience",
+    "crates/ecta-storage-sqlite",
+    "crates/ecta-testkit",
+]
+# Every member but `ecta-dev-env`, which fails a release build: a plain `cargo build --release`
+# leaves it out. `scripts/check.sh` lints and tests the whole workspace.
+default-members = [
+    "app/src-tauri",
+    "crates/ecta-core",
+    "crates/ecta-keys-windows",
     "crates/ecta-resilience",
     "crates/ecta-storage-sqlite",
     "crates/ecta-testkit",
@@ -17,8 +29,13 @@ publish = false
 # Shared versions; Cargo.lock holds the exact ones. Libraries need an Accepted ADR.
 [workspace.dependencies]
 ecta-core = { path = "crates/ecta-core" }
+ecta-dev-env = { path = "crates/ecta-dev-env" }
+ecta-keys-windows = { path = "crates/ecta-keys-windows" }
 ecta-resilience = { path = "crates/ecta-resilience" }
 ecta-testkit = { path = "crates/ecta-testkit" }
+dotenvy = "0.15.7" # adr-013, development builds only
+# adr-012, only inside ecta-keys-windows.
+keyring-core = "1.1.0"
 indicatif = "0.18.6" # adr-010, for the shared progress helper
 serde = "1.0.230"
 serde_json = "1.0.157"
@@ -35,5 +52,7 @@ tempfile = "3.27.0" # tests only
 thiserror = "2.0.27"
 tokio = "1.55.1" # adr-013
 tracing = "0.1.45" # adr-016
-# adr-016. Only programs and tests use it; here, only tests.
+# adr-016. Only programs and tests use it.
 tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }
+windows-native-keyring-store = { version = "1.1.0", default-features = false } # adr-012, no `search`
+zeroize = "1.9.0" # adr-013, clears keys from memory

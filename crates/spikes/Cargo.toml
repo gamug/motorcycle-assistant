@@ -1,7 +1,7 @@
 # The library spikes: a workspace of its own, which CI does not build and nothing ships from.
 # The libraries it tries are those `adr-013` lists for spikes.
 [workspace]
-members = ["spike-embeddings", "spike-pdf-ocr"]
+members = ["spike-embeddings", "spike-llm", "spike-pdf-ocr"]
 resolver = "3"
 
 [workspace.package]

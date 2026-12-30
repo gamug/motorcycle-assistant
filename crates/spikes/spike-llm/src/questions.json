@@ -1,0 +1,26 @@
+[
+  {
+    "id": "q1",
+    "question": "¿Con qué par se aprieta la tuerca del eje trasero de la Brumar 250 T?",
+    "passages": [
+      "Brumar 250 T (moto inventada). Rueda trasera: apriete la tuerca del eje a 92 N·m con la moto sobre el caballete.",
+      "Brumar 250 T (moto inventada). Rueda delantera: el tornillo de la pinza de freno se aprieta a 27 N·m."
+    ]
+  },
+  {
+    "id": "q2",
+    "question": "What is the spark plug gap on the Brumar 250 T?",
+    "passages": [
+      "Brumar 250 T (invented motorcycle). Spark plug: set the gap to 0.7 mm and tighten the plug to 14 N·m.",
+      "Brumar 250 T (invented motorcycle). Valve clearance, cold engine: intake 0.08 mm, exhaust 0.12 mm."
+    ]
+  },
+  {
+    "id": "q3",
+    "question": "La Brumar 250 T tarda en arrancar en frío. ¿Qué reviso primero?",
+    "passages": [
+      "Brumar 250 T (moto inventada). Arranque difícil en frío: compruebe primero la tensión de la batería, que debe ser de 12,6 V o más.",
+      "Brumar 250 T (moto inventada). Si la batería está bien, revise la bujía y después el filtro de aire."
+    ]
+  }
+]

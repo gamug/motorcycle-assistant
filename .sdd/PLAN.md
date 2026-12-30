@@ -149,7 +149,7 @@ Rollout and rollback
 **Depends on:** WI-006, WI-007  
 **Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-06  
 **Interface work:** code  
-**Status:** in progress
+**Status:** done
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 
@@ -381,6 +381,14 @@ Also delivers: answers are in the chosen language, and the cost per question is 
 
 Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 
+Input from the LLM spike (`docs/spikes/llm-streaming.md`), for the planning pull request:
+
+- Start with thinking off; turn it on only if the evaluation shows better answers. The measured times are for very short requests.
+- JSON can only be validated once it is complete, but the first checked part must show within 5 s. The answer format therefore has to be checkable part by part.
+- A blank, invalid or cut-off answer is a normal case with its own message.
+- A broken stream is retried only while nothing of it has been shown.
+- `reqwest` needs its own ADR before the product uses it. That ADR also decides whether the app follows proxy environment variables, because an installed build ignores the environment for its settings.
+
 Open question for the owner, to settle in the planning pull request: does the source page of a graph fact count as a valid citation, and may graph facts answer when no passage passes the relevance threshold?
 
 ### WI-018 — Chat interface and conversations
@@ -403,6 +411,8 @@ Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of 
 Also delivers, unless an earlier task already has (see the WI-008 design record): `connect-src ipc: http://ipc.localhost` in the content security policy with the first Tauri command, and a navigation guard on the window with the first content shown.
 
 Also delivers: each conversation's "Eliminar" button has an accessible name that includes the conversation title, and the chosen option in Ajustes stays visibly selected under Windows contrast themes (forced colours), not by colour alone.
+
+Also delivers: a rejected key, no balance, too many requests, a provider failure and no internet have separate messages. Cancelling an answer does not promise that its cost stops.
 
 Also delivers: a check that the blurred panels stay smooth on the workshop laptop while an answer is arriving; the approved opaque panels are the fallback.
 

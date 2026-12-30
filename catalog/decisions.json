@@ -580,12 +580,12 @@
       ],
       "entries": [
         {"model": "NK 400 CF400-A"},
-        {"model": "NK650"}
+        {"model": "NK650 CF650-7B"}
       ],
-      "reason": "Two factory codes written together, CF400-A and CF650-7B. The first is the code of the NK 400 in the same list, and CF650-7 is the 650 NK, as a dealer's parts list shows.",
+      "reason": "Two factory codes written together, CF400-A and CF650-7B. The first is the code of the NK 400 in the same list, and CF650-7B is a 650 NK, which a shop lists only for the Euro 4 version of 2017 to 2020. So the code is not of every NK650, and that name keeps an entry of its own.",
       "decided_by": "web",
       "evidence": [
-        "https://foxboro.moms73.com/Parts/Parts-Fiche/cfmoto/motorcycles/2023/650nk-cf650-7us/label/fc2de512-0336-49a1-8653-f08f65ecc2b1"
+        "https://www.louis.eu/en/bike-database/cfmoto-650-nk-euro-4/cf650-7b/3519"
       ]
     },
     {
@@ -1298,10 +1298,11 @@
       "entries": [
         {"model": "GSX150 Gixxer", "aliases": ["GSX150"]}
       ],
-      "reason": "Suzuki sells the Gixxer as GSX150. The version with injection keeps an entry of its own.",
+      "reason": "Two pages of Suzuki are titled GSX150 and call that motorcycle the Gixxer. The version with injection keeps an entry of its own.",
       "decided_by": "web",
       "evidence": [
-        "https://www.suzuki.co.nz/motorcycles/model/gsx150/lams"
+        "https://www.suzuki.co.nz/motorcycles/model/gsx150/lams",
+        "https://suzukimotorcycle.co.za/bikes/street-bikes/gsx150a/"
       ]
     },
     {
@@ -1600,6 +1601,17 @@
       "decided_by": "web",
       "evidence": [
         "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "yamaha", "model": "fzs10x (3c3l) (2)"}
+      ],
+      "reason": "The FZS10X is the FZ1 of 2008. The (2) may only mark a second copy of a manual, but no page says so, and the old list has no FZS10X (3C3L) without it. Nothing is changed until the owner says what it means.",
+      "decided_by": "web",
+      "evidence": [
+        "https://autochip.lv/en/fz1/5521-yamaha-fz1-fzs10x-2008-fz1.html"
       ]
     },
     {

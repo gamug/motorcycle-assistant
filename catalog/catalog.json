@@ -1490,11 +1490,19 @@
       "sources": [
         {
           "brand": "cfmoto",
-          "model": "cf400-acf650-7b"
-        },
+          "model": "nk650"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-nk650-cf650-7b",
+      "brand": "CFMoto",
+      "model": "NK650 CF650-7B",
+      "aliases": [],
+      "sources": [
         {
           "brand": "cfmoto",
-          "model": "nk650"
+          "model": "cf400-acf650-7b"
         }
       ]
     },
@@ -2369,7 +2377,7 @@
     {
       "id": "honda-crf450x",
       "brand": "Honda",
-      "model": "CRF450x",
+      "model": "CRF450X",
       "aliases": [],
       "sources": [
         {
@@ -2537,7 +2545,7 @@
     {
       "id": "honda-nc700x",
       "brand": "Honda",
-      "model": "NC700x",
+      "model": "NC700X",
       "aliases": [],
       "sources": [
         {
@@ -2549,7 +2557,7 @@
     {
       "id": "honda-nc750x",
       "brand": "Honda",
-      "model": "NC750x",
+      "model": "NC750X",
       "aliases": [],
       "sources": [
         {
@@ -6010,7 +6018,7 @@
     {
       "id": "yamaha-fzs10x-3c3l-2",
       "brand": "Yamaha",
-      "model": "FZS10x (3C3L) (2)",
+      "model": "FZS10X (3C3L) (2)",
       "aliases": [],
       "sources": [
         {
@@ -6596,7 +6604,7 @@
     {
       "id": "yamaha-wr250x-32d2",
       "brand": "Yamaha",
-      "model": "WR250x (32D2)",
+      "model": "WR250X (32D2)",
       "aliases": [],
       "sources": [
         {
@@ -6934,7 +6942,7 @@
     {
       "id": "yamaha-xt660x",
       "brand": "Yamaha",
-      "model": "XT660x",
+      "model": "XT660X",
       "aliases": [],
       "sources": [
         {
@@ -6946,7 +6954,7 @@
     {
       "id": "yamaha-xt660x-10s3",
       "brand": "Yamaha",
-      "model": "XT660x (10S3)",
+      "model": "XT660X (10S3)",
       "aliases": [],
       "sources": [
         {
@@ -6958,7 +6966,7 @@
     {
       "id": "yamaha-xt660x-10s5",
       "brand": "Yamaha",
-      "model": "XT660x (10S5)",
+      "model": "XT660X (10S5)",
       "aliases": [],
       "sources": [
         {
@@ -7466,7 +7474,7 @@
     {
       "id": "yamaha-yfm350x-j",
       "brand": "Yamaha",
-      "model": "YFM350x(J)",
+      "model": "YFM350X(J)",
       "aliases": [],
       "sources": [
         {

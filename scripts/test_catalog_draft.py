@@ -316,6 +316,50 @@ class CatalogDraft(unittest.TestCase):
             with self.subTest(top=top):
                 self.refused("ERROR", [("lumo", "a1")], **top)
 
+    def test_a_model_both_given_and_left_out(self):
+        given = decision("model given", [("tarn", None)], model="b2")
+        self.refused(
+            "tarn / (no model) has two decisions: model given and leave out",
+            [("tarn", None)],
+            [given, decision("leave out", [("tarn", None)])],
+        )
+        # The given model may be a name that is left out: then so is its old entry.
+        _, text = self.built(
+            [("lumo", "a1"), ("tarn", None)], [given, decision("leave out", [("tarn", "b2")])]
+        )
+        self.assertIn("left out: tarn / b2 (1): invented reason\n", text)
+
+    def test_an_unexpected_error_shows_only_its_type(self):
+        with mock.patch.object(catalog_draft, "build", side_effect=KeyError(SECRET)):
+            self.refused("unexpected KeyError", [("lumo", "a1")])
+
+    # Names
+
+    def test_capitals(self):
+        for old, new in (
+            ("crf450x", "CRF450X"),
+            ("wr250x (32d2)", "WR250X (32D2)"),
+            ("fzs10x (3c3l)", "FZS10X (3C3L)"),
+            ("kvf750 4x4", "KVF750 4x4"),
+            ("x3", "X3"),
+        ):
+            self.assertEqual(catalog_draft.display(old), new)
+
+    def test_names_are_compared_as_the_loader_does(self):
+        """The cases of normalize.rs."""
+        for one, other in (
+            ("ÁÉÍÓÚ ÑÇ", "aeiou nc"),
+            ("a\u0301n\u0303o", "ano"),
+            ("250cc", "250"),
+            ("a 30mm b", "a 40 km b"),
+            ("250 cc km", "30 mm"),
+            ("12v", "24 V"),
+            ("Trail NS250(S)", "trail-ns-250 s"),
+        ):
+            self.assertEqual(catalog_draft.same_name(one), catalog_draft.same_name(other), one)
+        for one, other in (("7v", "8v"), ("007", "7"), ("mm 30", "mm 40"), ("ō", "o"), ("30mm", "")):
+            self.assertNotEqual(catalog_draft.same_name(one), catalog_draft.same_name(other), one)
+
     # Writing
 
     def test_a_failed_write_leaves_the_earlier_catalog(self):

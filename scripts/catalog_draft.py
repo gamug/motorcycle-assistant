@@ -40,6 +40,17 @@ WITH_ENTRIES = ("rename", "merge", "split")
 FIELDS = {"kind", "sources", "entries", "model", "decided_by", "reason", "evidence", "recommended"}
 # Groups of letters that are words. Any other group of up to 3 letters is a code, in capitals.
 SHORT_WORDS = frozenset("all biz evo jet mio neo new one pro".split())
+# The same tables as crates/ecta-core/src/catalog/normalize.rs.
+PLAIN_LETTERS = str.maketrans("áàâäãåéèêëíìîïóòôöõúùûüñç", "aaaaaaeeeeiiiiooooouuuunc")
+COMBINING_MARK = re.compile(
+    "[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]"
+)
+UNITS = frozenset(
+    "km kms mm cm nm kg kgf lb lbs psi bar rpm ohm ohms ml hz mil volt volts voltios amp amperios"
+    " litros grados v".split()
+)
+VOLTAGES = frozenset("5 6 9 12 14 24".split())
+BREAK = "(break)"
 
 
 class Refused(Exception):
@@ -171,7 +182,8 @@ def by_source(decisions):
     for decision in decisions:
         for source in decision["sources"]:
             if source in decided:
-                raise Refused("%s has two decisions" % name(source))
+                kinds = (decided[source]["kind"], decision["kind"])
+                raise Refused("%s has two decisions: %s and %s" % (name(source), *kinds))
             decided[source] = decision
     return decided
 
@@ -184,8 +196,9 @@ def display(model):
 
     def cased(match):
         group = match.group()
-        if group == "x" and match.start() and model[match.start() - 1].isdigit():
-            return group  # 4x4
+        around = model[max(match.start() - 1, 0) : match.end() + 1]
+        if group == "x" and len(around) == 3 and around[0].isdigit() and around[2].isdigit():
+            return group  # 4x4, but CRF450X
         word = len(group) > 3 or group in SHORT_WORDS
         return group.capitalize() if word else group.upper()
 
@@ -202,8 +215,19 @@ def make_id(brand, model):
 
 
 def same_name(text):
-    """Equal for two names the loader would refuse. The loader has the full rule."""
-    return tuple(group for group in re.findall(r"[^\W\d_]+|\d+", plain(text)) if group != "cc")
+    """Equal for two names the loader would refuse: its rules 1 and 3, in normalize.rs."""
+    text = text.lower().translate(PLAIN_LETTERS)
+    text = "".join(c for c in text if not COMBINING_MARK.match(c))
+    groups = []
+    for group in re.findall(r"[^\W\d_]+|[0-9]+", text):
+        number = groups[-1] if groups and groups[-1].isdigit() else None
+        if group == "cc":
+            continue
+        if number and group in UNITS and (group != "v" or number in VOLTAGES):
+            groups[-1] = BREAK
+        else:
+            groups.append(group)
+    return tuple(groups)
 
 
 def build(old, version, brands, decisions):
@@ -378,6 +402,9 @@ def main(arguments=None):
         return 1
     except OSError as error:
         print("ERROR: the catalog cannot be written: %s" % error.strerror, file=sys.stderr)
+        return 1
+    except Exception as error:  # Its message could hold a part of the old list.
+        print("ERROR: unexpected %s. Nothing was written." % type(error).__name__, file=sys.stderr)
         return 1
     for label in sorted(counts):
         print("%s: %d" % (label, counts[label]))

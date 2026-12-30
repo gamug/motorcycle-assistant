@@ -4,7 +4,7 @@ use std::path::Path;
 
 use ecta_core::Catalog;
 
-const ENTRIES: usize = 654;
+const ENTRIES: usize = 655;
 
 #[test]
 fn the_real_catalog_loads_and_is_in_order() {

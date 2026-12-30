@@ -9,6 +9,7 @@ use std::process::{Command, Output};
 
 use serde_json::{Value, json};
 use server::sha256;
+use spike_embeddings::manifest::Manifest;
 use tempfile::tempdir;
 
 fn program(folder: &Path) -> Command {
@@ -112,11 +113,16 @@ fn two_runs_give_the_same_bytes_and_the_vectors_find_their_passages() {
     offline(&mut command);
     let said = succeed(&mut command);
     assert!(said.contains("passages per second"), "{said}");
+    // The second run is from another folder and reads the same manifest from a file that ends
+    // its lines with CR and LF.
+    let manifest = second.path().join("manifest.json");
+    let pinned = serde_json::to_string_pretty(&Manifest::pinned()).expect("json");
+    fs::write(&manifest, pinned.replace('\n', "\r\n")).expect("writes");
     let mut command = program(second.path());
     offline(&mut command);
     command
         .current_dir(second.path())
-        .env("GIT_CONFIG_PARAMETERS", "'core.autocrlf'='true'");
+        .args(["--manifest", "manifest.json"]);
     succeed(&mut command);
 
     let bytes = fs::read(first.path().join("results.json")).expect("results");
@@ -164,4 +170,7 @@ fn two_runs_give_the_same_bytes_and_the_vectors_find_their_passages() {
     for (found, measured) in vector(&topics[0]).iter().zip(measured) {
         assert!((found - measured).abs() < 0.000_5, "{found} {measured}");
     }
+    // The score of one question with its passage: it moves if a question loses its own prefix.
+    let score = queries[0]["ranked"][0]["score"].as_f64().expect("a score");
+    assert!((score - 0.892_82).abs() < 0.000_5, "{score}");
 }

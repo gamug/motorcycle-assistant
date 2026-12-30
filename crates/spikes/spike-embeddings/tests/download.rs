@@ -298,6 +298,38 @@ fn a_file_longer_than_pinned_is_refused() {
 }
 
 #[test]
+fn a_body_that_ends_short_is_continued_from_where_it_ended() {
+    for fault in [Fault::Short(MIB), Fault::ShortUnannounced(MIB)] {
+        let fixture = Fixture::new();
+        fixture.server.fault(BIG, fault);
+        succeed(&mut fixture.download());
+        fixture.assert_complete();
+        let range = format!("range: bytes={MIB}-");
+        let continued = &fixture.server.requests()[1];
+        assert!(
+            continued.to_ascii_lowercase().contains(&range),
+            "{continued}"
+        );
+    }
+}
+
+#[test]
+fn short_bodies_that_bring_nothing_end_the_run_and_keep_the_partial_file() {
+    let fixture = Fixture::new();
+    fixture.server.fault(BIG, Fault::Short(MIB));
+    for _ in 0..4 {
+        fixture.server.fault(BIG, Fault::Short(0));
+    }
+    let failed = refused(&mut fixture.download());
+    assert!(failed.contains("model.short"), "{failed}");
+    assert_eq!(fixture.server.requests().len(), 5);
+    let part = fixture.parts();
+    assert_eq!(part.len(), 1, "{part:?}");
+    let kept = fs::metadata(fixture.file("onnx").join(&part[0])).expect("there");
+    assert_eq!(kept.len(), MIB as u64);
+}
+
+#[test]
 fn a_file_shorter_than_pinned_is_refused() {
     let fixture = Fixture::new();
     fixture.server.serve(BIG, bytes(1, MIB));
@@ -323,8 +355,10 @@ fn a_file_of_another_length_that_is_not_announced_is_refused() {
         fixture.server.fault(BIG, Fault::NoLength);
         let failed = refused(&mut fixture.download());
         assert!(failed.contains("model.size"), "{failed}");
-        // Seen in the answer itself, without asking for more.
-        assert_eq!(fixture.server.requests().len(), 1);
+        // A body that is too long is seen in the answer itself. A short one is asked for again,
+        // and the server holds no more.
+        let asked = if length < files()[0].1.len() { 2 } else { 1 };
+        assert_eq!(fixture.server.requests().len(), asked);
         assert!(!fixture.file(BIG).exists());
         assert_eq!(fixture.parts(), Vec::<String>::new());
     }

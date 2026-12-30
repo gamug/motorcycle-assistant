@@ -10,7 +10,7 @@ Does it run offline after the download? Are the vectors the same on every run? H
 
 | Question | Answer |
 | :--- | :--- |
-| Offline after the download? | Yes. The run opens no connection. |
+| Offline after the download? | By design and by test, yes; **not yet tried with the network off** (see Offline). |
 | Same vectors on every run? | Yes on this machine, byte for byte, and with 1, 4, 8 and 16 threads. |
 | Passages per second | 22.8 to 24.7 with 8 threads, passages of 925 characters on average. 5.3 to 6.0 ms for one question. |
 | Memory | 1317 MiB peak working set. |
@@ -25,11 +25,13 @@ cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-e
 ```
 
 - `download` fetches five files into `vendor/multilingual-e5-small/<revision>/`. It continues a partial file, checks each SHA-256 and only then renames the file into place. A second run checks the files and fetches nothing. `status` shows how far it is, and `--restart` starts a new saved run after a changed revision or checksum. It reads no key and sends none.
-- Its calls go through `ecta-resilience`. The limit is 30 s without an answer or new bytes, not on the whole download. A request is tried up to 4 times, and a broken transfer is continued from where it stopped until 4 attempts in a row bring nothing new.
+- Its calls go through `ecta-resilience`. The limit is 30 s without an answer or new bytes, not on the whole download. A request is tried up to 4 times, and a transfer that breaks or ends short is continued from where it stopped until 4 attempts in a row bring nothing new. A body that is too long, or a whole file with the wrong SHA-256, is refused.
 - The run loads the files with `fastembed` (`try_new_from_user_defined`), which needs no model hub, and embeds 8 passages of one topic each (4 Spanish, 4 English), 256 longer passages for the timing, and 16 questions (each topic in both languages). Mean pooling, vectors of length one, 512 tokens at most, batches of 32, the prefixes `passage: ` and `query: ` that the model was trained with.
 - The vectors, scores and settings go to `data/spike-embeddings/results.json`, which holds no timing. The run measured here: 2,179,390 bytes, SHA-256 `d26f94f73630ea3f1158b588a991d970ba1299f4ac7f8786fec66cb83a82f75b`.
 
 Machine: AMD Ryzen 7 7735HS (16 threads), 31.2 GB, Windows 11. Rust 1.100.1, `fastembed` 8.1.2, `ort` 2.0.0-rc.15, `tokenizers` 1.0.1, `reqwest` 0.13.6 with Windows' own TLS. CPU only.
+
+Building needs the network unless the runtime is cached: the build script of `ort-sys` fetches ONNX Runtime with `ureq`, over Windows' own TLS. `ureq` is used at build time only. `fastembed` is built without its default features, with `ort-download-binaries-native-tls` and `fancy-regex` (the tokenizer's regular expressions in pure Rust).
 
 Model: `intfloat/multilingual-e5-small` (MIT, as its model card says), revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`.
 
@@ -53,12 +55,19 @@ ONNX Runtime 1.31.0 is a prebuilt static library that the build of `ort-sys` tak
 - The run builds no HTTP client, and `fastembed` is compiled without its model hub.
 - The tests run it with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to a closed port.
 - While it ran, the process was polled for TCP and UDP sockets and none was seen (2 to 11 polls a run, so a very short connection could be missed).
-- The network of the machine was not switched off.
+- **The run with the network of the machine switched off was not done**: the session that built the spike could not switch it off without ending itself. To do it, build first, turn Wi-Fi off and unplug any cable, then run this in PowerShell from the repository root:
+
+```powershell
+.\crates\spikes\target\release\spike-embeddings.exe --data data\spike-embeddings-offline
+Get-FileHash data\spike-embeddings-offline\results.json -Algorithm SHA256
+```
+
+It passes if the program ends without an error and the hash is `D26F94F73630EA3F1158B588A991D970BA1299F4AC7F8786FEC66CB83A82F75B`. The build is `cargo build --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings`.
 
 ## Same vectors
 
-- Two runs from different working folders, with a different Git line-ending setting, give a byte-identical `results.json`.
-- With 1, 4, 8 and 16 threads, all 101,376 components of the 264 passage vectors are equal.
+- Two runs from different working folders, one of them reading the manifest from a file with CR and LF line endings, give a byte-identical `results.json`.
+- With 1, 4, 8 and 16 threads, all 101,376 components of the 264 passage vectors are equal. The files themselves differ there, because `results.json` records the thread count; the hash above is for 8 threads.
 - Another processor was not tried. ONNX Runtime picks its code by the processor, so the same bytes are not promised across machines.
 
 ## Speed and memory
@@ -81,7 +90,7 @@ Measured on this connection: 7.3 s up to a stop after 150,000,000 bytes, 9.9 s f
 ## Installer
 
 - **Model**: 487,352,503 bytes. With gzip level 9, `model.onnx` is 271,616,672 bytes and `tokenizer.json` 3,842,375.
-- **ONNX Runtime**: linked into the program. The spike program is 29,189,120 bytes, the download code included.
+- **ONNX Runtime**: linked into the program. The spike program is 29,188,608 bytes, the download code included.
 - **DirectML**: the prebuilt library is the DirectML build, so the program imports `DirectML.dll` although it only uses the CPU. No copy is put beside the program, so it loads the one of Windows (10,239,288 bytes here). The installer must either rely on that or carry the 18.5 MB one, which has its own licence to check.
 - **Visual C++ runtime**: the program imports `MSVCP140.dll`, `MSVCP140_1.dll`, `VCRUNTIME140.dll` and `VCRUNTIME140_1.dll`. The installer must carry them (`adr-011`).
 

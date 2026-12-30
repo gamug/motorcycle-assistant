@@ -274,6 +274,10 @@ Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the
 - One sampled manual has about 52,000 characters on a typical page, almost none of them letters or digits, and another has text under full-page images. Both are examined before they are ingested.
 - `pdfium-render` needs its own ADR before the product uses it.
 
+Input from the embeddings spike (`docs/spikes/local-embeddings.md`):
+- With `multilingual-e5-small`, a question found its passage first in 8 of 8 cases in the same language and in 3 of 8 across languages. The cause is unknown; WI-012 measures it.
+- `ort` turns ONNX Runtime's telemetry on by default, and the prebuilt runtime makes the program import `DirectML.dll` although it uses only the CPU. Both are settled before the product uses ONNX Runtime.
+
 ### WI-011 — Evaluation set and retrieval harness
 
 **Parent:** FR-004  

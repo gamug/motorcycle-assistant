@@ -225,7 +225,7 @@ impl Fetcher<'_> {
         }
         if response
             .content_length()
-            .is_some_and(|length| length != file.size - have)
+            .is_some_and(|length| length > file.size - have)
         {
             fs::remove_file(part).or_else(absent).map_err(saving)?;
             return Err(Missed::Failed("model.size".to_owned()));
@@ -280,9 +280,8 @@ impl Fetcher<'_> {
         }
         out.sync_all().map_err(saving)?;
         if have < file.size {
-            drop(out);
-            fs::remove_file(part).map_err(saving)?;
-            return Err(Missed::Failed("model.size".to_owned()));
+            // Ended in order and too soon: what arrived is kept, and the rest is asked for.
+            return Err(Missed::Again("model.short".to_owned()));
         }
         Ok(())
     }

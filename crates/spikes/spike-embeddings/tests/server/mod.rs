@@ -26,6 +26,10 @@ pub enum Fault {
     NoLength,
     /// Announces one byte more than it sends and keeps the connection open.
     Overstated,
+    /// Ends the answer in order after this many bytes of the body, and announces that length.
+    Short(usize),
+    /// The same without saying any length.
+    ShortUnannounced(usize),
     /// Never answers.
     Silent,
     /// Sends the body in eight pieces with this wait before each.
@@ -165,15 +169,6 @@ fn answer(mut stream: TcpStream, plan: &Mutex<Plan>, prefix: &str) {
         Some(_) => return status(&mut stream, 416),
         None => ("200 OK".to_owned(), &content[..]),
     };
-    if let Some(Fault::NoLength) = fault {
-        let _ = write!(stream, "HTTP/1.1 {line}\r\nconnection: close\r\n\r\n");
-        let _ = stream.write_all(body);
-        // The end of the body is the end of the stream: closed in order, so that it is not
-        // taken for a broken connection.
-        let _ = stream.shutdown(Shutdown::Write);
-        let _ = std::io::copy(&mut stream, &mut std::io::sink());
-        return;
-    }
     if let Some(Fault::Overstated) = fault {
         let _ = write!(
             stream,
@@ -183,6 +178,22 @@ fn answer(mut stream: TcpStream, plan: &Mutex<Plan>, prefix: &str) {
         let _ = stream.write_all(body);
         let _ = stream.flush();
         return thread::sleep(Duration::from_secs(60));
+    }
+    let (body, fault) = match fault {
+        Some(Fault::Short(sent)) => (&body[..sent.min(body.len())], None),
+        Some(Fault::ShortUnannounced(sent)) => {
+            (&body[..sent.min(body.len())], Some(Fault::NoLength))
+        }
+        fault => (body, fault),
+    };
+    if let Some(Fault::NoLength) = fault {
+        let _ = write!(stream, "HTTP/1.1 {line}\r\nconnection: close\r\n\r\n");
+        let _ = stream.write_all(body);
+        // The end of the body is the end of the stream: closed in order, so that it is not
+        // taken for a broken connection.
+        let _ = stream.shutdown(Shutdown::Write);
+        let _ = std::io::copy(&mut stream, &mut std::io::sink());
+        return;
     }
     let header = format!(
         "HTTP/1.1 {line}\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",

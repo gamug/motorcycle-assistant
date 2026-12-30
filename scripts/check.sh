@@ -52,5 +52,6 @@ gate gitleaks detect --no-banner --verbose --redact
 gate no_tracked_installers
 if [ "$mode" = "--ci" ]; then gate bash scripts/test_check_env_key.sh; fi
 gate bash scripts/check_env_key.sh
+if [ "$mode" = "--ci" ]; then gate "$PYTHON" scripts/test_catalog_draft.py; fi
 if [ "$mode" = "--ci" ]; then gate "$PYTHON" scripts/validate_sdd.py tracking; fi
 gate "$PYTHON" scripts/validate_sdd.py design

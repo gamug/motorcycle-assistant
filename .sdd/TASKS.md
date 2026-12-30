@@ -33,7 +33,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-029 — Build and review the catalog
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-009
 - **Depends on:** TASK-028
 - **Acceptance criteria:** AC-FR002-01

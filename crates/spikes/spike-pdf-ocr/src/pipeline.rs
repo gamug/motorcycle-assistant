@@ -1,0 +1,615 @@
+//! The run over the invented PDF and the sample of the manuals. One page is one unit of work,
+//! saved as counts in its own file. A document is named `invented` or `M01` onwards, by the
+//! order of the SHA-256 of the manuals: no file name leaves [`manuals`].
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use ecta_progress::{Bars, Identity, Interrupt, Progress, Run, write_atomic};
+use pdfium_render::prelude::{
+    PdfPage, PdfPageObject, PdfPageObjectCommon, PdfPageObjectType, PdfPageObjectsCommon,
+    PdfRenderConfig, Pdfium,
+};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+
+use crate::invented::{self, Invented};
+use crate::measure::{Accuracy, TextCounts, accuracy, count_text, round2, sample_pages};
+use crate::ocr::{LOW_CONFIDENCE, PAGE_SEGMENTATION, THREADS, Tesseract};
+
+/// Raised when a change to the program changes what a unit holds.
+const PIPELINE: &str = "1";
+const PDFIUM_RENDER: &str = "0.9.8, bindings 8179";
+/// A page with fewer meaningful characters than this has no usable text, and is read with OCR.
+const MIN_CHARS: u32 = 25;
+/// The languages of the manual pages.
+const LANGUAGES: &str = "spa+eng";
+/// On the invented scans each of these is measured.
+const INVENTED_LANGUAGES: [&str; 3] = [LANGUAGES, "spa", "eng"];
+/// The longest side of a rendered page, so that a very large page cannot fill the memory.
+const MAX_SIDE: f32 = 6000.0;
+const INVENTED: &str = "invented";
+
+pub struct Config {
+    pub input: PathBuf,
+    pub data: PathBuf,
+    pub pdfium: PathBuf,
+    pub tesseract: PathBuf,
+    pub pages: u32,
+    pub dpi: u32,
+    pub invented_dpis: Vec<u32>,
+    pub ocr_timeout: Duration,
+    pub restart: bool,
+    pub bars: Bars,
+    pub stop_after: Option<u64>,
+}
+
+/// How a run ended when it did not finish.
+pub enum Stop {
+    Interrupted(String),
+    Failed(String),
+}
+
+pub fn sha256(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+fn file_hash(path: &Path, what: &str) -> Result<String, String> {
+    fs::read(path)
+        .map(|bytes| sha256(&bytes))
+        .map_err(|error| format!("reading {what} ({})", error.kind()))
+}
+
+pub fn bind(library: &Path) -> Result<Pdfium, &'static str> {
+    Pdfium::bind_to_library(library)
+        .map(Pdfium::new)
+        .map_err(|_| "pdfium.library")
+}
+
+/// A page as gray pixels.
+pub struct Image {
+    pub width: u32,
+    pub height: u32,
+    pub gray: Vec<u8>,
+    /// Rendered below the asked resolution because of its size.
+    pub capped: bool,
+}
+
+impl Image {
+    fn pgm(&self) -> Vec<u8> {
+        let mut out = format!("P5\n{} {}\n255\n", self.width, self.height).into_bytes();
+        out.extend_from_slice(&self.gray);
+        out
+    }
+}
+
+pub fn render(page: &PdfPage<'_>, dpi: u32) -> Result<Image, &'static str> {
+    let longest = page.width().value.max(page.height().value).max(1.0);
+    let wanted = dpi as f32 / 72.0;
+    let scale = wanted.min(MAX_SIDE / longest);
+    let pixels = |points: f32| ((points * scale).round() as i32).max(1);
+    let config = PdfRenderConfig::new()
+        .set_fixed_size(pixels(page.width().value), pixels(page.height().value));
+    let bitmap = page
+        .render_with_config(&config)
+        .map_err(|_| "pdfium.render")?;
+    let gray = bitmap
+        .as_rgba_bytes()
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|p| {
+            let luma = 299 * u32::from(p[0]) + 587 * u32::from(p[1]) + 114 * u32::from(p[2]);
+            (luma / 1000) as u8
+        })
+        .collect::<Vec<u8>>();
+    let (width, height) = (bitmap.width() as u32, bitmap.height() as u32);
+    if gray.len() != width as usize * height as usize {
+        return Err("pdfium.bitmap");
+    }
+    Ok(Image {
+        width,
+        height,
+        gray,
+        capped: scale < wanted,
+    })
+}
+
+/// How many images an object holds, itself or inside a form, and the area they cover.
+fn images(object: &PdfPageObject<'_>, depth: u32) -> (u32, f32) {
+    if object.object_type() == PdfPageObjectType::Image {
+        let area = object
+            .bounds()
+            .map_or(0.0, |b| b.width().value.abs() * b.height().value.abs());
+        return (1, area);
+    }
+    let Some(form) = object.as_x_object_form_object() else {
+        return (0, 0.0);
+    };
+    if depth == 0 {
+        return (0, 0.0);
+    }
+    (0..form.len())
+        .filter_map(|index| form.get(index).ok())
+        .map(|child| images(&child, depth - 1))
+        .fold((0, 0.0), |(n, a), (m, b)| (n + m, a + b))
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Ocr {
+    dpi: u32,
+    languages: String,
+    capped: bool,
+    words: u32,
+    mean_confidence: Option<f64>,
+    low_words: u32,
+    counts: TextCounts,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    accuracy: Option<Accuracy>,
+}
+
+/// What one unit of work saves.
+#[derive(Debug, Serialize, Deserialize)]
+struct Unit {
+    page: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    kind: Option<String>,
+    text: TextCounts,
+    images: u32,
+    /// The share of the page under images, which may overlap, at most 100.
+    image_percent: u32,
+    needs_ocr: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    text_accuracy: Option<Accuracy>,
+    ocr: Vec<Ocr>,
+}
+
+#[derive(Serialize)]
+struct Document<'a> {
+    sha256: &'a str,
+    pages_total: u32,
+    pages: Vec<Unit>,
+}
+
+#[derive(Serialize)]
+struct Results<'a> {
+    files_skipped: u32,
+    duplicates: u32,
+    documents: BTreeMap<&'a str, Document<'a>>,
+}
+
+struct Source {
+    name: String,
+    /// `None` for the invented PDF, which is held in memory.
+    path: Option<PathBuf>,
+    hash: String,
+    pages_total: u32,
+    sample: Vec<u32>,
+}
+
+struct Manuals {
+    /// By hash, so their order and names do not depend on their file names.
+    by_hash: BTreeMap<String, PathBuf>,
+    skipped: u32,
+    duplicates: u32,
+}
+
+fn manuals(folder: &Path) -> Result<Manuals, String> {
+    let failed = |error: io::Error| format!("listing the manuals ({})", error.kind());
+    let mut found = Manuals {
+        by_hash: BTreeMap::new(),
+        skipped: 0,
+        duplicates: 0,
+    };
+    for entry in fs::read_dir(folder).map_err(failed)? {
+        let path = entry.map_err(failed)?.path();
+        let is_pdf = path
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("pdf"));
+        if !path.is_file() || !is_pdf {
+            found.skipped += 1;
+            continue;
+        }
+        let hash = file_hash(&path, "a manual")?;
+        if found.by_hash.insert(hash, path).is_some() {
+            found.duplicates += 1;
+        }
+    }
+    Ok(found)
+}
+
+struct Spike<'a> {
+    config: &'a Config,
+    pdfium: &'a Pdfium,
+    tesseract: Tesseract,
+    invented: Invented,
+}
+
+impl Spike<'_> {
+    async fn identity(&self, sources: &[Source]) -> Result<Identity, String> {
+        let config = self.config;
+        let pairs = |pairs: Vec<(&str, String)>| {
+            pairs
+                .into_iter()
+                .map(|(name, value)| (name.to_owned(), value))
+                .collect::<BTreeMap<_, _>>()
+        };
+        let library = &config.pdfium;
+        let tag = fs::read_to_string(library.with_file_name(".tag")).unwrap_or_default();
+        let version = self
+            .tesseract
+            .version()
+            .await
+            .map_err(|code| format!("asking Tesseract for its version ({code})"))?;
+        let data = self.tesseract.exe().with_file_name("tessdata");
+        let dpis: Vec<String> = config.invented_dpis.iter().map(u32::to_string).collect();
+        Ok(Identity {
+            inputs: sources
+                .iter()
+                .map(|source| (source.name.clone(), source.hash.clone()))
+                .collect(),
+            versions: pairs(vec![
+                ("pipeline", PIPELINE.to_owned()),
+                ("pdfium-render", PDFIUM_RENDER.to_owned()),
+                ("pdfium", tag.trim().to_owned()),
+                ("pdfium.dll", file_hash(library, "pdfium.dll")?),
+                ("tesseract", version),
+                (
+                    "tesseract.exe",
+                    file_hash(self.tesseract.exe(), "tesseract.exe")?,
+                ),
+                (
+                    "spa.traineddata",
+                    file_hash(&data.join("spa.traineddata"), "spa.traineddata")?,
+                ),
+                (
+                    "eng.traineddata",
+                    file_hash(&data.join("eng.traineddata"), "eng.traineddata")?,
+                ),
+            ]),
+            settings: pairs(vec![
+                ("pages", config.pages.to_string()),
+                ("dpi", config.dpi.to_string()),
+                ("invented-dpis", dpis.join(",")),
+                ("languages", LANGUAGES.to_owned()),
+                ("invented-languages", INVENTED_LANGUAGES.join(",")),
+                ("page-segmentation", PAGE_SEGMENTATION.to_owned()),
+                ("threads", THREADS.to_owned()),
+                ("min-chars", MIN_CHARS.to_string()),
+                ("low-confidence", LOW_CONFIDENCE.to_string()),
+                ("ocr-timeout-s", config.ocr_timeout.as_secs().to_string()),
+            ]),
+        })
+    }
+
+    fn sources(&self, found: &Manuals) -> Result<Vec<Source>, String> {
+        let all = self.invented.pages.len() as u32;
+        let mut sources = vec![Source {
+            name: INVENTED.to_owned(),
+            path: None,
+            hash: sha256(&self.invented.pdf),
+            pages_total: all,
+            sample: (0..all).collect(),
+        }];
+        for (number, (hash, path)) in found.by_hash.iter().enumerate() {
+            let name = format!("M{:02}", number + 1);
+            let bytes = fs::read(path)
+                .map_err(|error| format!("opening {name} (file: {})", error.kind()))?;
+            let document = self
+                .pdfium
+                .load_pdf_from_byte_slice(&bytes, None)
+                .map_err(|_| format!("opening {name} (pdfium.open)"))?;
+            let pages_total = document.pages().len().max(0) as u32;
+            sources.push(Source {
+                name,
+                path: Some(path.clone()),
+                hash: hash.clone(),
+                pages_total,
+                sample: sample_pages(pages_total, self.config.pages),
+            });
+        }
+        Ok(sources)
+    }
+
+    /// The work of one page, and how long its parts took. `Err` holds the code of the failure.
+    async fn unit(
+        &self,
+        page: &PdfPage<'_>,
+        number: u32,
+        invented: Option<&invented::Page>,
+        interrupt: &Interrupt,
+    ) -> Result<Option<(Unit, BTreeMap<String, u64>)>, &'static str> {
+        let millis =
+            |since: Instant| u64::try_from(since.elapsed().as_millis()).unwrap_or(u64::MAX);
+        let mut timings = BTreeMap::new();
+        let started = Instant::now();
+        let text = page.text().map_err(|_| "pdfium.text")?.all();
+        timings.insert("text".to_owned(), millis(started));
+        let counts = count_text(&text);
+        let objects = page.objects();
+        let (image_count, area) = (0..objects.len())
+            .filter_map(|index| objects.get(index).ok())
+            .map(|object| images(&object, 4))
+            .fold((0, 0.0), |(n, a), (m, b)| (n + m, a + b));
+        let page_area = (page.width().value * page.height().value).max(1.0);
+        let needs_ocr = counts.chars - counts.unmapped < MIN_CHARS;
+        let reference = invented.and_then(|page| page.reference.as_deref());
+        let text_accuracy = reference
+            .filter(|_| !needs_ocr)
+            .map(|reference| accuracy(reference, &text));
+        let mut ocr = Vec::new();
+        let dpis = match invented {
+            Some(_) => self.config.invented_dpis.clone(),
+            None => vec![self.config.dpi],
+        };
+        let languages: &[&str] = match invented {
+            Some(_) => &INVENTED_LANGUAGES,
+            None => &[LANGUAGES],
+        };
+        for dpi in dpis.into_iter().filter(|_| needs_ocr) {
+            let started = Instant::now();
+            let image = render(page, dpi)?;
+            let input = image.pgm();
+            let render_ms = millis(started);
+            timings.insert(format!("render_{dpi}"), render_ms);
+            for &languages in languages {
+                let started = Instant::now();
+                let read = tokio::select! {
+                    read = self.tesseract.read(&input, dpi, languages) => read,
+                    () = interrupt.wait() => return Ok(None),
+                }?;
+                timings.insert(format!("ocr_{dpi}_{languages}"), millis(started));
+                ocr.push(Ocr {
+                    dpi,
+                    languages: languages.to_owned(),
+                    capped: image.capped,
+                    words: read.words,
+                    mean_confidence: read.mean_confidence,
+                    low_words: read.low_words,
+                    counts: count_text(&read.text),
+                    accuracy: reference.map(|reference| accuracy(reference, &read.text)),
+                });
+            }
+        }
+        let unit = Unit {
+            page: number + 1,
+            kind: invented.map(|page| page.kind.to_owned()),
+            text: counts,
+            images: image_count,
+            image_percent: (100.0 * area / page_area).round().min(100.0) as u32,
+            needs_ocr,
+            text_accuracy,
+            ocr,
+        };
+        Ok(Some((unit, timings)))
+    }
+
+    /// Runs every unit that is not finished yet. `Err` is the step it stopped at.
+    async fn units(
+        &self,
+        run: &mut Run,
+        sources: &[Source],
+        progress: &Progress,
+        interrupt: &Interrupt,
+    ) -> Result<(), Stop> {
+        let folder = run.folder().join("units");
+        let mut finished_here = 0;
+        for source in sources {
+            let pending: Vec<u32> = source
+                .sample
+                .iter()
+                .copied()
+                .filter(|page| !run.is_done(&unit_id(&source.name, *page)))
+                .collect();
+            if pending.is_empty() {
+                continue;
+            }
+            let name = &source.name;
+            let failed = |step: String| Stop::Failed(step);
+            let bytes = match &source.path {
+                None => self.invented.pdf.clone(),
+                Some(path) => fs::read(path)
+                    .map_err(|e| failed(format!("opening {name} (file: {})", e.kind())))?,
+            };
+            if sha256(&bytes) != source.hash {
+                return Err(failed(format!(
+                    "opening {name} (it changed during the run)"
+                )));
+            }
+            let document = self
+                .pdfium
+                .load_pdf_from_byte_slice(&bytes, None)
+                .map_err(|_| failed(format!("opening {name} (pdfium.open)")))?;
+            for number in pending {
+                let id = unit_id(name, number);
+                let step = format!("reading {name} page {}", number + 1);
+                if interrupt.is_set() {
+                    return Err(Stop::Interrupted(step));
+                }
+                progress.begin(&format!("{name} page {}", number + 1));
+                let saving = |e: io::Error| failed(format!("{step} (saving: {})", e.kind()));
+                run.start(&id).map_err(saving)?;
+                let page = document
+                    .pages()
+                    .get(number as i32)
+                    .map_err(|_| failed(format!("{step} (pdfium.page)")))?;
+                let invented = source
+                    .path
+                    .is_none()
+                    .then(|| &self.invented.pages[number as usize]);
+                let done = self.unit(&page, number, invented, interrupt).await;
+                let (unit, timings) = match done {
+                    Ok(Some(done)) => done,
+                    Ok(None) => return Err(Stop::Interrupted(step)),
+                    // Ctrl+C reaches Tesseract too, which then fails.
+                    Err(_) if interrupt.is_set() => return Err(Stop::Interrupted(step)),
+                    Err(code) => return Err(failed(format!("{step} ({code})"))),
+                };
+                let bytes = serde_json::to_vec_pretty(&unit)
+                    .map_err(|_| failed(format!("{step} (encoding)")))?;
+                write_atomic(&folder.join(format!("{id}.json")), &bytes).map_err(saving)?;
+                run.finish(&id, timings).map_err(saving)?;
+                progress.advance();
+                finished_here += 1;
+                if self.config.stop_after == Some(finished_here) {
+                    interrupt.trigger();
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+fn unit_id(name: &str, page: u32) -> String {
+    format!("{name}-p{:03}", page + 1)
+}
+
+/// Gathers the units into `results.json`, which holds counts and confidence only.
+fn results(folder: &Path, sources: &[Source], found: &Manuals) -> Result<String, String> {
+    let mut documents = BTreeMap::new();
+    for source in sources {
+        let mut pages = Vec::new();
+        for page in &source.sample {
+            let id = unit_id(&source.name, *page);
+            let bytes = fs::read(folder.join("units").join(format!("{id}.json")))
+                .map_err(|e| format!("gathering {id} ({})", e.kind()))?;
+            let unit: Unit = serde_json::from_slice(&bytes)
+                .map_err(|_| format!("gathering {id} (unreadable)"))?;
+            pages.push(unit);
+        }
+        documents.insert(
+            source.name.as_str(),
+            Document {
+                sha256: &source.hash,
+                pages_total: source.pages_total,
+                pages,
+            },
+        );
+    }
+    let summary = summary(&documents);
+    let results = Results {
+        files_skipped: found.skipped,
+        duplicates: found.duplicates,
+        documents,
+    };
+    let bytes =
+        serde_json::to_vec_pretty(&results).map_err(|_| "encoding the results".to_owned())?;
+    write_atomic(&folder.join("results.json"), &bytes)
+        .map_err(|e| format!("saving the results ({})", e.kind()))?;
+    Ok(format!(
+        "{summary}files skipped (not a PDF file): {}; duplicates: {}",
+        found.skipped, found.duplicates
+    ))
+}
+
+fn summary(documents: &BTreeMap<&str, Document<'_>>) -> String {
+    let mut text = String::new();
+    for (name, document) in documents {
+        let pages = &document.pages;
+        let confidences: Vec<f64> = pages
+            .iter()
+            .filter(|page| page.needs_ocr)
+            .filter_map(|page| {
+                let dpi = page.ocr.last()?.dpi;
+                page.ocr.iter().find(|ocr| ocr.dpi == dpi)?.mean_confidence
+            })
+            .collect();
+        let mean = if confidences.is_empty() {
+            "-".to_owned()
+        } else {
+            round2(confidences.iter().sum::<f64>() / confidences.len() as f64).to_string()
+        };
+        text += &format!(
+            "{name}: {} of {} pages, {} without text, mean confidence of those {mean}\n",
+            pages.len(),
+            document.pages_total,
+            pages.iter().filter(|page| page.needs_ocr).count(),
+        );
+    }
+    text
+}
+
+/// Seconds per page of each part, over every finished unit of the run.
+fn timing_summary(run: &Run) -> String {
+    let mut parts: BTreeMap<&str, (u64, u64, u64)> = BTreeMap::new();
+    for timings in run.timings().values() {
+        for (part, ms) in timings {
+            let (count, sum, max) = parts.entry(part).or_default();
+            *count += 1;
+            *sum += ms;
+            *max = (*max).max(*ms);
+        }
+    }
+    parts
+        .into_iter()
+        .map(|(part, (count, sum, max))| {
+            format!(
+                "time {part}: {count} pages, {:.1} s in all, {:.0} ms each, {max} ms at most\n",
+                sum as f64 / 1000.0,
+                sum as f64 / count as f64
+            )
+        })
+        .collect()
+}
+
+/// Runs the spike, or continues it. Returns what to print at the end.
+pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop> {
+    let started = Instant::now();
+    let failed = Stop::Failed;
+    // Before the run is opened there is no saved state to record the step in.
+    let early =
+        |step: String| Stop::Failed(format!("{step}; run the same command again to resume"));
+    let pdfium = bind(&config.pdfium).map_err(|code| early(format!("loading PDFium ({code})")))?;
+    let invented = invented::generate(&pdfium)
+        .map_err(|code| early(format!("making the invented PDF ({code})")))?;
+    let spike = Spike {
+        config,
+        pdfium: &pdfium,
+        tesseract: Tesseract::new(config.tesseract.clone(), config.ocr_timeout),
+        invented,
+    };
+    let found = manuals(&config.input).map_err(early)?;
+    let sources = spike.sources(&found).map_err(early)?;
+    let identity = spike.identity(&sources).await.map_err(early)?;
+    let versions = identity
+        .versions
+        .iter()
+        .chain(&identity.inputs)
+        .map(|(name, value)| format!("{name}: {value}\n"))
+        .collect::<String>();
+    let mut run = Run::open(&config.data, identity, config.restart)
+        .map_err(|error| failed(format!("opening the saved progress: {error}")))?;
+    let distinct: BTreeSet<String> = sources
+        .iter()
+        .flat_map(|s| s.sample.iter().map(|page| unit_id(&s.name, *page)))
+        .collect();
+    let folder = run.folder().to_owned();
+    let prepare = || -> io::Result<()> {
+        fs::create_dir_all(folder.join("units"))?;
+        write_atomic(&folder.join("invented.pdf"), &spike.invented.pdf)
+    };
+    prepare().map_err(|e| failed(run.stop(&format!("preparing the run folder ({})", e.kind()))))?;
+    run.set_total(distinct.len() as u64)
+        .map_err(|e| failed(run.stop(&format!("saving the state ({})", e.kind()))))?;
+    let progress = Progress::stderr(config.bars, Some(distinct.len() as u64), run.done_count());
+    let worked = spike.units(&mut run, &sources, &progress, interrupt).await;
+    progress.finish();
+    worked.map_err(|stop| match stop {
+        Stop::Interrupted(step) => Stop::Interrupted(run.stop(&step)),
+        Stop::Failed(step) => Stop::Failed(run.stop(&step)),
+    })?;
+    let summary = results(&folder, &sources, &found).map_err(|step| failed(run.stop(&step)))?;
+    run.complete()
+        .map_err(|e| failed(run.stop(&format!("saving the state ({})", e.kind()))))?;
+    Ok(format!(
+        "{versions}{summary}\n{}this run took {:.1} s",
+        timing_summary(&run),
+        started.elapsed().as_secs_f64()
+    ))
+}

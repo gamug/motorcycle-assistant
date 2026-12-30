@@ -69,7 +69,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-025 — Spike PDF text and OCR
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-008
 - **Depends on:** TASK-021
 - **Acceptance criteria:** AC-FR020-01

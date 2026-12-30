@@ -128,8 +128,28 @@ The root `Cargo.toml` is a workspace; shared dependency versions are in its `[wo
 | `crates/ecta-storage-sqlite` | The SQLite adapter of the storage traits and its migrations |
 | `crates/ecta-resilience` | Time limit, retries and circuit breaker of the calls outside the program |
 | `crates/ecta-testkit` | In-memory implementations and contract tests; only a dev-dependency |
+| `crates/ecta-progress` | Progress, saved state and atomic writes of long processes |
+| `crates/spikes` | Library spikes: a workspace of its own, not built by CI, nothing in it ships |
 | `app/` | Svelte and TypeScript frontend, built with Vite; tests beside the components |
 | `app/src-tauri` | `ecta-app`, the Tauri crate of the desktop app |
+
+## Spikes
+
+The reports are in `docs/spikes/`. The spikes need PDFium and Tesseract, and their tests run only by hand:
+
+```bash
+cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr
+cargo audit --file crates/spikes/Cargo.lock
+```
+
+The PDF and OCR spike reads the manuals in `input/` and saves counts in `data/spike-pdf-ocr/`, both Git-ignored. It is a long process (about 8 minutes):
+
+```bash
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr            # run or resume
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr -- status  # what is done and left
+```
+
+`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder. It takes the path of Tesseract from the `TESSERACT_PATH` environment variable or `--tesseract`, not from `.env`.
 
 ## Settings
 

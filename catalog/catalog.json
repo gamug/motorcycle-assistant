@@ -1,0 +1,8249 @@
+{
+  "schema": 1,
+  "version": 1,
+  "entries": [
+    {
+      "id": "akt-115-komfort",
+      "brand": "AKT",
+      "model": "115 Komfort",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "115 komfort"
+        }
+      ]
+    },
+    {
+      "id": "akt-ak-125-sc-dynamic",
+      "brand": "AKT",
+      "model": "AK 125 SC Dynamic",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak 125 sc dynamic"
+        }
+      ]
+    },
+    {
+      "id": "akt-ak110-special-s",
+      "brand": "AKT",
+      "model": "AK110 Special S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak110 special s"
+        }
+      ]
+    },
+    {
+      "id": "akt-ak200sm",
+      "brand": "AKT",
+      "model": "AK200SM",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak200sm"
+        }
+      ]
+    },
+    {
+      "id": "akt-ak235r",
+      "brand": "AKT",
+      "model": "AK235R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak235r"
+        }
+      ]
+    },
+    {
+      "id": "akt-cr5-200",
+      "brand": "AKT",
+      "model": "CR5 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "cr5 200"
+        }
+      ]
+    },
+    {
+      "id": "akt-dynamic-125",
+      "brand": "AKT",
+      "model": "Dynamic 125",
+      "aliases": [
+        "AK125 Dynamic"
+      ],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak125 dynamic"
+        },
+        {
+          "brand": "akt",
+          "model": "dynamic 125"
+        },
+        {
+          "brand": "akt",
+          "model": "dynamics ak125"
+        }
+      ]
+    },
+    {
+      "id": "akt-endeavour",
+      "brand": "AKT",
+      "model": "Endeavour",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "endervour"
+        }
+      ]
+    },
+    {
+      "id": "akt-evo-ne-125",
+      "brand": "AKT",
+      "model": "Evo NE 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "evo ne 125 - 150"
+        },
+        {
+          "brand": "akt",
+          "model": "new evo 125-150"
+        }
+      ]
+    },
+    {
+      "id": "akt-evo-ne-150",
+      "brand": "AKT",
+      "model": "Evo NE 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "evo ne 125 - 150"
+        },
+        {
+          "brand": "akt",
+          "model": "new evo 125-150"
+        }
+      ]
+    },
+    {
+      "id": "akt-evo-r3-125",
+      "brand": "AKT",
+      "model": "Evo R3 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "evo r3"
+        },
+        {
+          "brand": "akt",
+          "model": "evo r3 125-150"
+        }
+      ]
+    },
+    {
+      "id": "akt-evo-r3-150",
+      "brand": "AKT",
+      "model": "Evo R3 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "evo r3"
+        },
+        {
+          "brand": "akt",
+          "model": "evo r3 125-150"
+        }
+      ]
+    },
+    {
+      "id": "akt-flex-125",
+      "brand": "AKT",
+      "model": "Flex 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "flex 125"
+        }
+      ]
+    },
+    {
+      "id": "akt-flex-cyclone",
+      "brand": "AKT",
+      "model": "Flex Cyclone",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "flex cyclone"
+        }
+      ]
+    },
+    {
+      "id": "akt-jet-4",
+      "brand": "AKT",
+      "model": "Jet 4",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "jet 4"
+        }
+      ]
+    },
+    {
+      "id": "akt-jet-5-r",
+      "brand": "AKT",
+      "model": "Jet 5 R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "jet 5 r"
+        }
+      ]
+    },
+    {
+      "id": "akt-maverick",
+      "brand": "AKT",
+      "model": "Maverick",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "maverick"
+        }
+      ]
+    },
+    {
+      "id": "akt-rtx-150",
+      "brand": "AKT",
+      "model": "RTX 150",
+      "aliases": [
+        "AK150RTX"
+      ],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ak150rtx"
+        },
+        {
+          "brand": "akt",
+          "model": "rtx 150"
+        }
+      ]
+    },
+    {
+      "id": "akt-tt-250-adventour",
+      "brand": "AKT",
+      "model": "TT 250 Adventour",
+      "aliases": [
+        "TT Adventour 250"
+      ],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "tt 250 adventour"
+        },
+        {
+          "brand": "akt",
+          "model": "tt adventour 250"
+        }
+      ]
+    },
+    {
+      "id": "akt-tt250-adventour-carburada",
+      "brand": "AKT",
+      "model": "TT250 Adventour Carburada",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "tt250 adventour carburada"
+        }
+      ]
+    },
+    {
+      "id": "akt-tt250-adventour-fi",
+      "brand": "AKT",
+      "model": "TT250 Adventour FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "tt250 adventour fi"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttr-125",
+      "brand": "AKT",
+      "model": "TTR 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr 125 - 150"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttr-150",
+      "brand": "AKT",
+      "model": "TTR 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr 125 - 150"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttr-180",
+      "brand": "AKT",
+      "model": "TTR 180",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr - ttx 180 - 200"
+        },
+        {
+          "brand": "akt",
+          "model": "ttr 180"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttr-200",
+      "brand": "AKT",
+      "model": "TTR 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr - ttx 180 - 200"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttx-180",
+      "brand": "AKT",
+      "model": "TTX 180",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr - ttx 180 - 200"
+        }
+      ]
+    },
+    {
+      "id": "akt-ttx-200",
+      "brand": "AKT",
+      "model": "TTX 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "ttr - ttx 180 - 200"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-mxv450",
+      "brand": "Aprilia",
+      "model": "MXV450",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "mxv450"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-pegaso-650",
+      "brand": "Aprilia",
+      "model": "Pegaso 650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "pegaso 650"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-rxv-450",
+      "brand": "Aprilia",
+      "model": "RXV 450",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "svx rvx 450-550"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-rxv-550",
+      "brand": "Aprilia",
+      "model": "RXV 550",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "svx rvx 450-550"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-sxv-450",
+      "brand": "Aprilia",
+      "model": "SXV 450",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "svx rvx 450-550"
+        }
+      ]
+    },
+    {
+      "id": "aprilia-sxv-550",
+      "brand": "Aprilia",
+      "model": "SXV 550",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "aprilia",
+          "model": "svx rvx 450-550"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-avenger-220",
+      "brand": "Bajaj",
+      "model": "Avenger 220",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "avenger 220"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-100-k-tec",
+      "brand": "Bajaj",
+      "model": "Boxer 100 K-TEC",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "boxer 100 k-tec"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-bm100",
+      "brand": "Bajaj",
+      "model": "Boxer BM100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "baja boxer bm100"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-bm150",
+      "brand": "Bajaj",
+      "model": "Boxer BM150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "boxer bm150"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-ct100",
+      "brand": "Bajaj",
+      "model": "Boxer CT100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "baja boxer ct100"
+        },
+        {
+          "brand": "bajaj",
+          "model": "boxer ct 100"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-ct100b",
+      "brand": "Bajaj",
+      "model": "Boxer CT100B",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "boxer ct100b"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-ks-es-titanium",
+      "brand": "Bajaj",
+      "model": "Boxer (KS - ES - Titanium)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "boxer (ks - es - titanium)"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-boxer-s",
+      "brand": "Bajaj",
+      "model": "Boxer S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "boxer s"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-caliber-115",
+      "brand": "Bajaj",
+      "model": "Caliber 115",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "caliber 115"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-100",
+      "brand": "Bajaj",
+      "model": "Discover 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 100"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-110",
+      "brand": "Bajaj",
+      "model": "Discover 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 110"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-125",
+      "brand": "Bajaj",
+      "model": "Discover 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 125"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-125-ug",
+      "brand": "Bajaj",
+      "model": "Discover 125 UG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 125 ug"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-125st",
+      "brand": "Bajaj",
+      "model": "Discover 125ST",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 125 st"
+        },
+        {
+          "brand": "bajaj",
+          "model": "discover 125st"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-125st-r",
+      "brand": "Bajaj",
+      "model": "Discover 125ST-R",
+      "aliases": [
+        "Discover STR 125"
+      ],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 125st-r"
+        },
+        {
+          "brand": "bajaj",
+          "model": "discover str 125"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-135",
+      "brand": "Bajaj",
+      "model": "Discover 135",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 135"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-discover-150s",
+      "brand": "Bajaj",
+      "model": "Discover 150S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "discover 150s"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-dominar-250",
+      "brand": "Bajaj",
+      "model": "Dominar 250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 250"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-dominar-400",
+      "brand": "Bajaj",
+      "model": "Dominar 400",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 400"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-dominar-400-ud-all-new",
+      "brand": "Bajaj",
+      "model": "Dominar 400 UD All New",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 400 ud all new"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-dominar-400-ug",
+      "brand": "Bajaj",
+      "model": "Dominar 400 UG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 400 ug"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-dominar-400-ug-all-new",
+      "brand": "Bajaj",
+      "model": "Dominar 400 UG All New",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "dominar 400 ug all new"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-platina-100",
+      "brand": "Bajaj",
+      "model": "Platina 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "platina 100 1"
+        },
+        {
+          "brand": "bajaj",
+          "model": "platina 100 2"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-platino-125",
+      "brand": "Bajaj",
+      "model": "Platino 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "platino 125"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-platino-125-drl",
+      "brand": "Bajaj",
+      "model": "Platino 125 DRL",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "platino 125 drl"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-platino-125ug",
+      "brand": "Bajaj",
+      "model": "Platino 125UG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "platino 125ug"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-125",
+      "brand": "Bajaj",
+      "model": "Pulsar 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 125"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-135ls",
+      "brand": "Bajaj",
+      "model": "Pulsar 135LS",
+      "aliases": [
+        "Pulsar 135"
+      ],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 135"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar 135ls"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-150",
+      "brand": "Bajaj",
+      "model": "Pulsar 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150 - 180"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-150-neon",
+      "brand": "Bajaj",
+      "model": "Pulsar 150 Neon",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150 neon"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-160",
+      "brand": "Bajaj",
+      "model": "Pulsar 160",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 160"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-180",
+      "brand": "Bajaj",
+      "model": "Pulsar 180",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150 - 180"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar 180"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-180-gt",
+      "brand": "Bajaj",
+      "model": "Pulsar 180 GT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 180 gt"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-180ug",
+      "brand": "Bajaj",
+      "model": "Pulsar 180UG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 180ug"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-200",
+      "brand": "Bajaj",
+      "model": "Pulsar 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 200"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-200-ug",
+      "brand": "Bajaj",
+      "model": "Pulsar 200 UG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 200 ug"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-220",
+      "brand": "Bajaj",
+      "model": "Pulsar 220",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 220"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-as150",
+      "brand": "Bajaj",
+      "model": "Pulsar AS150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150 ns-as"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar as150"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns150 - as150"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-as200",
+      "brand": "Bajaj",
+      "model": "Pulsar AS200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar as200 ns 200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar as200 ns200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns200 - as200"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns125",
+      "brand": "Bajaj",
+      "model": "Pulsar NS125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns125"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns150",
+      "brand": "Bajaj",
+      "model": "Pulsar NS150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar 150 ns-as"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns150"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns150 - as150"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns160",
+      "brand": "Bajaj",
+      "model": "Pulsar NS160",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns 160"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns160"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns160-fi",
+      "brand": "Bajaj",
+      "model": "Pulsar NS160 FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns160 fi"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns200",
+      "brand": "Bajaj",
+      "model": "Pulsar NS200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar as200 ns 200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar as200 ns200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns200 - as200"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-ns200-fi",
+      "brand": "Bajaj",
+      "model": "Pulsar NS200 FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar ns200 fi"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-rs200",
+      "brand": "Bajaj",
+      "model": "Pulsar RS200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "puilsar rs200"
+        },
+        {
+          "brand": "bajaj",
+          "model": "pulsar rs200"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-pulsar-rs200-fi",
+      "brand": "Bajaj",
+      "model": "Pulsar RS200 FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "pulsar rs200 fi"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-qute-re60",
+      "brand": "Bajaj",
+      "model": "Qute RE60",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "qute re60"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-re",
+      "brand": "Bajaj",
+      "model": "RE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "re"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-re4-175",
+      "brand": "Bajaj",
+      "model": "RE4 175",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "re4 175"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-re4s-torito",
+      "brand": "Bajaj",
+      "model": "RE4S Torito",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "re4s torito"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-v12",
+      "brand": "Bajaj",
+      "model": "V12",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "v12"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-v15",
+      "brand": "Bajaj",
+      "model": "V15",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "v15"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-xcd125",
+      "brand": "Bajaj",
+      "model": "XCD125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bajaj",
+          "model": "xcd125"
+        }
+      ]
+    },
+    {
+      "id": "benelli-180s",
+      "brand": "Benelli",
+      "model": "180S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "benelli",
+          "model": "180s"
+        }
+      ]
+    },
+    {
+      "id": "benelli-251s",
+      "brand": "Benelli",
+      "model": "251S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "benelli",
+          "model": "tnt 25 - 251s"
+        }
+      ]
+    },
+    {
+      "id": "benelli-tnt-135",
+      "brand": "Benelli",
+      "model": "TNT 135",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "benelli",
+          "model": "tnt 135"
+        }
+      ]
+    },
+    {
+      "id": "benelli-tnt-25",
+      "brand": "Benelli",
+      "model": "TNT 25",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "benelli",
+          "model": "tnt 25"
+        },
+        {
+          "brand": "benelli",
+          "model": "tnt 25 - 251s"
+        }
+      ]
+    },
+    {
+      "id": "bmw-f650gs",
+      "brand": "BMW",
+      "model": "F650GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "f650 (gs-gs dakar)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-f650gs-dakar",
+      "brand": "BMW",
+      "model": "F650GS Dakar",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "f650 (gs-gs dakar)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-f700gs",
+      "brand": "BMW",
+      "model": "F700GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "-f700gs"
+        }
+      ]
+    },
+    {
+      "id": "bmw-f800gs",
+      "brand": "BMW",
+      "model": "F800GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "-f800gs"
+        },
+        {
+          "brand": "bmw",
+          "model": "f800gs"
+        }
+      ]
+    },
+    {
+      "id": "bmw-g310-gs",
+      "brand": "BMW",
+      "model": "G310 GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "g310 gs"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r1100gs",
+      "brand": "BMW",
+      "model": "R1100GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r1100r",
+      "brand": "BMW",
+      "model": "R1100R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r1100rs",
+      "brand": "BMW",
+      "model": "R1100RS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r1100rt",
+      "brand": "BMW",
+      "model": "R1100RT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r850gs",
+      "brand": "BMW",
+      "model": "R850GS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r850r",
+      "brand": "BMW",
+      "model": "R850R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "bmw-r850rt",
+      "brand": "BMW",
+      "model": "R850RT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "bmw",
+          "model": "r850 - r1100(rt-rs-gs-r)"
+        }
+      ]
+    },
+    {
+      "id": "can-am-spyder-rs",
+      "brand": "Can-Am",
+      "model": "Spyder RS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "can-am",
+          "model": "canam spydr rs"
+        }
+      ]
+    },
+    {
+      "id": "can-am-spyder-rt",
+      "brand": "Can-Am",
+      "model": "Spyder RT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "can-am",
+          "model": "canam spydr rt"
+        }
+      ]
+    },
+    {
+      "id": "can-am-spyder-st",
+      "brand": "Can-Am",
+      "model": "Spyder ST",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "can-am",
+          "model": "canam spydr st"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-cforce-450-cf400au-l",
+      "brand": "CFMoto",
+      "model": "Cforce 450 CF400AU-L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cforce 450 cf400au-l"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-cforce-550-cf500au-6l",
+      "brand": "CFMoto",
+      "model": "Cforce 550 CF500AU-6L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cforce 550 cf500au-6l"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-cforce-800-cf800-2",
+      "brand": "CFMoto",
+      "model": "Cforce 800 CF800-2",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cforce 800 cf800-2"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-mt-650-cf650-3",
+      "brand": "CFMoto",
+      "model": "MT 650 CF650-3",
+      "aliases": [
+        "CF650-3"
+      ],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cf650-3"
+        },
+        {
+          "brand": "cfmoto",
+          "model": "mt 650 cf650-3"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-nk-250-cf250-a",
+      "brand": "CFMoto",
+      "model": "NK 250 CF250-A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "nk 250 cf250-a"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-nk-400-cf400-a",
+      "brand": "CFMoto",
+      "model": "NK 400 CF400-A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cf400-acf650-7b"
+        },
+        {
+          "brand": "cfmoto",
+          "model": "nk 400 cf400-a"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-nk650",
+      "brand": "CFMoto",
+      "model": "NK650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "nk650"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-nk650-cf650-7b",
+      "brand": "CFMoto",
+      "model": "NK650 CF650-7B",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "cf400-acf650-7b"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-uforce-550-cf500uu",
+      "brand": "CFMoto",
+      "model": "Uforce 550 CF500UU",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "uforce 550 cf500uu"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-uforce-800-cf800uu-a",
+      "brand": "CFMoto",
+      "model": "Uforce 800 CF800UU-A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "uforce 800 cf800uu-a"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-zforce-1000",
+      "brand": "CFMoto",
+      "model": "ZForce 1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "zforce 1"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-zforce-550-cf500us",
+      "brand": "CFMoto",
+      "model": "Zforce 550 CF500US",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "zforce 550 cf500us"
+        }
+      ]
+    },
+    {
+      "id": "cfmoto-zforce-800-cf800us-a",
+      "brand": "CFMoto",
+      "model": "Zforce 800 CF800US-A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "cfmoto",
+          "model": "zforce 800 cf800us-a"
+        }
+      ]
+    },
+    {
+      "id": "ducati-748r",
+      "brand": "Ducati",
+      "model": "748R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ducati",
+          "model": "748r"
+        }
+      ]
+    },
+    {
+      "id": "ducati-monster-1000",
+      "brand": "Ducati",
+      "model": "Monster 1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ducati",
+          "model": "monster 1000"
+        }
+      ]
+    },
+    {
+      "id": "ducati-monster-821",
+      "brand": "Ducati",
+      "model": "Monster 821",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ducati",
+          "model": "monster 821"
+        }
+      ]
+    },
+    {
+      "id": "harley-davidson-duo-glide",
+      "brand": "Harley-Davidson",
+      "model": "Duo Glide",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "harley davidson",
+          "model": "sporter (59-85 v-twins 86-87) glides &electra glides (59-84) evolution v-twins (84-86)"
+        }
+      ]
+    },
+    {
+      "id": "harley-davidson-electra-glide",
+      "brand": "Harley-Davidson",
+      "model": "Electra Glide",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "harley davidson",
+          "model": "sporter (59-85 v-twins 86-87) glides &electra glides (59-84) evolution v-twins (84-86)"
+        }
+      ]
+    },
+    {
+      "id": "harley-davidson-evolution-big-twin",
+      "brand": "Harley-Davidson",
+      "model": "Evolution Big Twin",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "harley davidson",
+          "model": "sporter (59-85 v-twins 86-87) glides &electra glides (59-84) evolution v-twins (84-86)"
+        }
+      ]
+    },
+    {
+      "id": "harley-davidson-sportster",
+      "brand": "Harley-Davidson",
+      "model": "Sportster",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "harley davidson",
+          "model": "sporter (59-85 v-twins 86-87) glides &electra glides (59-84) evolution v-twins (84-86)"
+        }
+      ]
+    },
+    {
+      "id": "hero-cd100",
+      "brand": "Hero",
+      "model": "CD100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "honda cd100"
+        }
+      ]
+    },
+    {
+      "id": "hero-dash",
+      "brand": "Hero",
+      "model": "Dash",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "dash"
+        }
+      ]
+    },
+    {
+      "id": "hero-eco-deluxe",
+      "brand": "Hero",
+      "model": "ECO Deluxe",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "eco deluxe"
+        }
+      ]
+    },
+    {
+      "id": "hero-glamour",
+      "brand": "Hero",
+      "model": "Glamour",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "glamour"
+        }
+      ]
+    },
+    {
+      "id": "hero-hf-deluxe",
+      "brand": "Hero",
+      "model": "HF Deluxe",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "hf deluxe"
+        }
+      ]
+    },
+    {
+      "id": "hero-hunk-150",
+      "brand": "Hero",
+      "model": "Hunk 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "hunk 150"
+        }
+      ]
+    },
+    {
+      "id": "hero-hunk-160r",
+      "brand": "Hero",
+      "model": "Hunk 160R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "hunk 160r"
+        }
+      ]
+    },
+    {
+      "id": "hero-hunk160r-fi",
+      "brand": "Hero",
+      "model": "Hunk160R FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "hunk160r fi"
+        }
+      ]
+    },
+    {
+      "id": "hero-karizma-zmr",
+      "brand": "Hero",
+      "model": "Karizma ZMR",
+      "aliases": [
+        "Karizma ZMR 225"
+      ],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "karizma zmr"
+        },
+        {
+          "brand": "hero",
+          "model": "karizma zmr 225"
+        }
+      ]
+    },
+    {
+      "id": "hero-passion-pro",
+      "brand": "Hero",
+      "model": "Passion Pro",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "pasion pro"
+        }
+      ]
+    },
+    {
+      "id": "hero-thriller-sport-150",
+      "brand": "Hero",
+      "model": "Thriller Sport 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "thriller sport 150"
+        }
+      ]
+    },
+    {
+      "id": "hero-xpulse-200",
+      "brand": "Hero",
+      "model": "Xpulse-200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "xpulse-200"
+        }
+      ]
+    },
+    {
+      "id": "honda-africa-twin-crf1000-adventure",
+      "brand": "Honda",
+      "model": "Africa Twin CRF1000 Adventure",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "africa twin crf1000 adventure"
+        }
+      ]
+    },
+    {
+      "id": "honda-africa-twin-crf1000l",
+      "brand": "Honda",
+      "model": "Africa Twin CRF1000L",
+      "aliases": [
+        "Africa Twin CRF1000"
+      ],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "africa tiwn crf 1000l"
+        },
+        {
+          "brand": "honda",
+          "model": "africa twin crf1000"
+        }
+      ]
+    },
+    {
+      "id": "honda-biz125ks",
+      "brand": "Honda",
+      "model": "Biz125KS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "biz125ks"
+        }
+      ]
+    },
+    {
+      "id": "honda-c100-biz",
+      "brand": "Honda",
+      "model": "C100 Biz",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "c100 biz"
+        }
+      ]
+    },
+    {
+      "id": "honda-c100-wave",
+      "brand": "Honda",
+      "model": "C100 Wave",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "c100 wave"
+        }
+      ]
+    },
+    {
+      "id": "honda-c105-biz",
+      "brand": "Honda",
+      "model": "C105 Biz",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "c105 biz"
+        }
+      ]
+    },
+    {
+      "id": "honda-c70",
+      "brand": "Honda",
+      "model": "C70",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "c70"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb125",
+      "brand": "Honda",
+      "model": "CB125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb125"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb125e-e-storm",
+      "brand": "Honda",
+      "model": "CB125E E-Storm",
+      "aliases": [
+        "E-Storm"
+      ],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb125e e-storm"
+        },
+        {
+          "brand": "honda",
+          "model": "estorm"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb125s",
+      "brand": "Honda",
+      "model": "CB125S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb125s"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb150-invicta",
+      "brand": "Honda",
+      "model": "CB150 Invicta",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb150 invicta"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb160f-hornet",
+      "brand": "Honda",
+      "model": "CB160F Hornet",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb160f hornet"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb160r-hornet",
+      "brand": "Honda",
+      "model": "CB160R Hornet",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb160r hornet"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb190r",
+      "brand": "Honda",
+      "model": "CB190R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb190r"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb250-twister",
+      "brand": "Honda",
+      "model": "CB250 Twister",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb250 twister"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb650r",
+      "brand": "Honda",
+      "model": "CB650R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb650r"
+        }
+      ]
+    },
+    {
+      "id": "honda-cb750f2",
+      "brand": "Honda",
+      "model": "CB750F2",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cb750f2"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf110",
+      "brand": "Honda",
+      "model": "CBF110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf110"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf125-stunner",
+      "brand": "Honda",
+      "model": "CBF125 Stunner",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf125 stunner"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf150",
+      "brand": "Honda",
+      "model": "CBF150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf150"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf190wh",
+      "brand": "Honda",
+      "model": "CBF190WH",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf190wh"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf250",
+      "brand": "Honda",
+      "model": "CBF250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf250"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbf300na",
+      "brand": "Honda",
+      "model": "CBF300NA",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbf300na"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr1000f",
+      "brand": "Honda",
+      "model": "CBR1000F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr1000f"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr1000rr",
+      "brand": "Honda",
+      "model": "CBR1000RR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr1000rr"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr250",
+      "brand": "Honda",
+      "model": "CBR250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr250"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr250r",
+      "brand": "Honda",
+      "model": "CBR250R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr250r"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr250rb",
+      "brand": "Honda",
+      "model": "CBR250RB",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr250rb"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr500r",
+      "brand": "Honda",
+      "model": "CBR500R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr500r"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr600-k00",
+      "brand": "Honda",
+      "model": "CBR600 (K00)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr600 (k00)"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr600f",
+      "brand": "Honda",
+      "model": "CBR600F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr600f"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr600f2",
+      "brand": "Honda",
+      "model": "CBR600F2",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr600f2"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr600f3",
+      "brand": "Honda",
+      "model": "CBR600F3",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr600f3"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr600rr",
+      "brand": "Honda",
+      "model": "CBR600RR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr600rr"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbr650f",
+      "brand": "Honda",
+      "model": "CBR650F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbr650f"
+        }
+      ]
+    },
+    {
+      "id": "honda-cbx250-twister",
+      "brand": "Honda",
+      "model": "CBX250 Twister",
+      "aliases": [
+        "CBX250"
+      ],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cbx250"
+        },
+        {
+          "brand": "honda",
+          "model": "cbx250 twister"
+        }
+      ]
+    },
+    {
+      "id": "honda-cd-dawn",
+      "brand": "Honda",
+      "model": "CD Dawn",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "eco deluxe cd deluxe - cd dawn"
+        }
+      ]
+    },
+    {
+      "id": "honda-cg125-cargo",
+      "brand": "Honda",
+      "model": "CG125 Cargo",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cg125 titan ks-es cargo"
+        },
+        {
+          "brand": "honda",
+          "model": "cg125 titan ks-es-kse cargo"
+        },
+        {
+          "brand": "honda",
+          "model": "cg125 titan- cargo"
+        }
+      ]
+    },
+    {
+      "id": "honda-cg125-titan",
+      "brand": "Honda",
+      "model": "CG125 Titan",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "cg125 titan ks-es cargo"
+        },
+        {
+          "brand": "honda",
+          "model": "cg125 titan ks-es-kse cargo"
+        },
+        {
+          "brand": "honda",
+          "model": "cg125 titan- cargo"
+        }
+      ]
+    },
+    {
+      "id": "honda-click-125-anc125",
+      "brand": "Honda",
+      "model": "Click 125 ANC125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "click 125 anc125"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf150f",
+      "brand": "Honda",
+      "model": "CRF150F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf150f"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf150r",
+      "brand": "Honda",
+      "model": "CRF150R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf150r-rb"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf150rb",
+      "brand": "Honda",
+      "model": "CRF150RB",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf150r-rb"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf250l",
+      "brand": "Honda",
+      "model": "CRF250L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf250l"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf250r",
+      "brand": "Honda",
+      "model": "CRF250R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf250r"
+        }
+      ]
+    },
+    {
+      "id": "honda-crf450x",
+      "brand": "Honda",
+      "model": "CRF450X",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "crf450x"
+        }
+      ]
+    },
+    {
+      "id": "honda-dio-110-scv110fb",
+      "brand": "Honda",
+      "model": "DIO 110 SCV110FB",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "dio 110 scv110fb"
+        }
+      ]
+    },
+    {
+      "id": "honda-dream-neo-cb-110",
+      "brand": "Honda",
+      "model": "Dream Neo CB 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "dream neo cb 110"
+        }
+      ]
+    },
+    {
+      "id": "honda-eco-deluxe-100",
+      "brand": "Honda",
+      "model": "ECO Deluxe 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "eco deluxe 100"
+        }
+      ]
+    },
+    {
+      "id": "honda-eco-deluxe-cd-deluxe",
+      "brand": "Honda",
+      "model": "Eco Deluxe CD Deluxe",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "eco deluxe cd deluxe - cd dawn"
+        }
+      ]
+    },
+    {
+      "id": "honda-eco-deluxe-cd100-hero",
+      "brand": "Honda",
+      "model": "ECO Deluxe CD100 (Hero)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "eco deluxe cd100 (hero)"
+        }
+      ]
+    },
+    {
+      "id": "honda-elite-cha125",
+      "brand": "Honda",
+      "model": "Élite CHA125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "élite cha125"
+        }
+      ]
+    },
+    {
+      "id": "honda-elite-sc125",
+      "brand": "Honda",
+      "model": "Elite SC125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "elite sc125"
+        }
+      ]
+    },
+    {
+      "id": "honda-glr125",
+      "brand": "Honda",
+      "model": "GLR125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "glr125"
+        }
+      ]
+    },
+    {
+      "id": "honda-lead-nhx110",
+      "brand": "Honda",
+      "model": "Lead NHX110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "lead nhx110"
+        }
+      ]
+    },
+    {
+      "id": "honda-magna-vf750c",
+      "brand": "Honda",
+      "model": "Magna VF750C",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "magna vf750c"
+        }
+      ]
+    },
+    {
+      "id": "honda-mc250",
+      "brand": "Honda",
+      "model": "MC250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "mc250"
+        }
+      ]
+    },
+    {
+      "id": "honda-mc3",
+      "brand": "Honda",
+      "model": "MC3",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "mc3"
+        }
+      ]
+    },
+    {
+      "id": "honda-navi-nva110",
+      "brand": "Honda",
+      "model": "Navi NVA110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "navi nva110"
+        }
+      ]
+    },
+    {
+      "id": "honda-nc700x",
+      "brand": "Honda",
+      "model": "NC700X",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "nc700x"
+        }
+      ]
+    },
+    {
+      "id": "honda-nc750x",
+      "brand": "Honda",
+      "model": "NC750X",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "nc750x"
+        }
+      ]
+    },
+    {
+      "id": "honda-nt700va",
+      "brand": "Honda",
+      "model": "NT700VA",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "nt700va"
+        }
+      ]
+    },
+    {
+      "id": "honda-nx-4-falcon",
+      "brand": "Honda",
+      "model": "NX-4 Falcon",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "nx-4 falcon"
+        }
+      ]
+    },
+    {
+      "id": "honda-nxr125-bros",
+      "brand": "Honda",
+      "model": "NXR125 Bros",
+      "aliases": [
+        "NXR125"
+      ],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "nxr 125"
+        },
+        {
+          "brand": "honda",
+          "model": "nxr125 bross"
+        }
+      ]
+    },
+    {
+      "id": "honda-passion-100",
+      "brand": "Honda",
+      "model": "Passion 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "pasion 100"
+        }
+      ]
+    },
+    {
+      "id": "honda-pcx150",
+      "brand": "Honda",
+      "model": "PCX150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "pcx150"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt1100",
+      "brand": "Honda",
+      "model": "Shadow VT1100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt1100 (85-98)"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt1100c",
+      "brand": "Honda",
+      "model": "Shadow VT1100C",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt1100c (97-03) vt1100t (98-01)"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt1100t",
+      "brand": "Honda",
+      "model": "Shadow VT1100T",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt1100c (97-03) vt1100t (98-01)"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt600c",
+      "brand": "Honda",
+      "model": "Shadow VT600C",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt600c"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt700",
+      "brand": "Honda",
+      "model": "Shadow VT700",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt700 (84-85) vt750 (83)"
+        }
+      ]
+    },
+    {
+      "id": "honda-shadow-vt750",
+      "brand": "Honda",
+      "model": "Shadow VT750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "shadow vt700 (84-85) vt750 (83)"
+        }
+      ]
+    },
+    {
+      "id": "honda-splendor-nxg",
+      "brand": "Honda",
+      "model": "Splendor NXG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "splendor nxg"
+        }
+      ]
+    },
+    {
+      "id": "honda-st1300",
+      "brand": "Honda",
+      "model": "ST1300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "st1300"
+        }
+      ]
+    },
+    {
+      "id": "honda-trx300",
+      "brand": "Honda",
+      "model": "TRX300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "trx300"
+        }
+      ]
+    },
+    {
+      "id": "honda-trx350",
+      "brand": "Honda",
+      "model": "TRX350",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "trx350"
+        }
+      ]
+    },
+    {
+      "id": "honda-trx420",
+      "brand": "Honda",
+      "model": "TRX420",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "trx420"
+        }
+      ]
+    },
+    {
+      "id": "honda-trx680",
+      "brand": "Honda",
+      "model": "TRX680",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "trx680"
+        }
+      ]
+    },
+    {
+      "id": "honda-vf700f",
+      "brand": "Honda",
+      "model": "VF700F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vf700f (84-85) vf750f (83-84)"
+        }
+      ]
+    },
+    {
+      "id": "honda-vf750",
+      "brand": "Honda",
+      "model": "VF750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vf750"
+        }
+      ]
+    },
+    {
+      "id": "honda-vf750f",
+      "brand": "Honda",
+      "model": "VF750F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vf700f (84-85) vf750f (83-84)"
+        }
+      ]
+    },
+    {
+      "id": "honda-vfr1200f",
+      "brand": "Honda",
+      "model": "VFR1200F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vfr1200f"
+        }
+      ]
+    },
+    {
+      "id": "honda-vfr800f",
+      "brand": "Honda",
+      "model": "VFR800F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vfr800f"
+        }
+      ]
+    },
+    {
+      "id": "honda-vtx1800c",
+      "brand": "Honda",
+      "model": "VTX1800C",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "vtx1800c"
+        }
+      ]
+    },
+    {
+      "id": "honda-wave-afs110",
+      "brand": "Honda",
+      "model": "Wave AFS110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "wave afs110"
+        }
+      ]
+    },
+    {
+      "id": "honda-wave-nf100",
+      "brand": "Honda",
+      "model": "Wave NF100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "wave nf100"
+        }
+      ]
+    },
+    {
+      "id": "honda-wave-nf100m",
+      "brand": "Honda",
+      "model": "Wave NF100M",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "wave nf100m"
+        }
+      ]
+    },
+    {
+      "id": "honda-xl200",
+      "brand": "Honda",
+      "model": "XL200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xl200"
+        }
+      ]
+    },
+    {
+      "id": "honda-xlr125",
+      "brand": "Honda",
+      "model": "XLR125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xlr125"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr125l",
+      "brand": "Honda",
+      "model": "XR125L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr125l"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr150l",
+      "brand": "Honda",
+      "model": "XR150L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr150l"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr190l",
+      "brand": "Honda",
+      "model": "XR190L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr190l"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr200r",
+      "brand": "Honda",
+      "model": "XR200R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr200r"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr250-tornado",
+      "brand": "Honda",
+      "model": "XR250 Tornado",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr250 tornado"
+        }
+      ]
+    },
+    {
+      "id": "honda-xr650r",
+      "brand": "Honda",
+      "model": "XR650R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr650r"
+        }
+      ]
+    },
+    {
+      "id": "honda-xre190",
+      "brand": "Honda",
+      "model": "XRE190",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xre190"
+        }
+      ]
+    },
+    {
+      "id": "honda-xre300",
+      "brand": "Honda",
+      "model": "XRE300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xre300"
+        }
+      ]
+    },
+    {
+      "id": "honda-xre300a",
+      "brand": "Honda",
+      "model": "XRE300A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "honda",
+          "model": "xr300a"
+        },
+        {
+          "brand": "honda",
+          "model": "xre300a"
+        }
+      ]
+    },
+    {
+      "id": "husqvarna-fe350",
+      "brand": "Husqvarna",
+      "model": "FE350",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "husqvarna",
+          "model": "fe350"
+        }
+      ]
+    },
+    {
+      "id": "italika-at110",
+      "brand": "Italika",
+      "model": "AT110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "italika",
+          "model": "at110"
+        }
+      ]
+    },
+    {
+      "id": "italika-cs125",
+      "brand": "Italika",
+      "model": "CS125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "italika",
+          "model": "cs125"
+        }
+      ]
+    },
+    {
+      "id": "italika-ds-150",
+      "brand": "Italika",
+      "model": "DS 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "italika",
+          "model": "ds 150"
+        }
+      ]
+    },
+    {
+      "id": "italika-ft150",
+      "brand": "Italika",
+      "model": "FT150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "italika",
+          "model": "ft150"
+        }
+      ]
+    },
+    {
+      "id": "italika-tank-sport-gy6",
+      "brand": "Italika",
+      "model": "Tank Sport GY6",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "italika",
+          "model": "tank sport (gy6 50cc-150cc)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-er-6n-er650a7f",
+      "brand": "Kawasaki",
+      "model": "ER-6N (ER650A7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "er-6n (er650a7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kaze-zx130",
+      "brand": "Kawasaki",
+      "model": "Kaze ZX130",
+      "aliases": [
+        "ZX130"
+      ],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kaze zx130"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "zx130"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kdx125sr",
+      "brand": "Kawasaki",
+      "model": "KDX125SR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kdx125sr"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ke-175",
+      "brand": "Kawasaki",
+      "model": "KE 175",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ke 175"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kfx450r",
+      "brand": "Kawasaki",
+      "model": "KFX450R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kfx450r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kfx700-v-force",
+      "brand": "Kawasaki",
+      "model": "KFX700 V-Force",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kfx700 v-force"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kh100",
+      "brand": "Kawasaki",
+      "model": "KH100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kh100"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klr650",
+      "brand": "Kawasaki",
+      "model": "KLR650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klr 650"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "klr650"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx110",
+      "brand": "Kawasaki",
+      "model": "KLX110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx110"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx110l",
+      "brand": "Kawasaki",
+      "model": "KLX110L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx110l"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx125",
+      "brand": "Kawasaki",
+      "model": "KLX125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx125"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx140l",
+      "brand": "Kawasaki",
+      "model": "KLX140L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx140l"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx150",
+      "brand": "Kawasaki",
+      "model": "KLX150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx150"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx150l",
+      "brand": "Kawasaki",
+      "model": "KLX150L",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx150 (l-s)"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "klx150l"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx150s",
+      "brand": "Kawasaki",
+      "model": "KLX150S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx150 (l-s)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx250",
+      "brand": "Kawasaki",
+      "model": "KLX250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx250"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx250s",
+      "brand": "Kawasaki",
+      "model": "KLX250S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx250s"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx250sf",
+      "brand": "Kawasaki",
+      "model": "KLX250SF",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx250sf"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx450r",
+      "brand": "Kawasaki",
+      "model": "KLX450R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx450r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-klx650",
+      "brand": "Kawasaki",
+      "model": "KLX650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "klx650"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kmx125",
+      "brand": "Kawasaki",
+      "model": "KMX125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kmx125"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kmx125r",
+      "brand": "Kawasaki",
+      "model": "KMX125R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kmx125r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kvf750-4x4-brute-force",
+      "brand": "Kawasaki",
+      "model": "KVF750 4x4 (Brute Force)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kvf750 4x4 (brute force)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx100",
+      "brand": "Kawasaki",
+      "model": "KX100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx85 kx85-ii kx100"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx125-kx125m7f",
+      "brand": "Kawasaki",
+      "model": "KX125 (KX125M7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx125-250 (kx125m7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx250-kx250r7f",
+      "brand": "Kawasaki",
+      "model": "KX250 (KX250R7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx125-250 (kx125m7f)"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "kx250 (kx250r7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx250f",
+      "brand": "Kawasaki",
+      "model": "KX250F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx250f"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx250f-kx250t7f",
+      "brand": "Kawasaki",
+      "model": "KX250F (KX250T7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx250f (kx250t7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx450f",
+      "brand": "Kawasaki",
+      "model": "KX450F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx450f"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx85",
+      "brand": "Kawasaki",
+      "model": "KX85",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx85 kx85-ii kx100"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-kx85-ii",
+      "brand": "Kawasaki",
+      "model": "KX85-II",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "kx85 kx85-ii kx100"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-1000",
+      "brand": "Kawasaki",
+      "model": "Ninja 1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 1000"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250",
+      "brand": "Kawasaki",
+      "model": "Ninja 250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r-ex250j8f",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R (EX250J8F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r (ex250j8f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r-ex250jaf",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R (EX250JAF)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r (ex250jaf)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r-ex250k8f",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R (EX250K8F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r (ex250k8f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r-ex250k9f",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R (EX250K9F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r (ex250k9f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-250r-ex250kaf",
+      "brand": "Kawasaki",
+      "model": "Ninja 250R (EX250KAF)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 250r (ex250kaf)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-300",
+      "brand": "Kawasaki",
+      "model": "Ninja 300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 300"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-400",
+      "brand": "Kawasaki",
+      "model": "Ninja 400",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 400"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-650r-ex650a6f",
+      "brand": "Kawasaki",
+      "model": "Ninja 650R (EX650A6F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 650r (ex650a6f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-650r-ex650b7f",
+      "brand": "Kawasaki",
+      "model": "Ninja 650R (EX650B7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 65or (ex650b7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-650r-ex650c9f",
+      "brand": "Kawasaki",
+      "model": "Ninja 650R (EX650C9F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja 650r (ex650c9f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-h2",
+      "brand": "Kawasaki",
+      "model": "Ninja H2",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja h2"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-zx-10r",
+      "brand": "Kawasaki",
+      "model": "Ninja ZX-10R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja zx-10r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-zx-12r",
+      "brand": "Kawasaki",
+      "model": "Ninja ZX-12R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja zx-12r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-zx-6r",
+      "brand": "Kawasaki",
+      "model": "Ninja ZX-6R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja zx-6r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-ninja-zx-6r-zx600p7f",
+      "brand": "Kawasaki",
+      "model": "Ninja ZX-6R (ZX600P7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "ninja zx-6r (zx600p7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-versys-1000",
+      "brand": "Kawasaki",
+      "model": "Versys 1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "cersys 1000"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "versys 1000"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-versys-1000-klz1000bf",
+      "brand": "Kawasaki",
+      "model": "Versys 1000 (KLZ1000BF)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "versys 1000 (klz1000bf)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-versys-650",
+      "brand": "Kawasaki",
+      "model": "Versys 650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "versys 650"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-versys-650-kle650a7f",
+      "brand": "Kawasaki",
+      "model": "Versys 650 (KLE650A7F)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "versysy (kle650a7f)"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-versys-x-300",
+      "brand": "Kawasaki",
+      "model": "Versys-X 300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "versys x 300"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "versys x-300"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "versys-x 300"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-victor-m",
+      "brand": "Kawasaki",
+      "model": "Victor M",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "victor (s-m)"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "victor m-s"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-victor-s",
+      "brand": "Kawasaki",
+      "model": "Victor S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "victor (s-m)"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "victor m-s"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-vulcan-900-classic-lt",
+      "brand": "Kawasaki",
+      "model": "Vulcan 900 Classic LT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "vulcan 900 classic lt"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-vulcan-s",
+      "brand": "Kawasaki",
+      "model": "Vulcan S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "vulcan s"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-wind-125",
+      "brand": "Kawasaki",
+      "model": "Wind 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "wind 125"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z-900",
+      "brand": "Kawasaki",
+      "model": "Z 900",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z 900"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z1000",
+      "brand": "Kawasaki",
+      "model": "Z1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z1000"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z125-pro",
+      "brand": "Kawasaki",
+      "model": "Z125 Pro",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z125 pro"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z250",
+      "brand": "Kawasaki",
+      "model": "Z250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z250"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z250sl",
+      "brand": "Kawasaki",
+      "model": "Z250SL",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z250sl"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z750",
+      "brand": "Kawasaki",
+      "model": "Z750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z750"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-z800",
+      "brand": "Kawasaki",
+      "model": "Z800",
+      "aliases": [
+        "ZR800"
+      ],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "z800"
+        },
+        {
+          "brand": "kawasaki",
+          "model": "zr800"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-zzr1400r",
+      "brand": "Kawasaki",
+      "model": "ZZR1400R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "zzr1400r"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-zzr250",
+      "brand": "Kawasaki",
+      "model": "ZZR250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kawasaki",
+          "model": "zzr250"
+        }
+      ]
+    },
+    {
+      "id": "keeway-rkv-200",
+      "brand": "Keeway",
+      "model": "RKV 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "keeway",
+          "model": "rkv 200"
+        },
+        {
+          "brand": "keeway",
+          "model": "tx rkv"
+        }
+      ]
+    },
+    {
+      "id": "keeway-silverblade-125-fi",
+      "brand": "Keeway",
+      "model": "Silverblade 125 FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "keeway",
+          "model": "silverblade 125 fi"
+        }
+      ]
+    },
+    {
+      "id": "keeway-tx200",
+      "brand": "Keeway",
+      "model": "TX200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "keeway",
+          "model": "tx rkv"
+        },
+        {
+          "brand": "keeway",
+          "model": "tx200"
+        }
+      ]
+    },
+    {
+      "id": "ktm-250-exc",
+      "brand": "KTM",
+      "model": "250 EXC",
+      "aliases": [
+        "EXC 250"
+      ],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "exc 250 450"
+        }
+      ]
+    },
+    {
+      "id": "ktm-450-exc",
+      "brand": "KTM",
+      "model": "450 EXC",
+      "aliases": [
+        "EXC 450"
+      ],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "exc 250 450"
+        }
+      ]
+    },
+    {
+      "id": "ktm-450smr",
+      "brand": "KTM",
+      "model": "450SMR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "450smr"
+        }
+      ]
+    },
+    {
+      "id": "ktm-690-enduro",
+      "brand": "KTM",
+      "model": "690 Enduro",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "690 enduro"
+        }
+      ]
+    },
+    {
+      "id": "ktm-790-adventure",
+      "brand": "KTM",
+      "model": "790 Adventure",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "790 adventure"
+        }
+      ]
+    },
+    {
+      "id": "ktm-adventure-1090-r",
+      "brand": "KTM",
+      "model": "Adventure 1090 R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "adventure 1090 r"
+        }
+      ]
+    },
+    {
+      "id": "ktm-adventure-1190-r",
+      "brand": "KTM",
+      "model": "Adventure 1190 R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "adventure 1190 r"
+        }
+      ]
+    },
+    {
+      "id": "ktm-adventure-950",
+      "brand": "KTM",
+      "model": "Adventure 950",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "adventure 950"
+        }
+      ]
+    },
+    {
+      "id": "ktm-duke-125",
+      "brand": "KTM",
+      "model": "Duke 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "duke 125"
+        }
+      ]
+    },
+    {
+      "id": "ktm-duke-200",
+      "brand": "KTM",
+      "model": "Duke 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "duke 200"
+        }
+      ]
+    },
+    {
+      "id": "ktm-duke-390",
+      "brand": "KTM",
+      "model": "Duke 390",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "duke 390"
+        }
+      ]
+    },
+    {
+      "id": "ktm-duke-790",
+      "brand": "KTM",
+      "model": "Duke 790",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "duke 790"
+        }
+      ]
+    },
+    {
+      "id": "ktm-rc200",
+      "brand": "KTM",
+      "model": "RC200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "rc200"
+        }
+      ]
+    },
+    {
+      "id": "ktm-super-adventure-r-1290",
+      "brand": "KTM",
+      "model": "Super Adventure R 1290",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "super adventure r 1290"
+        }
+      ]
+    },
+    {
+      "id": "ktm-super-duke-1290",
+      "brand": "KTM",
+      "model": "Super Duke 1290",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "super duke 1290"
+        }
+      ]
+    },
+    {
+      "id": "ktm-super-duke-990",
+      "brand": "KTM",
+      "model": "Super Duke 990",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "ktm",
+          "model": "super duke 990"
+        }
+      ]
+    },
+    {
+      "id": "kymco-activ-110",
+      "brand": "Kymco",
+      "model": "Activ 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "activ 110"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-125",
+      "brand": "Kymco",
+      "model": "Agility 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility 1215-150"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-125-ldf7",
+      "brand": "Kymco",
+      "model": "Agility 125 (LDF7)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility 125 (ldf7)"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-125-naked",
+      "brand": "Kymco",
+      "model": "Agility 125 Naked",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility (fly - naked - xtreme) 125"
+        },
+        {
+          "brand": "kymco",
+          "model": "agility 125 naked xtrem"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-125-xtreme",
+      "brand": "Kymco",
+      "model": "Agility 125 Xtreme",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility (fly - naked - xtreme) 125"
+        },
+        {
+          "brand": "kymco",
+          "model": "agility 125 naked xtrem"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-150",
+      "brand": "Kymco",
+      "model": "Agility 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility 1215-150"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-50",
+      "brand": "Kymco",
+      "model": "Agility 50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "aglity 50"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-50-2t-scooter",
+      "brand": "Kymco",
+      "model": "Agility 50 2T Scooter",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility 50 2t scooter"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-all-new",
+      "brand": "Kymco",
+      "model": "Agility All New",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility all new"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-city-150",
+      "brand": "Kymco",
+      "model": "Agility City 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility city 150"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-digital-3",
+      "brand": "Kymco",
+      "model": "Agility Digital 3",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility digital 3"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-rs",
+      "brand": "Kymco",
+      "model": "Agility RS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agilitt rs"
+        }
+      ]
+    },
+    {
+      "id": "kymco-agility-rs-naked",
+      "brand": "Kymco",
+      "model": "Agility RS Naked",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility rs naked"
+        }
+      ]
+    },
+    {
+      "id": "kymco-downtown-300i",
+      "brand": "Kymco",
+      "model": "Downtown 300I",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "downtown 300i"
+        }
+      ]
+    },
+    {
+      "id": "kymco-fly-125",
+      "brand": "Kymco",
+      "model": "Fly 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "agility (fly - naked - xtreme) 125"
+        },
+        {
+          "brand": "kymco",
+          "model": "fly 125-150"
+        }
+      ]
+    },
+    {
+      "id": "kymco-fly-150",
+      "brand": "Kymco",
+      "model": "Fly 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "fly 125-150"
+        }
+      ]
+    },
+    {
+      "id": "kymco-jetix-125",
+      "brand": "Kymco",
+      "model": "Jetix 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "jetix 125"
+        }
+      ]
+    },
+    {
+      "id": "kymco-like-125",
+      "brand": "Kymco",
+      "model": "Like 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "like 125"
+        }
+      ]
+    },
+    {
+      "id": "kymco-movie-125",
+      "brand": "Kymco",
+      "model": "Movie 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "movie 125"
+        }
+      ]
+    },
+    {
+      "id": "kymco-rocket-125",
+      "brand": "Kymco",
+      "model": "Rocket 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "rocket 125"
+        }
+      ]
+    },
+    {
+      "id": "kymco-super-dink-300i",
+      "brand": "Kymco",
+      "model": "Super Dink 300I",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "super dink 300i"
+        }
+      ]
+    },
+    {
+      "id": "kymco-uni-k-110",
+      "brand": "Kymco",
+      "model": "UNI-K 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "uni-k 110"
+        }
+      ]
+    },
+    {
+      "id": "kymco-xciting-500",
+      "brand": "Kymco",
+      "model": "Xciting 500",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "xciting 500"
+        }
+      ]
+    },
+    {
+      "id": "kymco-xtown-300",
+      "brand": "Kymco",
+      "model": "Xtown 300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "kymco",
+          "model": "xtown 300"
+        }
+      ]
+    },
+    {
+      "id": "longjia-lj125-9a",
+      "brand": "Longjia",
+      "model": "LJ125-9A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "longjia",
+          "model": "lj125-9a"
+        }
+      ]
+    },
+    {
+      "id": "longjia-lj50qt-6e-scooter",
+      "brand": "Longjia",
+      "model": "LJ50QT-6E Scooter",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "longjia",
+          "model": "lj50qt-6e scooter"
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield-himalayan",
+      "brand": "Royal Enfield",
+      "model": "Himalayan",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "royal enfield",
+          "model": "himalayan"
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield-himalayan-bs-3",
+      "brand": "Royal Enfield",
+      "model": "Himalayan BS 3",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "royal enfield",
+          "model": "himalayan bs 3"
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield-himalayan-fi",
+      "brand": "Royal Enfield",
+      "model": "Himalayan FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "royal enfield",
+          "model": "himalayan fi"
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield-interceptor-650",
+      "brand": "Royal Enfield",
+      "model": "Interceptor 650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "royal enfield",
+          "model": "royal endfield interceptor 650"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-access-125-uz125",
+      "brand": "Suzuki",
+      "model": "Access 125 (UZ125)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "access 125 (uz125)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-an-100",
+      "brand": "Suzuki",
+      "model": "AN 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "an 100"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-ax4-gd110",
+      "brand": "Suzuki",
+      "model": "AX4 (GD110)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "ax4 (gd110)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-best-125-fl125dw",
+      "brand": "Suzuki",
+      "model": "Best 125 (FL125DW)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "best 125 (fl125dw)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-dr-150",
+      "brand": "Suzuki",
+      "model": "DR 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "dr 150"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-dr650",
+      "brand": "Suzuki",
+      "model": "DR650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "dr650"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-dr650se",
+      "brand": "Suzuki",
+      "model": "DR650SE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "dr650se"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-dr750s",
+      "brand": "Suzuki",
+      "model": "DR750S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "dr750s-800s"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-dr800s",
+      "brand": "Suzuki",
+      "model": "DR800S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "dr750s-800s"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-en125",
+      "brand": "Suzuki",
+      "model": "EN125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gs125 - en125"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-freewind-xf650",
+      "brand": "Suzuki",
+      "model": "Freewind XF650",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "freewind xf650"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-ge110d",
+      "brand": "Suzuki",
+      "model": "GE110D",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "ge110d"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gixxer-fi",
+      "brand": "Suzuki",
+      "model": "Gixxer FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gixxer fi"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gn-125",
+      "brand": "Suzuki",
+      "model": "GN 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gn 125"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gn125f",
+      "brand": "Suzuki",
+      "model": "GN125F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gn125f"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gs125",
+      "brand": "Suzuki",
+      "model": "GS125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gs125 - en125"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gs500e",
+      "brand": "Suzuki",
+      "model": "GS500E",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gs500e"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsf650-a-s-sa-f-k7",
+      "brand": "Suzuki",
+      "model": "GSF650 (A-S-SA-F)(K7)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsf650 (a-s-sa-f)(k7)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsf650-s",
+      "brand": "Suzuki",
+      "model": "GSF650 (S)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsf650 (s)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsf650-s-k4",
+      "brand": "Suzuki",
+      "model": "GSF650 (S) (K4)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsf650 (s) (k4)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsr-750",
+      "brand": "Suzuki",
+      "model": "GSR 750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsr 750"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsr600",
+      "brand": "Suzuki",
+      "model": "GSR600",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsr600"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx-r1000",
+      "brand": "Suzuki",
+      "model": "GSX-R1000",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx-r750 gsx-r1000"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx-r600",
+      "brand": "Suzuki",
+      "model": "GSX-R600",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx-r600"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx-r750",
+      "brand": "Suzuki",
+      "model": "GSX-R750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx-r750 gsx-r1000"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx1300bk-k8",
+      "brand": "Suzuki",
+      "model": "GSX1300BK (K8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx1300bk (k8)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx150-gixxer",
+      "brand": "Suzuki",
+      "model": "GSX150 Gixxer",
+      "aliases": [
+        "GSX150"
+      ],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx150"
+        },
+        {
+          "brand": "suzuki",
+          "model": "gsx150 gixxer"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx250f",
+      "brand": "Suzuki",
+      "model": "GSX250F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsx250f"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr-150",
+      "brand": "Suzuki",
+      "model": "Gsxr 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr 150"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr-750-k8-k9",
+      "brand": "Suzuki",
+      "model": "Gsxr 750 (K8-K9)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr 750 (k8-k9)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr600-k8",
+      "brand": "Suzuki",
+      "model": "Gsxr600 (K8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr600 (k8)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr750-k2-k3",
+      "brand": "Suzuki",
+      "model": "Gsxr750 (K2-K3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr750 (k2-k3)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr750-k6",
+      "brand": "Suzuki",
+      "model": "Gsxr750 (K6)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr750 (k6)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsxr750-k8",
+      "brand": "Suzuki",
+      "model": "Gsxr750 (K8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gsxr750 (k8)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gz250",
+      "brand": "Suzuki",
+      "model": "GZ250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gz250"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-inazuma-gw250",
+      "brand": "Suzuki",
+      "model": "Inazuma GW250",
+      "aliases": [
+        "GW250",
+        "Inazuma 250"
+      ],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "gw250"
+        },
+        {
+          "brand": "suzuki",
+          "model": "inazuma gw250"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-lt-r450-k8-al41a",
+      "brand": "Suzuki",
+      "model": "LT-R450 K8 (AL41A)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "lt-r450 k8 (al41a)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-lt-z250-k8-aj4aa",
+      "brand": "Suzuki",
+      "model": "LT-Z250 K8 (AJ4AA)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "lt-z250 k8 (aj4aa)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-lt-z400z-k8",
+      "brand": "Suzuki",
+      "model": "LT-Z400Z(K8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "lt-z400z(k8)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-ltf-250",
+      "brand": "Suzuki",
+      "model": "LTF-250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "ltf-250"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-rm-z250",
+      "brand": "Suzuki",
+      "model": "RM-Z250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "rm-z250"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-rm-z450",
+      "brand": "Suzuki",
+      "model": "RM-Z450",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "rm-z450"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-ts125er",
+      "brand": "Suzuki",
+      "model": "TS125ER",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "ts125er"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-v-strom-dl1000-k2",
+      "brand": "Suzuki",
+      "model": "V-Strom DL1000 (K2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "v-strom dl1000 (k2)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-v-strom-dl650",
+      "brand": "Suzuki",
+      "model": "V-Strom DL650",
+      "aliases": [
+        "V-Strom 650"
+      ],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "v-strom 650"
+        },
+        {
+          "brand": "suzuki",
+          "model": "v-strom dl650"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-v-strom-dl650-k4-k5",
+      "brand": "Suzuki",
+      "model": "V-Strom DL650 (K4-K5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "v-strom dl650 (k4-k5)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-v-strom-dl650a",
+      "brand": "Suzuki",
+      "model": "V-Strom DL650A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "v-strom dl650a"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-v-strom-dl650a-k7",
+      "brand": "Suzuki",
+      "model": "V-Strom DL650A (K7)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "v-strom dl650a (k7)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-vivax-115",
+      "brand": "Suzuki",
+      "model": "Vivax 115",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "vivax 115"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-vivax-115-k4-k5-k6",
+      "brand": "Suzuki",
+      "model": "Vivax 115 (K4-K5-K6)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "vivax 115 (k4-k5-k6)"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-vs700gl",
+      "brand": "Suzuki",
+      "model": "VS700GL",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "suzuki",
+          "model": "vs700gl"
+        }
+      ]
+    },
+    {
+      "id": "sym-attila-rs-21-efi-150",
+      "brand": "SYM",
+      "model": "Attila RS-21 EFI 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "attila rs-21 efi 150"
+        }
+      ]
+    },
+    {
+      "id": "sym-ba-100",
+      "brand": "SYM",
+      "model": "BA 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "ba 100"
+        }
+      ]
+    },
+    {
+      "id": "sym-citycom",
+      "brand": "SYM",
+      "model": "Citycom",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "citycom"
+        }
+      ]
+    },
+    {
+      "id": "sym-dd50",
+      "brand": "SYM",
+      "model": "DD50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "dd50"
+        }
+      ]
+    },
+    {
+      "id": "sym-euromx-125",
+      "brand": "SYM",
+      "model": "Euromx 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "euromx 125"
+        }
+      ]
+    },
+    {
+      "id": "sym-fiddle-ii-125-aw12w",
+      "brand": "SYM",
+      "model": "Fiddle II 125 (AW12W)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "fiddie ii 125 (aw12w)"
+        }
+      ]
+    },
+    {
+      "id": "sym-fiddle-ii-50-aw05w-6",
+      "brand": "SYM",
+      "model": "Fiddle II 50 (AW05W-6)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "fiddie ii 50 (aw05w-6)"
+        }
+      ]
+    },
+    {
+      "id": "sym-hd125",
+      "brand": "SYM",
+      "model": "HD125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "hd125-200"
+        }
+      ]
+    },
+    {
+      "id": "sym-hd200",
+      "brand": "SYM",
+      "model": "HD200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "hd125-200"
+        }
+      ]
+    },
+    {
+      "id": "sym-jet-100",
+      "brand": "SYM",
+      "model": "Jet 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "jet 50-100"
+        }
+      ]
+    },
+    {
+      "id": "sym-jet-50",
+      "brand": "SYM",
+      "model": "Jet 50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "jet 50-100"
+        }
+      ]
+    },
+    {
+      "id": "sym-jet-sport-x-sr50",
+      "brand": "SYM",
+      "model": "Jet Sport X SR50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "jet sport x sr50"
+        }
+      ]
+    },
+    {
+      "id": "sym-joyride-125",
+      "brand": "SYM",
+      "model": "Joyride 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "joyride 125"
+        }
+      ]
+    },
+    {
+      "id": "sym-joyride-125-evo",
+      "brand": "SYM",
+      "model": "Joyride 125 Evo",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "joyride 125-200i evo x`pro rv125-200 efi"
+        }
+      ]
+    },
+    {
+      "id": "sym-joyride-125-rv",
+      "brand": "SYM",
+      "model": "Joyride 125 RV",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "joyride 125-200i evo x`pro rv125-200 efi"
+        }
+      ]
+    },
+    {
+      "id": "sym-joyride-200-rv",
+      "brand": "SYM",
+      "model": "Joyride 200 RV",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "joyride 125-200i evo x`pro rv125-200 efi"
+        }
+      ]
+    },
+    {
+      "id": "sym-joyride-200i-evo",
+      "brand": "SYM",
+      "model": "Joyride 200i Evo",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "joyride 125-200i evo x`pro rv125-200 efi"
+        }
+      ]
+    },
+    {
+      "id": "sym-lm25w5",
+      "brand": "SYM",
+      "model": "LM25W5",
+      "aliases": [
+        "GTS 250"
+      ],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "lm25w5 - lm30w"
+        }
+      ]
+    },
+    {
+      "id": "sym-lm30w",
+      "brand": "SYM",
+      "model": "LM30W",
+      "aliases": [
+        "GTS 300"
+      ],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "lm25w5 - lm30w"
+        }
+      ]
+    },
+    {
+      "id": "sym-mio-100",
+      "brand": "SYM",
+      "model": "Mio 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "mio 50-100"
+        }
+      ]
+    },
+    {
+      "id": "sym-mio-50",
+      "brand": "SYM",
+      "model": "Mio 50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "mio 50-100"
+        }
+      ]
+    },
+    {
+      "id": "sym-nca250",
+      "brand": "SYM",
+      "model": "NCA250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "nca250"
+        }
+      ]
+    },
+    {
+      "id": "sym-pa12bb-c",
+      "brand": "SYM",
+      "model": "PA12BB-C",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "pa12bb-c"
+        }
+      ]
+    },
+    {
+      "id": "sym-quad-lander-250",
+      "brand": "SYM",
+      "model": "Quad Lander 250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "quad lander 250"
+        }
+      ]
+    },
+    {
+      "id": "sym-quad-lander-300",
+      "brand": "SYM",
+      "model": "Quad Lander 300",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "quad lander 300"
+        }
+      ]
+    },
+    {
+      "id": "sym-quad-raider-600",
+      "brand": "SYM",
+      "model": "Quad Raider 600",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "quad raider 600"
+        }
+      ]
+    },
+    {
+      "id": "sym-rs-50",
+      "brand": "SYM",
+      "model": "RS-50",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "rs-50"
+        }
+      ]
+    },
+    {
+      "id": "sym-track-runner-200",
+      "brand": "SYM",
+      "model": "Track Runner 200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "track runner 200"
+        }
+      ]
+    },
+    {
+      "id": "sym-vs-excel-ii-150",
+      "brand": "SYM",
+      "model": "VS Excel II 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "vs150 - vs2"
+        }
+      ]
+    },
+    {
+      "id": "sym-vs150",
+      "brand": "SYM",
+      "model": "VS150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "sym",
+          "model": "vs150 - vs2"
+        }
+      ]
+    },
+    {
+      "id": "triumph-tiger-1200",
+      "brand": "Triumph",
+      "model": "Tiger 1200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "triumph",
+          "model": "tiger 1200"
+        }
+      ]
+    },
+    {
+      "id": "triumph-tiger-800",
+      "brand": "Triumph",
+      "model": "Tiger 800",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "triumph",
+          "model": "tiger 800"
+        }
+      ]
+    },
+    {
+      "id": "triumph-tiger-explorer-1200",
+      "brand": "Triumph",
+      "model": "Tiger Explorer 1200",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "triumph",
+          "model": "tiger explorer 1200"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-160",
+      "brand": "TVS",
+      "model": "Apache 160",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache 160"
+        },
+        {
+          "brand": "tvs",
+          "model": "apache 160-200 cc"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rr310",
+      "brand": "TVS",
+      "model": "Apache RR310",
+      "aliases": [
+        "Apache 310 RR"
+      ],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache 310 rr"
+        },
+        {
+          "brand": "tvs",
+          "model": "apache rr310"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr150",
+      "brand": "TVS",
+      "model": "Apache RTR150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache rtr150"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr160",
+      "brand": "TVS",
+      "model": "Apache RTR160",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache rtr160-180"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr160-4v",
+      "brand": "TVS",
+      "model": "Apache RTR160 4V",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache rtr160 4v"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr160-4v-fi",
+      "brand": "TVS",
+      "model": "Apache RTR160 4V FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache rtr160 4v fi"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr180",
+      "brand": "TVS",
+      "model": "Apache RTR180",
+      "aliases": [
+        "Apache 180"
+      ],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache 180"
+        },
+        {
+          "brand": "tvs",
+          "model": "apache rtr160-180"
+        },
+        {
+          "brand": "tvs",
+          "model": "apache rtr180"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr200-4v",
+      "brand": "TVS",
+      "model": "Apache RTR200 4V",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache 160-200 cc"
+        },
+        {
+          "brand": "tvs",
+          "model": "apache rtr200 4v"
+        }
+      ]
+    },
+    {
+      "id": "tvs-apache-rtr200-4v-fi",
+      "brand": "TVS",
+      "model": "Apache RTR200 4V FI",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "apache rtr200 4v fi"
+        }
+      ]
+    },
+    {
+      "id": "tvs-king-deluxe",
+      "brand": "TVS",
+      "model": "King Deluxe",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "king deluxe"
+        }
+      ]
+    },
+    {
+      "id": "tvs-ntorq-125",
+      "brand": "TVS",
+      "model": "Ntorq 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "ntorq 125"
+        }
+      ]
+    },
+    {
+      "id": "tvs-raider-125",
+      "brand": "TVS",
+      "model": "Raider 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "raider 125"
+        }
+      ]
+    },
+    {
+      "id": "tvs-rockz-125",
+      "brand": "TVS",
+      "model": "Rockz 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "akt",
+          "model": "rockz 125"
+        }
+      ]
+    },
+    {
+      "id": "tvs-star-sport-100",
+      "brand": "TVS",
+      "model": "Star Sport 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "tvs",
+          "model": "star sport 100"
+        }
+      ]
+    },
+    {
+      "id": "victory-advance-110",
+      "brand": "Victory",
+      "model": "Advance 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "advance 110"
+        }
+      ]
+    },
+    {
+      "id": "victory-advance-r-125",
+      "brand": "Victory",
+      "model": "Advance R 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "advance r 125"
+        }
+      ]
+    },
+    {
+      "id": "victory-black",
+      "brand": "Victory",
+      "model": "Black",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "black"
+        }
+      ]
+    },
+    {
+      "id": "victory-mach-110",
+      "brand": "Victory",
+      "model": "Mach 110",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "mach 110"
+        }
+      ]
+    },
+    {
+      "id": "victory-mrx-125",
+      "brand": "Victory",
+      "model": "MRX 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "mrx 125"
+        },
+        {
+          "brand": "victory",
+          "model": "mrx 125-150"
+        },
+        {
+          "brand": "victory",
+          "model": "mrx 125-150 1029"
+        }
+      ]
+    },
+    {
+      "id": "victory-mrx-150",
+      "brand": "Victory",
+      "model": "MRX 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "mrx 125-150"
+        },
+        {
+          "brand": "victory",
+          "model": "mrx 125-150 1029"
+        }
+      ]
+    },
+    {
+      "id": "victory-nitro-125",
+      "brand": "Victory",
+      "model": "Nitro 125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "nitro 125"
+        }
+      ]
+    },
+    {
+      "id": "victory-nitro-151-r",
+      "brand": "Victory",
+      "model": "Nitro 151 R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "nitro 151 r"
+        }
+      ]
+    },
+    {
+      "id": "victory-one-100",
+      "brand": "Victory",
+      "model": "One 100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "one 100"
+        }
+      ]
+    },
+    {
+      "id": "victory-switch-150",
+      "brand": "Victory",
+      "model": "Switch 150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "switch 150"
+        }
+      ]
+    },
+    {
+      "id": "victory-zs125",
+      "brand": "Victory",
+      "model": "ZS125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "victory",
+          "model": "zs125"
+        }
+      ]
+    },
+    {
+      "id": "volta-bcn",
+      "brand": "Volta",
+      "model": "BCN",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "hero",
+          "model": "volta bcn-1505216"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fz6-ns-1b39",
+      "brand": "Yamaha",
+      "model": "FZ6-NS (1B39)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fz6-ns (1b39)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fz6-s-t",
+      "brand": "Yamaha",
+      "model": "FZ6-S(T)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fz6-s(t)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fz6-sr-5vx8",
+      "brand": "Yamaha",
+      "model": "FZ6-SR (5VX8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fz6-sr (5vx8)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fzn150d-6",
+      "brand": "Yamaha",
+      "model": "FZN150D-6",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fzn150d-6"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fzs1000-r-fz1",
+      "brand": "Yamaha",
+      "model": "FZS1000(R) (FZ1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fzs1000(r) (fz1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fzs10v-3c34",
+      "brand": "Yamaha",
+      "model": "FZS10V (3C34)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fzs10v (3c34)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-fzs10x-3c3l",
+      "brand": "Yamaha",
+      "model": "FZS10X (3C3L)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "fzs10x (3c3l) (2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-jog-4mn1",
+      "brand": "Yamaha",
+      "model": "JOG (4MN1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "jog (4mn1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-jog-4mn5",
+      "brand": "Yamaha",
+      "model": "JOG (4MN5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "jog (4mn5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-jog-cy50-4mn4",
+      "brand": "Yamaha",
+      "model": "JOG CY50 (4MN4)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "jog cy50 (4mn4)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-lb80ii-a-3vs3",
+      "brand": "Yamaha",
+      "model": "LB80II-A (3VS3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "lb80ii-a (3vs3)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-libero-crux-5ka1",
+      "brand": "Yamaha",
+      "model": "Libero Crux (5KA1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "libero crux (5ka1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-mt-07-mtn690a",
+      "brand": "Yamaha",
+      "model": "MT-07 MTN690A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "mt-07 mtn690a"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-mt-10",
+      "brand": "Yamaha",
+      "model": "MT-10",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "mt-10"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-mt01-w",
+      "brand": "Yamaha",
+      "model": "MT01(W)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "mt01(w)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-mt07a-1xb1",
+      "brand": "Yamaha",
+      "model": "MT07A (1XB1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "mt07a (1xb1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-mw125f-tricity",
+      "brand": "Yamaha",
+      "model": "MW125F Tricity",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "mw125f tricity"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-next-at115",
+      "brand": "Yamaha",
+      "model": "Next AT115",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "next at115"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-nmax-gpd150-a",
+      "brand": "Yamaha",
+      "model": "Nmax (GPD150-A)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "nmax (gpd150-a)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-nmax155-gpd155-a",
+      "brand": "Yamaha",
+      "model": "Nmax155 (GPD155-A)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "nmax155 (gpd155-a)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-pw50w",
+      "brand": "Yamaha",
+      "model": "PW50W",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "pw50w"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-r1-yzf-r1m",
+      "brand": "Yamaha",
+      "model": "R1 (YZF-R1M)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "r1 (yzf-r1m)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-r15",
+      "brand": "Yamaha",
+      "model": "R15",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "r15"
+        },
+        {
+          "brand": "yamaha",
+          "model": "r15 -r15"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-r6-yzf-r6-s",
+      "brand": "Yamaha",
+      "model": "R6 (YZF-R6(S))",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6(s)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-r6-yzfr6x-c",
+      "brand": "Yamaha",
+      "model": "R6 (YZFR6X(C))",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "r6 yzr6x(c)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-raptor-yfm250rx",
+      "brand": "Yamaha",
+      "model": "Raptor YFM250RX",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "raptor yfm250rx"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-raptor-yfm35xv",
+      "brand": "Yamaha",
+      "model": "Raptor YFM35XV",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "raptor yfm35xv"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-rhino-yxr70fx",
+      "brand": "Yamaha",
+      "model": "Rhino YXR70FX",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "rhino yxr70fx"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-rx-s-3hb8",
+      "brand": "Yamaha",
+      "model": "RX-S (3HB8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "rx-s (3hb8)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-rxz100s-3hs2",
+      "brand": "Yamaha",
+      "model": "RXZ100S (3HS2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "rxz100s (3hs2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-scr950",
+      "brand": "Yamaha",
+      "model": "SCR950",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "scr950"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-super-tenere-xt1200z",
+      "brand": "Yamaha",
+      "model": "Super Tenere (XT1200Z)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "super tenere (xt1200z)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-sz15rr",
+      "brand": "Yamaha",
+      "model": "SZ15RR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "sz15rr"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-sz16r",
+      "brand": "Yamaha",
+      "model": "SZ16R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "sz16r"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-t-115-crypton",
+      "brand": "Yamaha",
+      "model": "T-115 Crypton",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "t-115 crypton"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-t135se",
+      "brand": "Yamaha",
+      "model": "T135SE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "t135se"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tdm900",
+      "brand": "Yamaha",
+      "model": "TDM900",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tdm900"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tdm900-p",
+      "brand": "Yamaha",
+      "model": "TDM900(P)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tdm900(p)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tdm900-r",
+      "brand": "Yamaha",
+      "model": "TDM900(R)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tdm900(r)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tdm900-s",
+      "brand": "Yamaha",
+      "model": "TDM900(S)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tdm900(s)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tdm900a",
+      "brand": "Yamaha",
+      "model": "TDM900A",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tdm900a"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tenere-xt660z",
+      "brand": "Yamaha",
+      "model": "Tenere XT660Z",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tenere xt660z"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tracer-9-gt",
+      "brand": "Yamaha",
+      "model": "Tracer 9 (GT)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tracer 9 (gt)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-tt-r50e-b",
+      "brand": "Yamaha",
+      "model": "TT-R50E(B)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "tt-r50e(b)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-vmax-1200",
+      "brand": "Yamaha",
+      "model": "VMAX 1200",
+      "aliases": [
+        "VMX12"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "vmax 1200"
+        },
+        {
+          "brand": "yamaha",
+          "model": "vmx12"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-vmax1200-vmx-12n-c",
+      "brand": "Yamaha",
+      "model": "Vmax1200 (VMX 12N(C))",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "vmax1200 (vmx 12n(c))"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-vmx12f-3jpf",
+      "brand": "Yamaha",
+      "model": "VMX12F (3JPF)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "vmx12f (3jpf)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-vmx12s",
+      "brand": "Yamaha",
+      "model": "VMX12S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "vmx12s"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-vmx17-2s3c",
+      "brand": "Yamaha",
+      "model": "VMX17 (2S3C)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "vmx17 (2s3c)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-waverunner-fx-svho",
+      "brand": "Yamaha",
+      "model": "Waverunner FX Svho",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "waverunner fx svho"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-waverunner-gp1800",
+      "brand": "Yamaha",
+      "model": "Waverunner GP1800",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "waverunner gp1800"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr250f",
+      "brand": "Yamaha",
+      "model": "WR250F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr250f"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr250f-e",
+      "brand": "Yamaha",
+      "model": "WR250F(E)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr250f(e)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr250fb",
+      "brand": "Yamaha",
+      "model": "WR250FB",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr250fb"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr250x-32d2",
+      "brand": "Yamaha",
+      "model": "WR250X (32D2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr250x (32d2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr400fk-5bf1",
+      "brand": "Yamaha",
+      "model": "WR400FK (5BF1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr400fk (5bf1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr426fp-5ng5",
+      "brand": "Yamaha",
+      "model": "WR426FP (5NG5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr426fp (5ng5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr450f",
+      "brand": "Yamaha",
+      "model": "WR450F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr450f"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr450f-w",
+      "brand": "Yamaha",
+      "model": "WR450F(W)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr450f(w)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr450fg",
+      "brand": "Yamaha",
+      "model": "WR450FG",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr450fg"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr450fx",
+      "brand": "Yamaha",
+      "model": "WR450FX",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr450fx"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wr450fz",
+      "brand": "Yamaha",
+      "model": "WR450FZ",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wr450 fz"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-wv17pctb-2d81",
+      "brand": "Yamaha",
+      "model": "WV17Pctb (2D81)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "wv17pctb (2d81)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xj6n-y",
+      "brand": "Yamaha",
+      "model": "XJ6N (Y)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xj6 (xj6n(y))"
+        },
+        {
+          "brand": "yamaha",
+          "model": "xj6n (y)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xj6s-y",
+      "brand": "Yamaha",
+      "model": "XJ6S (Y)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xj6s (y)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xp500-4b51",
+      "brand": "Yamaha",
+      "model": "XP500 (4B51)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xp500 (4b51)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xs650se",
+      "brand": "Yamaha",
+      "model": "XS650SE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xs650se"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xsr900-mtm850",
+      "brand": "Yamaha",
+      "model": "XSR900 (MTM850)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xsr900 (mtm850)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt1200z-23p1",
+      "brand": "Yamaha",
+      "model": "XT1200Z (23P1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt1200z (23p1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt1200z-23pb",
+      "brand": "Yamaha",
+      "model": "XT1200Z (23PB)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt1200z (23pb)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt1200z-z-super-tenere",
+      "brand": "Yamaha",
+      "model": "XT1200Z(Z) Super Ténéré",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt1200z(z) super teneré"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt1200ze-super-tenere",
+      "brand": "Yamaha",
+      "model": "XT1200ZE Super Ténéré",
+      "aliases": [
+        "Super Ténéré XT1200ZE"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "super teneré xt1200ze"
+        },
+        {
+          "brand": "yamaha",
+          "model": "xt1200ze super teneré"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt225",
+      "brand": "Yamaha",
+      "model": "XT225",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt-225"
+        },
+        {
+          "brand": "yamaha",
+          "model": "xt225"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt225-4vw3",
+      "brand": "Yamaha",
+      "model": "XT225 (4VW3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt225 (4vw3)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt350",
+      "brand": "Yamaha",
+      "model": "XT350",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt350"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt500e",
+      "brand": "Yamaha",
+      "model": "XT500E",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt500e - xt600e"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt600-3tba",
+      "brand": "Yamaha",
+      "model": "XT600 (3TBA)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt600 (3tba)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt600e",
+      "brand": "Yamaha",
+      "model": "XT600E",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt500e - xt600e"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660r",
+      "brand": "Yamaha",
+      "model": "XT660R",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660r"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660r-5vkg",
+      "brand": "Yamaha",
+      "model": "XT660R (5VKG)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660r (5vkg)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660r-s",
+      "brand": "Yamaha",
+      "model": "XT660R (S)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660-r (s) xt660x (s)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660x",
+      "brand": "Yamaha",
+      "model": "XT660X",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660x"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660x-10s3",
+      "brand": "Yamaha",
+      "model": "XT660X (10S3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660x (10s3)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660x-10s5",
+      "brand": "Yamaha",
+      "model": "XT660X (10S5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660x (10s5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xt660x-s",
+      "brand": "Yamaha",
+      "model": "XT660X (S)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xt660-r (s) xt660x (s)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz-125",
+      "brand": "Yamaha",
+      "model": "XTZ-125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz-125"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz-250",
+      "brand": "Yamaha",
+      "model": "XTZ-250",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz-250"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz-750",
+      "brand": "Yamaha",
+      "model": "XTZ-750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz-750"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz125e-41b4",
+      "brand": "Yamaha",
+      "model": "XTZ125E (41B4)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz125e (41b4)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz125k-5ym2",
+      "brand": "Yamaha",
+      "model": "XTZ125K (5YM2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz125k (5ym2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz150",
+      "brand": "Yamaha",
+      "model": "XTZ150",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz 150"
+        },
+        {
+          "brand": "yamaha",
+          "model": "xtz150"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz250-20c1",
+      "brand": "Yamaha",
+      "model": "XTZ250 (20C1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz250 (20c1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz250-56d2",
+      "brand": "Yamaha",
+      "model": "XTZ250 (56D2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz250 (56d2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz250-lander",
+      "brand": "Yamaha",
+      "model": "XTZ250 Lander",
+      "aliases": [
+        "XTZ Lander"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz lander"
+        },
+        {
+          "brand": "yamaha",
+          "model": "xtz250 lander"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz250-tenere",
+      "brand": "Yamaha",
+      "model": "XTZ250 Tenere",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz250 tenere"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz660k-4ux2",
+      "brand": "Yamaha",
+      "model": "XTZ660K (4UX2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz660k (4ux2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xtz750-3sc2",
+      "brand": "Yamaha",
+      "model": "XTZ750 (3SC2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xtz750 (3sc2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv1100",
+      "brand": "Yamaha",
+      "model": "XV1100",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv1100"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv1600atp-5gad",
+      "brand": "Yamaha",
+      "model": "XV1600ATP (5GAD)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv1600atp (5gad)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv19mv-4d51",
+      "brand": "Yamaha",
+      "model": "XV19MV (4D51)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv19mv (4d51)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv250u",
+      "brand": "Yamaha",
+      "model": "XV250U",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv250u"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv535",
+      "brand": "Yamaha",
+      "model": "XV535",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv535"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv535-3btn",
+      "brand": "Yamaha",
+      "model": "XV535 (3BTN)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv535 (3btn)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xv750",
+      "brand": "Yamaha",
+      "model": "XV750",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xv750"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs1100lc",
+      "brand": "Yamaha",
+      "model": "XVS1100LC",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs1100lc"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs11awy-23s6",
+      "brand": "Yamaha",
+      "model": "XVS11AWY (23S6)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs11awy (23s6)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs13cbd-1sj2",
+      "brand": "Yamaha",
+      "model": "XVS13CBD (1SJ2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs13cbd (1sj2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs250-5kr2",
+      "brand": "Yamaha",
+      "model": "XVS250 (5KR2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs250 (5kr2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs650ak",
+      "brand": "Yamaha",
+      "model": "XVS650AK",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs650ak"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs650at-5scn",
+      "brand": "Yamaha",
+      "model": "XVS650AT (5SCN)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs650at (5scn)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs65a-3b6k",
+      "brand": "Yamaha",
+      "model": "XVS65A (3B6K)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs65a (3b6k)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs95cue",
+      "brand": "Yamaha",
+      "model": "XVS95CUE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs95cue"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs95y-5s71",
+      "brand": "Yamaha",
+      "model": "XVS95Y (5S71)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs95y (5s71)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvs95y-c-star",
+      "brand": "Yamaha",
+      "model": "XVS95Y(C) (Star)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvs95y(c) (star)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvz13at",
+      "brand": "Yamaha",
+      "model": "XVZ13AT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvz13at"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-xvz13ctsyc-1d6t",
+      "brand": "Yamaha",
+      "model": "XVZ13Ctsyc (1D6T)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "xvz13ctsyc (1d6t)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yba125-5ap1",
+      "brand": "Yamaha",
+      "model": "YBA125 (5AP1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yba125 (5ap1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-ybr125",
+      "brand": "Yamaha",
+      "model": "YBR125",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "ybr125"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-ybr125e",
+      "brand": "Yamaha",
+      "model": "YBR125E",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "ybr125e"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-ybrz-ybr125zr",
+      "brand": "Yamaha",
+      "model": "YBRZ YBR125ZR",
+      "aliases": [
+        "YBRZ YB125ZR"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "ybrz yb125zr"
+        },
+        {
+          "brand": "yamaha",
+          "model": "ybrz ybr125zr"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfa1s-5vj4",
+      "brand": "Yamaha",
+      "model": "YFA1S (5VJ4)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfa1s (5vj4)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm25ry",
+      "brand": "Yamaha",
+      "model": "YFM25RY",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm25ry"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm350rt-5yt5",
+      "brand": "Yamaha",
+      "model": "YFM350RT (5YT5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm350rt (5yt5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm350s",
+      "brand": "Yamaha",
+      "model": "YFM350S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm350s"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm350x-j",
+      "brand": "Yamaha",
+      "model": "YFM350X(J)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm350x(j)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm350xs-5nfb",
+      "brand": "Yamaha",
+      "model": "YFM350XS (5NFB)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm350xs (5nfb)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm35fxg-4kb1",
+      "brand": "Yamaha",
+      "model": "YFM35FXG (4KB1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm35fxg (4kb1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm400far",
+      "brand": "Yamaha",
+      "model": "YFM400FAR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm400far"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm400fwa-m",
+      "brand": "Yamaha",
+      "model": "YFM400FWA(M)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm400fwa(m)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm450far",
+      "brand": "Yamaha",
+      "model": "YFM450FAR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm450far"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm450fat",
+      "brand": "Yamaha",
+      "model": "YFM450FAT",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm450fat"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm660fp",
+      "brand": "Yamaha",
+      "model": "YFM660FP",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm660f(p)"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yfm660fp"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm660fr",
+      "brand": "Yamaha",
+      "model": "YFM660FR",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm660fr"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm660r-n",
+      "brand": "Yamaha",
+      "model": "YFM660R(N)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm660r(n)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm660rp-5lp5",
+      "brand": "Yamaha",
+      "model": "YFM660RP (5LP5)",
+      "aliases": [
+        "YFM660RP"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm660r(p)"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yfm660rp (5lp5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm660rs",
+      "brand": "Yamaha",
+      "model": "YFM660RS",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm660rs"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm700rv",
+      "brand": "Yamaha",
+      "model": "YFM700RV",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm700rv"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm70rspx-1s3m",
+      "brand": "Yamaha",
+      "model": "YFM70Rspx (1S3M)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm70rspx (1s3m)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfm7fgpw",
+      "brand": "Yamaha",
+      "model": "YFM7Fgpw",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfm7fgpw"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yfz350m-banshee-5fk6",
+      "brand": "Yamaha",
+      "model": "YFZ350M Banshee (5FK6)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfz350m banshee (5fk6)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yp250-5sj9",
+      "brand": "Yamaha",
+      "model": "YP250 (5SJ9)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yp250 (5sj9)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yp400a-majesty",
+      "brand": "Yamaha",
+      "model": "YP400A Majesty",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yp400a mayesty"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yw100cf-5xb5",
+      "brand": "Yamaha",
+      "model": "YW100CF (5XB5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yw100cf (5xb5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yxr7fa-42sv",
+      "brand": "Yamaha",
+      "model": "YXR7FA (42SV)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yxr7fa (42sv)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yxr7fxsepa-42sw",
+      "brand": "Yamaha",
+      "model": "YXR7Fxsepa (42SW)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yxr7fxsepa (42sw)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz125f1-4jy2",
+      "brand": "Yamaha",
+      "model": "YZ125F1 (4JY2)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz125f1 (4jy2)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz125g2",
+      "brand": "Yamaha",
+      "model": "YZ125G2",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz125g2"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz250f-x",
+      "brand": "Yamaha",
+      "model": "YZ250F(X)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz250f(x)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz250fa-17dd",
+      "brand": "Yamaha",
+      "model": "YZ250FA (17DD)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz250fa (17dd)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz250fb",
+      "brand": "Yamaha",
+      "model": "YZ250FB",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz250fb"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz250fn-5nl1",
+      "brand": "Yamaha",
+      "model": "YZ250FN (5NL1)",
+      "aliases": [
+        "YZ250FN"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz250fn"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yz250fn (5nl1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz250p-5nx1",
+      "brand": "Yamaha",
+      "model": "YZ250P (5NX1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz250p (5nx1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz400fk-5be1",
+      "brand": "Yamaha",
+      "model": "YZ400FK (5BE1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz400fk (5be1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz426f",
+      "brand": "Yamaha",
+      "model": "YZ426F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz426f"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz426fn-5jg5",
+      "brand": "Yamaha",
+      "model": "YZ426FN (5JG5)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz426fn (5jg5)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz450f",
+      "brand": "Yamaha",
+      "model": "YZ450F",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz450f"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz450f-v",
+      "brand": "Yamaha",
+      "model": "YZ450F(V)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz450f(v)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz450fe",
+      "brand": "Yamaha",
+      "model": "YZ450FE",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz450fe"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz450fr-5ta1",
+      "brand": "Yamaha",
+      "model": "YZ450FR (5TA1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz450fr (5ta1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz80f1-4es3",
+      "brand": "Yamaha",
+      "model": "YZ80F1 (4ES3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz80f1 (4es3)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz80n1-4esa",
+      "brand": "Yamaha",
+      "model": "YZ80N1 (4ESA)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz80n1 (4esa)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz85-5pa7",
+      "brand": "Yamaha",
+      "model": "YZ85 (5PA7)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz85 (5pa7)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz85lw-w",
+      "brand": "Yamaha",
+      "model": "YZ85LW(W)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz85lw(w)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yz85p-5pa1",
+      "brand": "Yamaha",
+      "model": "YZ85P (5PA1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yz85p (5pa1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1",
+      "brand": "Yamaha",
+      "model": "YZF-R1",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yfz-r1"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-1kb8",
+      "brand": "Yamaha",
+      "model": "YZF-R1 (1KB8)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1 (1kb8)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-4c88",
+      "brand": "Yamaha",
+      "model": "YZF-R1 (4C88)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1 (4c88)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-5jj1",
+      "brand": "Yamaha",
+      "model": "YZF-R1 (5JJ1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1 (5jj1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-5pw7",
+      "brand": "Yamaha",
+      "model": "YZF-R1 (5PW7)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1 (5pw7)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-m",
+      "brand": "Yamaha",
+      "model": "YZF-R1(M)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1(m)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-r",
+      "brand": "Yamaha",
+      "model": "YZF-R1(R)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1(r)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-s",
+      "brand": "Yamaha",
+      "model": "YZF-R1(S)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1(s)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1-y",
+      "brand": "Yamaha",
+      "model": "YZF-R1(Y)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1(y)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r15-54c1",
+      "brand": "Yamaha",
+      "model": "YZF-R15 (54C1)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r15 (54c1)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r15-v",
+      "brand": "Yamaha",
+      "model": "YZF-R15 V",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r15 v"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r1mf",
+      "brand": "Yamaha",
+      "model": "YZF-R1MF",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r1mf"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r3f-r3",
+      "brand": "Yamaha",
+      "model": "YZF-R3F (R3)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r3f (r3)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6",
+      "brand": "Yamaha",
+      "model": "YZF-R6",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6 (r6)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6-1jsg",
+      "brand": "Yamaha",
+      "model": "YZF-R6 (1JSG)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6 (1jsg)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6-r",
+      "brand": "Yamaha",
+      "model": "YZF-R6(R)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6(r)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6-t",
+      "brand": "Yamaha",
+      "model": "YZF-R6(T)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6(t)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6-y",
+      "brand": "Yamaha",
+      "model": "YZF-R6(Y)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6(y)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6s",
+      "brand": "Yamaha",
+      "model": "YZF-R6S",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6s"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf-r6sx",
+      "brand": "Yamaha",
+      "model": "YZF-R6SX",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf-r6sx"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzf450spx-5d3e",
+      "brand": "Yamaha",
+      "model": "YZF450SPX (5D3E)",
+      "aliases": [],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "yzf450spx (5d3e)"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-yzfr1w",
+      "brand": "Yamaha",
+      "model": "YZFR1W",
+      "aliases": [
+        "YZF-R1(W)"
+      ],
+      "sources": [
+        {
+          "brand": "yamaha",
+          "model": "r1 (yzfr1) (w)"
+        },
+        {
+          "brand": "yamaha",
+          "model": "yzfr1w"
+        }
+      ]
+    }
+  ]
+}

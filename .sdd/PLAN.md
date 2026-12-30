@@ -343,7 +343,7 @@ Also delivers: the ingestion log keeps only events from `ecta` crates, because t
 
 Also delivers: the ingestion tool only reads the saved provider key and never saves or removes one (see the WI-008 design record). If no key is saved, it stops and says to save one in the app.
 
-Also delivers: manuals are linked to catalog entries through `sources`, and an ID that is not in the catalog is refused (`adr-017`).
+Also delivers: manuals are linked to catalog entries through `sources`, and an ID that is not in the catalog is refused (`adr-017`). An old entry without a model is first completed from its decision in `catalog/decisions.json`; one that was left out is reported as skipped, with the reason.
 
 Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the planning pull request:
 - PDFium returns text in the order the PDF writes it, so tables and columns can come out scrambled. Ordering by position needs its own design and test before passages are made from such pages.

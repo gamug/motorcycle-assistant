@@ -1,0 +1,1975 @@
+{
+  "schema": 1,
+  "version": 1,
+  "brands": {
+    "akt": "AKT",
+    "aprilia": "Aprilia",
+    "bajaj": "Bajaj",
+    "benelli": "Benelli",
+    "bmw": "BMW",
+    "can-am": "Can-Am",
+    "cfmoto": "CFMoto",
+    "ducati": "Ducati",
+    "harley davidson": "Harley-Davidson",
+    "hero": "Hero",
+    "honda": "Honda",
+    "husqvarna": "Husqvarna",
+    "italika": "Italika",
+    "kawasaki": "Kawasaki",
+    "keeway": "Keeway",
+    "ktm": "KTM",
+    "kymco": "Kymco",
+    "longjia": "Longjia",
+    "royal enfield": "Royal Enfield",
+    "suzuki": "Suzuki",
+    "sym": "SYM",
+    "triumph": "Triumph",
+    "tvs": "TVS",
+    "victory": "Victory",
+    "yamaha": "Yamaha"
+  },
+  "decisions": [
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "akt", "model": "ak150rtx"},
+        {"brand": "akt", "model": "rtx 150"}
+      ],
+      "entries": [
+        {"model": "RTX 150", "aliases": ["AK150RTX"]}
+      ],
+      "reason": "One motorcycle, with and without the prefix AK.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/?s=rtx+150"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "akt", "model": "dynamic 125"},
+        {"brand": "akt", "model": "ak125 dynamic"},
+        {"brand": "akt", "model": "dynamics ak125"}
+      ],
+      "entries": [
+        {"model": "Dynamic 125", "aliases": ["AK125 Dynamic"]}
+      ],
+      "reason": "One scooter: AK125 is the brand's own prefix, and the words change place.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.elcarrocolombiano.com/dos-ruedas/akt-dynamic-125-se-renueva-para-2022-precios-versiones-y-caracteristicas/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "akt", "model": "endervour"}
+      ],
+      "entries": [
+        {"model": "Endeavour"}
+      ],
+      "reason": "No AKT with this name or a similar one was found. The owner chose on 2026-12-30: keep the name, spelled Endeavour.",
+      "decided_by": "owner",
+      "evidence": []
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "akt", "model": "evo ne 125 - 150"}
+      ],
+      "entries": [
+        {"model": "Evo NE 125"},
+        {"model": "Evo NE 150"}
+      ],
+      "reason": "Two engine sizes of the second generation of the Evo.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/bajo-cilindraje/akt-evo-150-ne-mas-poder-con-rasgos-de-grande-pruebas-testdrive/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "akt", "model": "evo r3"},
+        {"brand": "akt", "model": "evo r3 125-150"}
+      ],
+      "entries": [
+        {"model": "Evo R3 125"},
+        {"model": "Evo R3 150"}
+      ],
+      "reason": "The R3 is sold with 125 and with 150, and the name without a size may be either.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/bajo-cilindraje/akt-evo-r3-la-tercera-generacion/"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "akt", "model": "flex 125"},
+        {"brand": "akt", "model": "flex cyclone"}
+      ],
+      "reason": "A shop lists parts for \"Flex 125\" and \"Flex 125 Cyclone\" as two references. Nothing proves that they are one motorcycle, so they stay apart.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motoperformance.shop/producto/arbol-de-levas-akt-flex-125/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "akt", "model": "new evo 125-150"}
+      ],
+      "entries": [
+        {"model": "Evo NE 125"},
+        {"model": "Evo NE 150"}
+      ],
+      "reason": "It may be the Evo NE, the second generation of the Evo; no page says that NE means New Evo. The owner chose on 2026-12-30: the same motorcycles as Evo NE 125 and Evo NE 150.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://publimotos.com/bajo-cilindraje/akt-evo-150-ne-mas-poder-con-rasgos-de-grande-pruebas-testdrive/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "akt", "model": "rockz 125"}
+      ],
+      "entries": [
+        {"brand": "TVS", "model": "Rockz 125"}
+      ],
+      "reason": "The Rockz 125 is a TVS. It was presented in Colombia together with AKT's motorcycles.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.demotos.com.co/noticias-de-motos/akt-tvsf2r/",
+        "https://wheeltek.com.ph/vehicles/rockz-125/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "akt", "model": "tt 250 adventour"},
+        {"brand": "akt", "model": "tt adventour 250"}
+      ],
+      "entries": [
+        {"model": "TT 250 Adventour", "aliases": ["TT Adventour 250"]}
+      ],
+      "reason": "The same words in another order; Adventour is how AKT writes it. The versions with carburettor and with injection keep entries of their own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://bikes4sale.com/details/akt-motos/tt-250-adventour-fi"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "akt", "model": "ttr - ttx 180 - 200"}
+      ],
+      "entries": [
+        {"model": "TTR 180"},
+        {"model": "TTR 200"},
+        {"model": "TTX 180"},
+        {"model": "TTX 200"}
+      ],
+      "reason": "Two motorcycles, each with two engine sizes: all four are sold.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/bajo-cilindraje/akt-ttx-180-una-supermotard-urbana-divertida-de-manejar/",
+        "https://motos.tucarro.com.co/akt/ttx-200-2020",
+        "https://www.galgo.com/co/motos/CO942-akt-motos-ttr-200"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "akt", "model": "ttr 125 - 150"}
+      ],
+      "entries": [
+        {"model": "TTR 125"},
+        {"model": "TTR 150"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/actualidad/el-renovado-e-impactante-diseno-de-la-akt-ttr-125/",
+        "https://www.mercadolibre.com.co/monoshock--amortiguador-akt-ttr125--150--180/up/MCOU2411972087"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "aprilia", "model": "svx rvx 450-550"}
+      ],
+      "entries": [
+        {"model": "SXV 450"},
+        {"model": "SXV 550"},
+        {"model": "RXV 450"},
+        {"model": "RXV 550"}
+      ],
+      "reason": "Misspelled: they are the SXV and the RXV, each with two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Aprilia_SXV"
+      ]
+    },
+    {
+      "kind": "leave out",
+      "sources": [
+        {"brand": "bajaj", "model": null}
+      ],
+      "reason": "no model",
+      "decided_by": "owner",
+      "evidence": []
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "bajaj", "model": "baja boxer bm100"}
+      ],
+      "entries": [
+        {"model": "Boxer BM100"}
+      ],
+      "reason": "Baja is a misspelling of the brand.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bajajauto.com/en-co/bikes"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "baja boxer ct100"},
+        {"brand": "bajaj", "model": "boxer ct 100"}
+      ],
+      "entries": [
+        {"model": "Boxer CT100"}
+      ],
+      "reason": "Baja is a misspelling of the brand.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bajajauto.com/en-co/bikes"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "bajaj", "model": "boxer (ks - es - titanium)"}
+      ],
+      "reason": "KS and ES are the kick and the electric starter, and Titanium is a version with more equipment. The name has no engine size, so a split would guess which Boxer each one is.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bajajauto.com/en-co/bikes",
+        "https://bimotos.com/moto/bajaj-boxer-es-titannium"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "discover 125 st"},
+        {"brand": "bajaj", "model": "discover 125st"}
+      ],
+      "entries": [
+        {"model": "Discover 125ST"}
+      ],
+      "reason": "Only the space differs.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Discover"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "discover 125st-r"},
+        {"brand": "bajaj", "model": "discover str 125"}
+      ],
+      "entries": [
+        {"model": "Discover 125ST-R", "aliases": ["Discover STR 125"]}
+      ],
+      "reason": "The words change place. The ST-R is a version of its own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://colombia.globalbajaj.com/en/BRANDS/Discover/Discover-125-ST-R"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "bajaj", "model": "dominar 400 ud all new"},
+        {"brand": "bajaj", "model": "dominar 400 ug all new"}
+      ],
+      "reason": "UG is the version of 2019, with another engine and fork. No page names a UD: it may be a misspelling of UG, but nothing proves it, so the two stay apart.",
+      "decided_by": "web",
+      "evidence": [
+        "https://bikeindia.in/?p=33503"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "platina 100 1"},
+        {"brand": "bajaj", "model": "platina 100 2"}
+      ],
+      "entries": [
+        {"model": "Platina 100"}
+      ],
+      "reason": "The last number may be a part of the old name with no meaning, or a version of the motorcycle. The owner chose on 2026-12-30: merge both as Platina 100.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Platina"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "bajaj", "model": "platino 125"},
+        {"brand": "bajaj", "model": "platino 125 drl"},
+        {"brand": "bajaj", "model": "platino 125ug"}
+      ],
+      "reason": "Not a misspelling of Platina: the motorcycle is called Platino in Colombia. DRL and UG are later versions.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/?s=platino"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "puilsar rs200"},
+        {"brand": "bajaj", "model": "pulsar rs200"}
+      ],
+      "entries": [
+        {"model": "Pulsar RS200"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar 135"},
+        {"brand": "bajaj", "model": "pulsar 135ls"}
+      ],
+      "entries": [
+        {"model": "Pulsar 135LS", "aliases": ["Pulsar 135"]}
+      ],
+      "reason": "The LS is the only Pulsar with 135.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar 150 - 180"}
+      ],
+      "entries": [
+        {"model": "Pulsar 150"},
+        {"model": "Pulsar 180"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar 150 ns-as"},
+        {"brand": "bajaj", "model": "pulsar ns150 - as150"}
+      ],
+      "entries": [
+        {"model": "Pulsar NS150"},
+        {"model": "Pulsar AS150"}
+      ],
+      "reason": "Two motorcycles, the NS and the AS.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar",
+        "https://www.elcarrocolombiano.com/dos-ruedas/auteco-presenta-la-nueva-pulsar-ns150/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar as200 ns 200"},
+        {"brand": "bajaj", "model": "pulsar as200 ns200"},
+        {"brand": "bajaj", "model": "pulsar ns200 - as200"}
+      ],
+      "entries": [
+        {"model": "Pulsar NS200"},
+        {"model": "Pulsar AS200"}
+      ],
+      "reason": "Two motorcycles, the NS and the AS.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar"
+      ]
+    },
+    {
+      "kind": "leave out",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar ii"}
+      ],
+      "reason": "No Pulsar with this name was found, and there is no engine size. The owner chose on 2026-12-30: leave it out until its engine size is known.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Bajaj_Pulsar"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bajaj", "model": "pulsar ns 160"},
+        {"brand": "bajaj", "model": "pulsar ns160"}
+      ],
+      "entries": [
+        {"model": "Pulsar NS160"}
+      ],
+      "reason": "Only the space differs. The version with injection keeps an entry of its own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.drivespark.com/bikes/bajaj/pulsar-ns160/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "benelli", "model": "tnt 25 - 251s"}
+      ],
+      "entries": [
+        {"model": "TNT 25"},
+        {"model": "251S"}
+      ],
+      "reason": "Two model names. Both are sold under their own names.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motorradundreisen.de/motorraddatenbank/benelli/tnt-25-13993.html",
+        "https://autoweb.com.ar/2023/05/17/benelli-lanza-la-251s-en-la-argentina/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "bmw", "model": "-f700gs"}
+      ],
+      "entries": [
+        {"model": "F700GS"}
+      ],
+      "reason": "A hyphen too many.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/BMW_F800GS"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "bmw", "model": "-f800gs"},
+        {"brand": "bmw", "model": "f800gs"}
+      ],
+      "entries": [
+        {"model": "F800GS"}
+      ],
+      "reason": "A hyphen too many.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/BMW_F800GS"
+      ]
+    },
+    {
+      "kind": "leave out",
+      "sources": [
+        {"brand": "bmw", "model": "650"}
+      ],
+      "reason": "Only a number: BMW has several 650 motorcycles. The owner chose on 2026-12-30: leave it out until its motorcycle is known.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/BMW_F650_single"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "bmw", "model": "f650 (gs-gs dakar)"}
+      ],
+      "entries": [
+        {"model": "F650GS"},
+        {"model": "F650GS Dakar"}
+      ],
+      "reason": "Two motorcycles: the Dakar has another front wheel and suspension.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/BMW_F650_single"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "bmw", "model": "r850 - r1100(rt-rs-gs-r)"}
+      ],
+      "entries": [
+        {"model": "R850RT"},
+        {"model": "R850GS"},
+        {"model": "R850R"},
+        {"model": "R1100RT"},
+        {"model": "R1100RS"},
+        {"model": "R1100GS"},
+        {"model": "R1100R"}
+      ],
+      "reason": "One name for the family. There is no page for an R850RS, so it gets no entry.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/BMW_R1100R",
+        "https://en.wikipedia.org/wiki/BMW_R1100GS",
+        "https://en.wikipedia.org/wiki/BMW_R1100RS",
+        "https://en.wikipedia.org/wiki/BMW_R1100RT"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "can-am", "model": "canam spydr rs"}
+      ],
+      "entries": [
+        {"model": "Spyder RS"}
+      ],
+      "reason": "Misspelled, and with the brand inside the model.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Can-Am_Spyder"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "can-am", "model": "canam spydr rt"}
+      ],
+      "entries": [
+        {"model": "Spyder RT"}
+      ],
+      "reason": "Misspelled, and with the brand inside the model.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Can-Am_Spyder"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "can-am", "model": "canam spydr st"}
+      ],
+      "entries": [
+        {"model": "Spyder ST"}
+      ],
+      "reason": "Misspelled, and with the brand inside the model.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Can-Am_Spyder"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "cfmoto", "model": "cf400-acf650-7b"}
+      ],
+      "entries": [
+        {"model": "NK 400 CF400-A"},
+        {"model": "NK650 CF650-7B"}
+      ],
+      "reason": "Two factory codes written together, CF400-A and CF650-7B. The first is the code of the NK 400 in the same list, and CF650-7B is a 650 NK, which a shop lists only for the Euro 4 version of 2017 to 2020. So the code is not of every NK650, and that name keeps an entry of its own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.louis.eu/en/bike-database/cfmoto-650-nk-euro-4/cf650-7b/3519"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "cfmoto", "model": "cf650-3"},
+        {"brand": "cfmoto", "model": "mt 650 cf650-3"}
+      ],
+      "entries": [
+        {"model": "MT 650 CF650-3", "aliases": ["CF650-3"]}
+      ],
+      "reason": "The same factory code, with and without the name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bikesales.com.au/editorial/details/2017-cfmoto-650mt-107082/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "cfmoto", "model": "zforce 1"}
+      ],
+      "entries": [
+        {"model": "ZForce 1000"}
+      ],
+      "reason": "The name may be cut: the ZForce 1000 exists, and no ZForce 1 was found. The owner chose on 2026-12-30: ZForce 1000.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/CFMoto"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "harley davidson", "model": "sporter (59-85 v-twins 86-87) glides &electra glides (59-84) evolution v-twins (84-86)"}
+      ],
+      "entries": [
+        {"model": "Sportster"},
+        {"model": "Duo Glide"},
+        {"model": "Electra Glide"},
+        {"model": "Evolution Big Twin"}
+      ],
+      "reason": "One name for four families. The years are those of the manual and are not part of a model name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/List_of_Harley-Davidson_motorcycles"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "hero", "model": "honda cd100"}
+      ],
+      "entries": [
+        {"model": "CD100"}
+      ],
+      "reason": "Hero Honda was the brand.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Hero_MotoCorp"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "hero", "model": "karizma zmr"},
+        {"brand": "hero", "model": "karizma zmr 225"}
+      ],
+      "entries": [
+        {"model": "Karizma ZMR", "aliases": ["Karizma ZMR 225"]}
+      ],
+      "reason": "The ZMR has one engine size, 223 cc, rounded to 225.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Hero_Honda_Karizma"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "hero", "model": "pasion pro"}
+      ],
+      "entries": [
+        {"model": "Passion Pro"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Hero_Passion"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "hero", "model": "volta bcn-1505216"}
+      ],
+      "entries": [
+        {"brand": "Volta", "model": "BCN"}
+      ],
+      "reason": "The Volta BCN is an electric motorcycle of the brand Volta Motorbikes, not of Hero. The number was not found. The owner chose on 2026-12-30: brand Volta, model BCN.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://soymotero.net/motos/volta-motorbikes/bcn-sport/"
+      ]
+    },
+    {
+      "kind": "leave out",
+      "sources": [
+        {"brand": "honda", "model": null}
+      ],
+      "reason": "no model",
+      "decided_by": "owner",
+      "evidence": []
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "honda", "model": "africa tiwn crf 1000l"},
+        {"brand": "honda", "model": "africa twin crf1000"}
+      ],
+      "entries": [
+        {"model": "Africa Twin CRF1000L", "aliases": ["Africa Twin CRF1000"]}
+      ],
+      "reason": "Misspelled; the CRF1000 is the CRF1000L.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_CRF1000"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "honda", "model": "africa twin crf1000 adventure"}
+      ],
+      "reason": "The Adventure Sports is a version of its own, with another tank and suspension.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_CRF1000"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "honda", "model": "cb125e e-storm"},
+        {"brand": "honda", "model": "estorm"}
+      ],
+      "entries": [
+        {"model": "CB125E E-Storm", "aliases": ["E-Storm"]}
+      ],
+      "reason": "One motorcycle: parts are sold for E-Storm 125 and CB125E as the same.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/bajo-cilindraje/honda-e-storm/",
+        "https://articulo.mercadolibre.com.co/MCO-474578275-pastillas-delanteras-honda-e-storm-125-cb125-e-_JM"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "honda", "model": "cbx250"},
+        {"brand": "honda", "model": "cbx250 twister"}
+      ],
+      "entries": [
+        {"model": "CBX250 Twister", "aliases": ["CBX250"]}
+      ],
+      "reason": "The Twister is the only CBX250. The CB250 Twister is a later motorcycle and keeps its entry.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motorcyclespecs.co.za/model/Honda/honda_cbx250_twister.htm"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "cg125 titan ks-es cargo"},
+        {"brand": "honda", "model": "cg125 titan ks-es-kse cargo"},
+        {"brand": "honda", "model": "cg125 titan- cargo"}
+      ],
+      "entries": [
+        {"model": "CG125 Titan"},
+        {"model": "CG125 Cargo"}
+      ],
+      "reason": "Two motorcycles, the Titan and the Cargo. KS, ES and KSE are the ways to start one.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motonline.com.br/noticia/cg125-cargo-resistencia-e-simplicidade-para-o-trabalho-diario/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "crf150r-rb"}
+      ],
+      "entries": [
+        {"model": "CRF150R"},
+        {"model": "CRF150RB"}
+      ],
+      "reason": "Two versions with their own names: the RB has bigger wheels.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_CRF150R"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "eco deluxe cd deluxe - cd dawn"}
+      ],
+      "entries": [
+        {"model": "Eco Deluxe CD Deluxe"},
+        {"model": "CD Dawn"}
+      ],
+      "reason": "Two motorcycles of Hero Honda.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.autocarpro.in/news-national/cd-range-facelift-2521"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "honda", "model": "nxr 125"},
+        {"brand": "honda", "model": "nxr125 bross"}
+      ],
+      "entries": [
+        {"model": "NXR125 Bros", "aliases": ["NXR125"]}
+      ],
+      "reason": "Misspelled; the NXR125 is sold as Bros in Brazil.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motorradundreisen.de/motorraddatenbank/honda/nxr125-11590.html"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "honda", "model": "pasion 100"}
+      ],
+      "entries": [
+        {"model": "Passion 100"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Hero_Passion"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "honda", "model": "shadow vt1100 (85-98)"}
+      ],
+      "entries": [
+        {"model": "Shadow VT1100"}
+      ],
+      "reason": "The years are those of the manual and are not part of the name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_Shadow"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "shadow vt1100c (97-03) vt1100t (98-01)"}
+      ],
+      "entries": [
+        {"model": "Shadow VT1100C"},
+        {"model": "Shadow VT1100T"}
+      ],
+      "reason": "Two motorcycles. The years are those of the manual.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_Shadow"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "shadow vt700 (84-85) vt750 (83)"}
+      ],
+      "entries": [
+        {"model": "Shadow VT700"},
+        {"model": "Shadow VT750"}
+      ],
+      "reason": "Two engine sizes. The years are those of the manual.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_Shadow"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "honda", "model": "vf700f (84-85) vf750f (83-84)"}
+      ],
+      "entries": [
+        {"model": "VF700F"},
+        {"model": "VF750F"}
+      ],
+      "reason": "Two engine sizes. The years are those of the manual.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_VF_and_VFR"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "honda", "model": "xr300a"},
+        {"brand": "honda", "model": "xre300a"}
+      ],
+      "entries": [
+        {"model": "XRE300A"}
+      ],
+      "reason": "No XR300A was found. It may be the XRE300A, which exists, or an XR300L. The owner chose on 2026-12-30: merge with XRE300A.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Honda_XRE300"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "italika", "model": "tank sport (gy6 50cc-150cc)"}
+      ],
+      "entries": [
+        {"model": "Tank Sport GY6"}
+      ],
+      "reason": "Tank Sports is a brand of its own, and no Italika with this name was found. GY6 is an engine that many scooters use. The owner chose on 2026-12-30: keep it as one entry of Italika, Tank Sport GY6.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://www.motorradundreisen.de/motorraddatenbank/tank-sports/sporty-150-23997.html"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "kawasaki", "model": "cersys 1000"},
+        {"brand": "kawasaki", "model": "versys 1000"}
+      ],
+      "entries": [
+        {"model": "Versys 1000"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_Versys"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "kawasaki", "model": "kaze zx130"},
+        {"brand": "kawasaki", "model": "zx130"}
+      ],
+      "entries": [
+        {"model": "Kaze ZX130", "aliases": ["ZX130"]}
+      ],
+      "reason": "One motorcycle: the ZX130 belongs to the Kaze family.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/List_of_Kawasaki_motorcycles"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "kawasaki", "model": "klr 650"},
+        {"brand": "kawasaki", "model": "klr650"}
+      ],
+      "entries": [
+        {"model": "KLR650"}
+      ],
+      "reason": "Only the space differs.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_KLR650"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kawasaki", "model": "klx150 (l-s)"}
+      ],
+      "entries": [
+        {"model": "KLX150L"},
+        {"model": "KLX150S"}
+      ],
+      "reason": "Two versions with their own names and wheels.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bikesales.com.au/editorial/details/first-ride-kawasaki-klx150l-43833/",
+        "https://young-machine.com/2023/02/13/432479/2/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kawasaki", "model": "kx125-250 (kx125m7f)"}
+      ],
+      "entries": [
+        {"model": "KX125 (KX125M7F)"},
+        {"model": "KX250 (KX250R7F)"}
+      ],
+      "reason": "Two motorcycles. KX125M7F is the code of the KX125; the KX250 with the same ending, 7F, is KX250R7F in the same list.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_KX250"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kawasaki", "model": "kx85 kx85-ii kx100"}
+      ],
+      "entries": [
+        {"model": "KX85"},
+        {"model": "KX85-II"},
+        {"model": "KX100"}
+      ],
+      "reason": "Three motorcycles.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.cycleworld.com/2013/09/19/2014-kawasaki-kx85-and-kx100-first-look-review/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "kawasaki", "model": "ninja 65or (ex650b7f)"}
+      ],
+      "entries": [
+        {"model": "Ninja 650R (EX650B7F)"}
+      ],
+      "reason": "The letter o in place of a zero.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_Ninja_650R"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "kawasaki", "model": "versys x 300"},
+        {"brand": "kawasaki", "model": "versys x-300"},
+        {"brand": "kawasaki", "model": "versys-x 300"}
+      ],
+      "entries": [
+        {"model": "Versys-X 300"}
+      ],
+      "reason": "Only the hyphen changes place.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_Versys-X_250/300"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "kawasaki", "model": "versysy (kle650a7f)"}
+      ],
+      "entries": [
+        {"model": "Versys 650 (KLE650A7F)"}
+      ],
+      "reason": "Misspelled; KLE650 is the code of the Versys 650.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kawasaki_Versys_650"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kawasaki", "model": "victor (s-m)"},
+        {"brand": "kawasaki", "model": "victor m-s"}
+      ],
+      "entries": [
+        {"model": "Victor S"},
+        {"model": "Victor M"}
+      ],
+      "reason": "Two versions with their own names: in Colombia the S has a drum rear brake and the M a disc, with other wheels.",
+      "decided_by": "web",
+      "evidence": [
+        "https://comotos.co/kawasaki-victor-150-m-s-ninja-150-ss/",
+        "https://demotos.com.co/pruebas-de-manejo/kawasaki-victor-adrenalina-pura/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "kawasaki", "model": "z800"},
+        {"brand": "kawasaki", "model": "zr800"}
+      ],
+      "entries": [
+        {"model": "Z800", "aliases": ["ZR800"]}
+      ],
+      "reason": "ZR800 is the factory code of every Z800, without a model year.",
+      "decided_by": "web",
+      "evidence": [
+        "https://louis.eu/magazin/rund-ums-bike/bike-datenbank/kawasaki-z-800/zr800a/3010"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "keeway", "model": "tx rkv"}
+      ],
+      "entries": [
+        {"model": "TX200"},
+        {"model": "RKV 200"}
+      ],
+      "reason": "TX and RKV are two different motorcycles, and there is no engine size. The owner chose on 2026-12-30: split into TX200 and RKV 200.",
+      "decided_by": "owner",
+      "evidence": []
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "ktm", "model": "exc 250 450"}
+      ],
+      "entries": [
+        {"model": "250 EXC", "aliases": ["EXC 250"]},
+        {"model": "450 EXC", "aliases": ["EXC 450"]}
+      ],
+      "reason": "Two motorcycles.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/KTM_450_EXC"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "kymco", "model": "agilitt rs"}
+      ],
+      "entries": [
+        {"model": "Agility RS"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.bikesales.com.au/editorial/details/2020-kymco-agility-rs-125-released-123524/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kymco", "model": "agility (fly - naked - xtreme) 125"}
+      ],
+      "entries": [
+        {"model": "Fly 125"},
+        {"model": "Agility 125 Naked"},
+        {"model": "Agility 125 Xtreme"}
+      ],
+      "reason": "Three scooters with their own names.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/tienda/producto/regulador-agility-125-rs-naked-digital-2-0-xtreme-fly-125-150-city-150-genui-scooter/",
+        "https://publimotos.com/tienda/producto/valvula-adm-y-escsellos-agility-125-rs-naked-xtreme-all-new-150-like-urban-city-150-fly-125-150-rocket-125/"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kymco", "model": "agility 1215-150"}
+      ],
+      "entries": [
+        {"model": "Agility 125"},
+        {"model": "Agility 150"}
+      ],
+      "reason": "Two engine sizes; 1215 is a misspelling of 125.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kymco"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kymco", "model": "agility 125 naked xtrem"}
+      ],
+      "entries": [
+        {"model": "Agility 125 Naked"},
+        {"model": "Agility 125 Xtreme"}
+      ],
+      "reason": "Two scooters; Xtreme is misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/tienda/producto/regulador-agility-125-rs-naked-digital-2-0-xtreme-fly-125-150-city-150-genui-scooter/",
+        "https://publimotos.com/tienda/producto/valvula-adm-y-escsellos-agility-125-rs-naked-xtreme-all-new-150-like-urban-city-150-fly-125-150-rocket-125/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "kymco", "model": "aglity 50"}
+      ],
+      "entries": [
+        {"model": "Agility 50"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Kymco"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "kymco", "model": "fly 125-150"}
+      ],
+      "entries": [
+        {"model": "Fly 125"},
+        {"model": "Fly 150"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/tienda/producto/regulador-agility-125-rs-naked-digital-2-0-xtreme-fly-125-150-city-150-genui-scooter/",
+        "https://publimotos.com/tienda/producto/valvula-adm-y-escsellos-agility-125-rs-naked-xtreme-all-new-150-like-urban-city-150-fly-125-150-rocket-125/"
+      ]
+    },
+    {
+      "kind": "leave out",
+      "sources": [
+        {"brand": "longjia", "model": "motorcycle"}
+      ],
+      "reason": "Not a model name. Two old entries have it. The owner chose on 2026-12-30: leave both out until their motorcycles are known.",
+      "decided_by": "owner",
+      "evidence": []
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "royal enfield", "model": "royal endfield interceptor 650"}
+      ],
+      "entries": [
+        {"model": "Interceptor 650"}
+      ],
+      "reason": "Misspelled, and with the brand inside the model.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "suzuki", "model": "dr750s-800s"}
+      ],
+      "entries": [
+        {"model": "DR750S"},
+        {"model": "DR800S"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_DR800S"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "suzuki", "model": "gs125 - en125"}
+      ],
+      "entries": [
+        {"model": "GS125"},
+        {"model": "EN125"}
+      ],
+      "reason": "Two motorcycles.",
+      "decided_by": "web",
+      "evidence": [
+        "https://suzukicycles.org/GS-series/GS125.shtml",
+        "https://suzukicycles.org/EN-series/EN125.shtml"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "suzuki", "model": "gsf650 (a-s-sa-f)(k7)"}
+      ],
+      "reason": "A, S and SA are versions of one Bandit: with ABS, with a fairing, and with both. No GSF650F was found: the F may be the GSX650F, a motorcycle of 2008. A split would guess, so the name stays whole.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_Bandit_series"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "suzuki", "model": "gsx-r750 gsx-r1000"}
+      ],
+      "entries": [
+        {"model": "GSX-R750"},
+        {"model": "GSX-R1000"}
+      ],
+      "reason": "Two motorcycles.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_GSX-R1000"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "suzuki", "model": "gsx150"},
+        {"brand": "suzuki", "model": "gsx150 gixxer"}
+      ],
+      "entries": [
+        {"model": "GSX150 Gixxer", "aliases": ["GSX150"]}
+      ],
+      "reason": "Two pages of Suzuki are titled GSX150 and call that motorcycle the Gixxer. The version with injection keeps an entry of its own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.suzuki.co.nz/motorcycles/model/gsx150/lams",
+        "https://suzukimotorcycle.co.za/bikes/street-bikes/gsx150a/"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "suzuki", "model": "gsxr 750 (k8-k9)"},
+        {"brand": "suzuki", "model": "gsxr750 (k8)"}
+      ],
+      "reason": "K8 and K9 are model years, 2008 and 2009. One name covers one year and the other two, so they stay apart.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_GSX-R750"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "suzuki", "model": "gsxr750 (k2-k3)"},
+        {"brand": "suzuki", "model": "v-strom dl650 (k4-k5)"},
+        {"brand": "suzuki", "model": "vivax 115 (k4-k5-k6)"}
+      ],
+      "reason": "K and a number are Suzuki's model years. Each range is of one motorcycle.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_GSX-R750"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "suzuki", "model": "gw250"},
+        {"brand": "suzuki", "model": "inazuma gw250"}
+      ],
+      "entries": [
+        {"model": "Inazuma GW250", "aliases": ["GW250", "Inazuma 250"]}
+      ],
+      "reason": "The GW250 is called Inazuma 250.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_GW250"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "suzuki", "model": "v-strom 650"},
+        {"brand": "suzuki", "model": "v-strom dl650"}
+      ],
+      "entries": [
+        {"model": "V-Strom DL650", "aliases": ["V-Strom 650"]}
+      ],
+      "reason": "DL650 is the factory code of every V-Strom 650, without a model year. The names with a year or with ABS keep entries of their own.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Suzuki_V-Strom_650"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "sym", "model": "fiddie ii 125 (aw12w)"}
+      ],
+      "entries": [
+        {"model": "Fiddle II 125 (AW12W)"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motorcyclespecs.co.za/model/SYM/SYM%20Fiddle%20II%20125.htm"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "sym", "model": "fiddie ii 50 (aw05w-6)"}
+      ],
+      "entries": [
+        {"model": "Fiddle II 50 (AW05W-6)"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/SYM_Motors"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "hd125-200"}
+      ],
+      "entries": [
+        {"model": "HD125"},
+        {"model": "HD200"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motorcyclenews.com/news/new-bikes/2005/november/new-sym-scooters",
+        "https://en.wikipedia.org/wiki/SYM_Motors"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "jet 50-100"}
+      ],
+      "entries": [
+        {"model": "Jet 50"},
+        {"model": "Jet 100"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motorcyclenews.com/news/new-bikes/2005/november/new-sym-scooters",
+        "https://en.wikipedia.org/wiki/SYM_Motors"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "joyride 125-200i evo x`pro rv125-200 efi"}
+      ],
+      "entries": [
+        {"model": "Joyride 125 Evo"},
+        {"model": "Joyride 200i Evo"},
+        {"model": "Joyride 125 RV"},
+        {"model": "Joyride 200 RV"}
+      ],
+      "reason": "Two versions, the Evo and the RV, each with two engine sizes. The damaged part, X`Pro, was not found as part of a Joyride's name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motorcyclespecs.co.za/model/SYM/SYM%20Joyride%20125%20evo.htm",
+        "https://motorcyclespecs.co.za/model/SYM/SYM%20Joyride%20200i%20evo.htm",
+        "https://www.motorradundreisen.de/motorraddatenbank/sym/joyride-200-rv-23868.html"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "lm25w5 - lm30w"}
+      ],
+      "entries": [
+        {"model": "LM25W5", "aliases": ["GTS 250"]},
+        {"model": "LM30W", "aliases": ["GTS 300"]}
+      ],
+      "reason": "Two factory codes: LM25 is the GTS 250 and LM30 the GTS 300.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motorgenic.com/2005-2011-sym-joymax-gts-250-300-evo-lm25-lm30-12v-triphase-regulator-rectifier-31600-hma-000-010-020-generic"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "mio 50-100"}
+      ],
+      "entries": [
+        {"model": "Mio 50"},
+        {"model": "Mio 100"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/SYM_Motors"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "sym", "model": "vs150 - vs2"}
+      ],
+      "entries": [
+        {"model": "VS150"},
+        {"model": "VS Excel II 150"}
+      ],
+      "reason": "The VS150 exists; no VS2 was found. It may be the VS Excel II 150. The owner chose on 2026-12-30: split into VS150 and VS Excel II 150.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://motorcyclespecs.co.za/model/SYM/SYM%20VS%20150.htm"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "tvs", "model": "apache 160"}
+      ],
+      "reason": "It may be the RTR 160 or the RTR 160 4V, so it is not merged with either.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/TVS_Apache"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "tvs", "model": "apache 160-200 cc"}
+      ],
+      "entries": [
+        {"model": "Apache 160"},
+        {"model": "Apache RTR200 4V"}
+      ],
+      "reason": "Two engine sizes. The RTR 200 4V is the only Apache with 200.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/TVS_Apache"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "tvs", "model": "apache 180"},
+        {"brand": "tvs", "model": "apache rtr180"}
+      ],
+      "entries": [
+        {"model": "Apache RTR180", "aliases": ["Apache 180"]}
+      ],
+      "reason": "The RTR is the only Apache with 180.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/TVS_Apache"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "tvs", "model": "apache 310 rr"},
+        {"brand": "tvs", "model": "apache rr310"}
+      ],
+      "entries": [
+        {"model": "Apache RR310", "aliases": ["Apache 310 RR"]}
+      ],
+      "reason": "The words change place.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/TVS_Apache"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "tvs", "model": "apache rtr160-180"}
+      ],
+      "entries": [
+        {"model": "Apache RTR160"},
+        {"model": "Apache RTR180"}
+      ],
+      "reason": "Two engine sizes.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/TVS_Apache"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "victory", "model": "mrx 125-150"},
+        {"brand": "victory", "model": "mrx 125-150 1029"}
+      ],
+      "entries": [
+        {"model": "MRX 125"},
+        {"model": "MRX 150"}
+      ],
+      "reason": "Two engine sizes. The number 1029 is not part of a model name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.elcarrocolombiano.com/motos/auteco-mobility-presenta-las-nuevas-victory-mrx-150-y-mrx-125-tipo-enduro/"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "yamaha", "model": "fz6-s(t)"},
+        {"brand": "yamaha", "model": "fzs1000(r) (fz1)"},
+        {"brand": "yamaha", "model": "mt01(w)"},
+        {"brand": "yamaha", "model": "tdm900(p)"},
+        {"brand": "yamaha", "model": "tdm900(r)"},
+        {"brand": "yamaha", "model": "tdm900(s)"},
+        {"brand": "yamaha", "model": "tt-r50e(b)"},
+        {"brand": "yamaha", "model": "wr250f(e)"},
+        {"brand": "yamaha", "model": "wr450f(w)"},
+        {"brand": "yamaha", "model": "yfm350x(j)"},
+        {"brand": "yamaha", "model": "yfm400fwa(m)"},
+        {"brand": "yamaha", "model": "yfm660r(n)"},
+        {"brand": "yamaha", "model": "yz250f(x)"},
+        {"brand": "yamaha", "model": "yz450f(v)"},
+        {"brand": "yamaha", "model": "yz85lw(w)"},
+        {"brand": "yamaha", "model": "yzf-r1(m)"},
+        {"brand": "yamaha", "model": "yzf-r1(r)"},
+        {"brand": "yamaha", "model": "yzf-r1(s)"},
+        {"brand": "yamaha", "model": "yzf-r1(y)"},
+        {"brand": "yamaha", "model": "yzf-r6(r)"},
+        {"brand": "yamaha", "model": "yzf-r6(t)"},
+        {"brand": "yamaha", "model": "yzf-r6(y)"}
+      ],
+      "reason": "The letter in parentheses is Yamaha's model year. Years of one model can have other values, so each keeps its entry.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "fzs10x (3c3l) (2)"}
+      ],
+      "entries": [
+        {"model": "FZS10X (3C3L)"}
+      ],
+      "reason": "The FZS10X is the FZ1 of 2008. No page says what the (2) means. The owner chose on 2026-12-30: it only marks a second copy of the manual, so it is dropped.",
+      "decided_by": "owner",
+      "evidence": [
+        "https://autochip.lv/en/fz1/5521-yamaha-fz1-fzs10x-2008-fz1.html"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "yamaha", "model": "r1 (yzf-r1m)"},
+        {"brand": "yamaha", "model": "yzf-r1mf"}
+      ],
+      "reason": "M can be the letter for 2000 or the R1M of 2015 and later, so neither is merged with another R1.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R1",
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "r1 (yzfr1) (w)"},
+        {"brand": "yamaha", "model": "yzfr1w"}
+      ],
+      "entries": [
+        {"model": "YZFR1W", "aliases": ["YZF-R1(W)"]}
+      ],
+      "reason": "Both are the R1 with the letter W, for 2007.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "r15"},
+        {"brand": "yamaha", "model": "r15 -r15"}
+      ],
+      "entries": [
+        {"model": "R15"}
+      ],
+      "reason": "The name is written twice.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R15"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "r6 yzr6x(c)"}
+      ],
+      "entries": [
+        {"model": "R6 (YZFR6X(C))"}
+      ],
+      "reason": "A letter is missing in the code; X is the letter for 2008.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R6",
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "super teneré xt1200ze"},
+        {"brand": "yamaha", "model": "xt1200ze super teneré"}
+      ],
+      "entries": [
+        {"model": "XT1200ZE Super Ténéré", "aliases": ["Super Ténéré XT1200ZE"]}
+      ],
+      "reason": "The words change place, and an accent was lost.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "vmax 1200"},
+        {"brand": "yamaha", "model": "vmx12"}
+      ],
+      "entries": [
+        {"model": "VMAX 1200", "aliases": ["VMX12"]}
+      ],
+      "reason": "VMX12 is the factory code of every V-Max 1200, without a model year.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motorcyclenews.com/bike-reviews/yamaha/v-max/1991"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "wr450 fz"}
+      ],
+      "entries": [
+        {"model": "WR450FZ"}
+      ],
+      "reason": "A space too many; Z is the letter for 2010.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_WR450F",
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "xj6 (xj6n(y))"},
+        {"brand": "yamaha", "model": "xj6n (y)"}
+      ],
+      "entries": [
+        {"model": "XJ6N (Y)"}
+      ],
+      "reason": "The same code, with and without the family name.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XJ6"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "xt-225"},
+        {"brand": "yamaha", "model": "xt225"}
+      ],
+      "entries": [
+        {"model": "XT225"}
+      ],
+      "reason": "Only the hyphen differs.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XT225"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "xt1200z(z) super teneré"}
+      ],
+      "entries": [
+        {"model": "XT1200Z(Z) Super Ténéré"}
+      ],
+      "reason": "An accent was lost.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "yamaha", "model": "xt500e - xt600e"}
+      ],
+      "entries": [
+        {"model": "XT500E"},
+        {"model": "XT600E"}
+      ],
+      "reason": "Two engine sizes, XT500 and XT600E in the page.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/List_of_Yamaha_motorcycles"
+      ]
+    },
+    {
+      "kind": "split",
+      "sources": [
+        {"brand": "yamaha", "model": "xt660-r (s) xt660x (s)"}
+      ],
+      "entries": [
+        {"model": "XT660R (S)"},
+        {"model": "XT660X (S)"}
+      ],
+      "reason": "Two motorcycles; S is the letter for 2004.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XT660R",
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "xtz 150"},
+        {"brand": "yamaha", "model": "xtz150"}
+      ],
+      "entries": [
+        {"model": "XTZ150"}
+      ],
+      "reason": "Only the space differs.",
+      "decided_by": "web",
+      "evidence": [
+        "https://publimotos.com/lanzamientos/nueva-enduro-yamaha-xtz150-en-colombia/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "xtz lander"},
+        {"brand": "yamaha", "model": "xtz250 lander"}
+      ],
+      "entries": [
+        {"model": "XTZ250 Lander", "aliases": ["XTZ Lander"]}
+      ],
+      "reason": "The Lander is the XTZ250.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XTZ_250"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "yamaha", "model": "xtz-250"},
+        {"brand": "yamaha", "model": "xtz250 tenere"}
+      ],
+      "reason": "The XTZ250 is sold as Lander and as Ténéré, so the name alone is not merged with either.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_XTZ_250"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "ybrz yb125zr"},
+        {"brand": "yamaha", "model": "ybrz ybr125zr"}
+      ],
+      "entries": [
+        {"model": "YBRZ YBR125ZR", "aliases": ["YBRZ YB125ZR"]}
+      ],
+      "reason": "A letter is missing: the motorcycle is sold as YBR 125 ZR.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.galgo.com/mx/motos/MX447-yamaha-ybr-125-zr"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "yfm660f(p)"},
+        {"brand": "yamaha", "model": "yfm660fp"}
+      ],
+      "entries": [
+        {"model": "YFM660FP"}
+      ],
+      "reason": "The same code, with and without parentheses; P is the letter for 2002.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "yfm660r(p)"},
+        {"brand": "yamaha", "model": "yfm660rp (5lp5)"}
+      ],
+      "entries": [
+        {"model": "YFM660RP (5LP5)", "aliases": ["YFM660RP"]}
+      ],
+      "reason": "The same code, with and without parentheses; P is the letter for 2002.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "yfz-r1"},
+        {"brand": "yamaha", "model": "yzf-r1"}
+      ],
+      "entries": [
+        {"model": "YZF-R1"}
+      ],
+      "reason": "Two letters changed place.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R1"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "yp400a mayesty"}
+      ],
+      "entries": [
+        {"model": "YP400A Majesty"}
+      ],
+      "reason": "Misspelled.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YP400_Majesty"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "yz250fn"},
+        {"brand": "yamaha", "model": "yz250fn (5nl1)"}
+      ],
+      "entries": [
+        {"model": "YZ250FN (5NL1)", "aliases": ["YZ250FN"]}
+      ],
+      "reason": "N is the letter for 2001, the first year of the YZ250F. Both names have that year, and 5NL1 only completes the second.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/",
+        "https://en.wikipedia.org/wiki/Yamaha_YZ250F"
+      ]
+    },
+    {
+      "kind": "merge",
+      "sources": [
+        {"brand": "yamaha", "model": "yzf-r6"},
+        {"brand": "yamaha", "model": "yzf-r6 (r6)"}
+      ],
+      "entries": [
+        {"model": "YZF-R6"}
+      ],
+      "reason": "The name is written twice.",
+      "decided_by": "web",
+      "evidence": [
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R6"
+      ]
+    },
+    {
+      "kind": "rename",
+      "sources": [
+        {"brand": "yamaha", "model": "yzf-r6(s)"}
+      ],
+      "entries": [
+        {"model": "R6 (YZF-R6(S))"}
+      ],
+      "reason": "The R6 of 2004: S is Yamaha's letter for that year. It is not the R6S, a motorcycle sold from 2006 beside the R6. The two names are equal without the parentheses, so this one is written like others of the list.",
+      "decided_by": "web",
+      "evidence": [
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/",
+        "https://en.wikipedia.org/wiki/Yamaha_YZF-R6"
+      ]
+    },
+    {
+      "kind": "keep",
+      "sources": [
+        {"brand": "yamaha", "model": "yzf-r6s"},
+        {"brand": "yamaha", "model": "yzf-r6sx"}
+      ],
+      "reason": "The R6S, sold from 2006 beside the R6. X is the letter for 2008.",
+      "decided_by": "web",
+      "evidence": [
+        "https://www.motorcycle.com/specs/yamaha/sport/2006/yzf/r6s.html",
+        "https://www.ultimatespecs.com/motorcycles-specs/yamaha/yamaha-yzf-r6s-2009",
+        "https://motoaus.com/road/road-bike-features-and-reviews/yamaha-year-model-identification/"
+      ]
+    }
+  ]
+}

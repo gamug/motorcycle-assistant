@@ -5,7 +5,7 @@ mod server;
 use std::fs;
 use std::time::{Duration, Instant};
 
-use ecta_progress::{Bars, Interrupt};
+use ecta_progress::{Bars, Interrupt, status};
 use server::{Fault, Server, bytes, sha256};
 use spike_embeddings::Stop;
 use spike_embeddings::download::{Config, download};
@@ -96,6 +96,9 @@ async fn a_stop_is_seen_while_a_file_is_checked() {
         message.contains("stopped while checking model.bin"),
         "{message}"
     );
+    // The earlier run had finished: its check had not.
+    let status = status(&config.state);
+    assert!(status.contains("run 1: stopped before the end"), "{status}");
     assert_eq!(server.requests().len(), 1);
     assert!(fs::metadata(config.model.join("r1").join(BIG)).is_ok());
 }

@@ -1,4 +1,4 @@
-//! Embeds the invented passages and questions with the downloaded model. It opens no connection.
+//! Embeds the invented passages and questions with the downloaded model. It makes no HTTP client of its own.
 
 use std::collections::BTreeMap;
 use std::fs;

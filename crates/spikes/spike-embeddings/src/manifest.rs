@@ -1,7 +1,7 @@
 //! The files of the pinned model checkpoint, with their sizes and SHA-256 (adr-013).
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
@@ -44,13 +44,31 @@ impl Manifest {
     /// Another manifest from a file, for a run against a local server.
     pub fn read(path: &Path) -> Result<Self, String> {
         let bytes = fs::read(path).map_err(|e| format!("reading the manifest ({})", e.kind()))?;
-        serde_json::from_slice(&bytes).map_err(|_| "reading the manifest (not valid)".to_owned())
+        let manifest: Self = serde_json::from_slice(&bytes)
+            .map_err(|_| "reading the manifest (not valid)".to_owned())?;
+        // Both become paths under the model folder.
+        let revision = &manifest.revision;
+        let stays = !revision.contains(['/', '\\'])
+            && stays_inside(revision)
+            && manifest.files.iter().all(|file| stays_inside(&file.path));
+        if !stays {
+            return Err("reading the manifest (a path leaves the model folder)".to_owned());
+        }
+        Ok(manifest)
     }
 
     /// The folder of this revision under the model folder.
     pub fn folder(&self, model: &Path) -> PathBuf {
         model.join(&self.revision)
     }
+}
+
+/// Whether a path is relative and only goes down.
+fn stays_inside(path: &str) -> bool {
+    !path.is_empty()
+        && Path::new(path)
+            .components()
+            .all(|part| matches!(part, Component::Normal(_)))
 }
 
 /// Path, size and SHA-256 at [`REVISION`].

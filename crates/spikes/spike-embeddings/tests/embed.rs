@@ -170,6 +170,11 @@ fn two_runs_give_the_same_bytes_and_the_vectors_find_their_passages() {
     for (found, measured) in vector(&topics[0]).iter().zip(measured) {
         assert!((found - measured).abs() < 0.000_5, "{found} {measured}");
     }
+    // And of one long passage, which a shorter token limit would cut.
+    let measured = [0.026_878, -0.062_453, -0.066_712, -0.029_669];
+    for (found, measured) in vector(&bulk[0]).iter().zip(measured) {
+        assert!((found - measured).abs() < 0.000_5, "{found} {measured}");
+    }
     // The score of one question with its passage: it moves if a question loses its own prefix.
     let score = queries[0]["ranked"][0]["score"].as_f64().expect("a score");
     assert!((score - 0.892_82).abs() < 0.000_5, "{score}");

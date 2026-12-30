@@ -106,7 +106,7 @@ impl Fixture {
             for entry in entries {
                 let name = entry.expect("an entry").file_name();
                 let name = name.to_string_lossy().into_owned();
-                if name.ends_with(".part") {
+                if name.ends_with(".part") || name.ends_with(".new") {
                     found.push(name);
                 }
             }
@@ -615,6 +615,147 @@ fn a_stop_while_a_fetched_file_is_checked_leaves_it_to_be_checked_again() {
     let done = succeed(&mut fixture.download());
     assert!(done.contains("fetched 2 of 3 files"), "{done}");
     fixture.assert_complete();
+}
+
+/// The length of the one partial file.
+fn kept(fixture: &Fixture) -> u64 {
+    let part = fixture.parts();
+    assert_eq!(part.len(), 1, "{part:?}");
+    fs::metadata(fixture.file("onnx").join(&part[0]))
+        .expect("there")
+        .len()
+}
+
+#[test]
+fn a_whole_file_in_answer_to_a_range_replaces_the_partial_file_only_when_good() {
+    for (whole, why) in [
+        // Short, then no answer that helps.
+        (bytes(1, 10), "model.http.404"),
+        (bytes(9, 3 * MIB + 17), "model.checksum"),
+        (bytes(9, 4 * MIB), "model.size"),
+    ] {
+        let fixture = Fixture::new();
+        fixture.server.fault(BIG, Fault::Cut(MIB));
+        fixture.server.fault(BIG, Fault::Whole(whole));
+        if why == "model.http.404" {
+            fixture.server.fault(BIG, Fault::Status(404));
+        }
+        let failed = refused(&mut fixture.download());
+        assert!(failed.contains(why), "{failed}");
+        assert_eq!(kept(&fixture), MIB as u64, "{why}");
+        succeed(&mut fixture.download());
+        fixture.assert_complete();
+    }
+}
+
+#[test]
+fn a_stop_while_a_whole_file_replaces_a_partial_one_keeps_the_partial_one() {
+    let fixture = Fixture::new();
+    fixture.server.fault(BIG, Fault::Cut(MIB));
+    fixture.server.fault(BIG, Fault::IgnoreRange);
+    let stop = (MIB + 1000).to_string();
+    let output = fixture
+        .download()
+        .args(["--stop-after-bytes", &stop])
+        .output()
+        .expect("runs");
+    assert_eq!(output.status.code(), Some(130), "{}", text(&output));
+    assert_eq!(kept(&fixture), MIB as u64);
+}
+
+#[test]
+fn requests_that_bring_nothing_are_four_in_all() {
+    let fixture = Fixture::new();
+    for _ in 0..20 {
+        fixture.server.fault(BIG, Fault::Status(503));
+    }
+    let failed = refused(&mut fixture.download());
+    assert!(failed.contains("model.http.503"), "{failed}");
+    assert_eq!(fixture.server.requests().len(), 4);
+}
+
+#[test]
+fn a_manifest_that_reaches_outside_the_model_folder_is_refused() {
+    let paths = [
+        "../out",
+        "onnx/../../out",
+        "..\\out",
+        "/out",
+        "C:/out",
+        "C:out",
+        "",
+    ];
+    let revisions = ["..", ".", "a/b", "a\\b", "/r", "C:r", ""];
+    let cases = paths
+        .map(|path| (REVISION, path))
+        .into_iter()
+        .chain(revisions.map(|revision| (revision, "config.json")));
+    for (revision, path) in cases {
+        let fixture = Fixture::new();
+        fixture.manifest(revision, &[(path, bytes(3, 40))]);
+        let failed = refused(&mut fixture.download());
+        assert!(
+            failed.contains("reading the manifest (a path leaves"),
+            "{revision:?} {path:?}: {failed}"
+        );
+        assert!(fixture.server.requests().is_empty());
+        assert!(!fixture.path("model").exists());
+    }
+}
+
+#[test]
+fn a_model_folder_in_use_by_another_run_is_left_alone() {
+    let fixture = Fixture::new();
+    fs::create_dir_all(fixture.path("model")).expect("creates");
+    let lock = fs::File::create(fixture.path("model").join("lock")).expect("creates");
+    lock.try_lock().expect("locks");
+    let failed = refused(&mut fixture.download());
+    assert!(
+        failed.contains("another run is using the model folder"),
+        "{failed}"
+    );
+    assert!(fixture.server.requests().is_empty());
+    drop(lock);
+    succeed(&mut fixture.download());
+    fixture.assert_complete();
+}
+
+/// A manifest of one file large enough that hashing it takes many progress intervals.
+fn large(fixture: &Fixture) -> Vec<u8> {
+    let content = bytes(7, 64 * MIB);
+    fixture.manifest(REVISION, &[("model.bin", content.clone())]);
+    fs::create_dir_all(fixture.file("")).expect("creates");
+    content
+}
+
+/// The plain lines of a run, one every millisecond.
+fn lines(fixture: &Fixture) -> String {
+    succeed(
+        fixture
+            .download()
+            .args(["--no-bars", "--progress-interval-ms", "1"]),
+    )
+}
+
+#[test]
+fn the_count_moves_while_a_file_already_there_is_checked() {
+    let fixture = Fixture::new();
+    let content = large(&fixture);
+    fs::write(fixture.file("model.bin"), content).expect("writes");
+    let said = lines(&fixture);
+    let moved = (1..64).any(|done| said.contains(&format!("progress: {done}/64 done")));
+    assert!(moved, "{said}");
+}
+
+#[test]
+fn progress_moves_while_a_fetched_file_is_checked() {
+    let fixture = Fixture::new();
+    let content = large(&fixture);
+    let part = format!("model.bin.{}.part", &sha256(&content)[..8]);
+    fs::write(fixture.file(&part), content).expect("writes");
+    let said = lines(&fixture);
+    let moved = (1..64).any(|done| said.contains(&format!("(MiB, {done} of 64)")));
+    assert!(moved, "{said}");
 }
 
 #[test]

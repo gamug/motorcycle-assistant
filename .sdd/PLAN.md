@@ -275,8 +275,10 @@ Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the
 - `pdfium-render` needs its own ADR before the product uses it.
 
 Input from the embeddings spike (`docs/spikes/local-embeddings.md`):
-- With `multilingual-e5-small`, a question found its passage first in 8 of 8 cases in the same language and in 3 of 8 across languages. The cause is unknown; WI-012 measures it.
-- `ort` turns ONNX Runtime's telemetry on by default, and the prebuilt runtime makes the program import `DirectML.dll` although it uses only the CPU. Both are settled before the product uses ONNX Runtime.
+- With `multilingual-e5-small`, a question found its passage first in 8 of 8 cases in the same language and in 3 of 8 across languages. Among the passages in the answer's language, 7 of 8 were found first: the model prefers passages in the language of the question. WI-012 measures it on real material.
+- `ort` asks for ONNX Runtime's telemetry by default. The runtime file used in the spike shows no uploader of its own, only events handed to Windows, but this is not proven. Before the product uses ONNX Runtime, its ADR turns telemetry off with `ort` as a direct dependency, and a test on real network traffic confirms that nothing is sent (`adr-009` allows nothing here).
+- The prebuilt runtime needs a processor with AVX2 and makes the program import `DirectML.dll` although it uses only the CPU. Both are checked on the workshop laptop before the model is chosen.
+- The trial model reads at most 512 tokens, so a longer passage loses its end without an error. Passage size is counted in the model's own tokens. Each passage's language is stored, which needs an approved schema change.
 
 ### WI-011 — Evaluation set and retrieval harness
 
@@ -303,6 +305,8 @@ The evaluation set includes some questions in English.
 **Status:** pending
 
 Run a small local multilingual model, a larger local one and Titan V2 on the pilot, measuring accuracy, disk use, compute time and cost (`adr-008`).
+
+Also measures, for each model: Spanish questions on English manuals and the reverse, compared with three remedies: searching each language separately, translating the question first (within the limit of 3 LLM calls), and a larger model. Also measures peak memory and speed on the workshop laptop; the spike used about 1.3 GiB.
 
 **Exit criteria:** A report compares the three models at full precision.
 
@@ -420,6 +424,8 @@ Downloadable report, capability and coverage listing, and the Windows installer.
 **Exit criteria:** The covered criteria pass and the installer runs on a clean Windows 11 account.
 
 The installer ships every runtime dependency (`adr-011`): PDFium, Tesseract with Spanish and English data, the local embedding model if one is chosen, the offline WebView2 installer and the Visual C++ runtime. The clean-account check runs with none of them preinstalled and no download during setup.
+
+If a local model is chosen, the installer also carries about 487 MB of model and the Visual C++ runtime. The clean-account check covers `DirectML.dll`, including its licence if we ship it, and a clear message on a processor without AVX2.
 
 Also delivers: the Catena-X CC-BY-4.0 attribution shown in the app.
 

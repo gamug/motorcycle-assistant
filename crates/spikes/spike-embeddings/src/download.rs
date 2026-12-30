@@ -19,7 +19,8 @@ use crate::manifest::{Manifest, ModelFile};
 use crate::{Stop, hex};
 
 const MIB: u64 = 1024 * 1024;
-/// Attempts that may bring nothing new before the run gives up.
+/// Requests that may bring nothing new before the run gives up. Each is one request: the waits
+/// and the repeats are here, not in `ecta-resilience` as well.
 const ATTEMPTS: u32 = 4;
 
 pub struct Config {
@@ -155,6 +156,13 @@ fn part_file(target: &Path, file: &ModelFile) -> PathBuf {
     PathBuf::from(name)
 }
 
+/// Where a whole file goes while there is a partial one.
+fn beside(part: &Path) -> PathBuf {
+    let mut name = part.as_os_str().to_owned();
+    name.push(".new");
+    PathBuf::from(name)
+}
+
 struct Fetcher<'a> {
     config: &'a Config,
     interrupt: &'a Interrupt,
@@ -196,7 +204,8 @@ impl Fetcher<'_> {
         }
     }
 
-    /// One request, appended to the partial file.
+    /// One request. Its bytes are appended to the partial file. A whole file sent in answer to a
+    /// request for the rest goes beside it, and replaces it only once it is the pinned one.
     async fn attempt(
         &mut self,
         file: &ModelFile,
@@ -213,6 +222,7 @@ impl Fetcher<'_> {
             }
             response => response?,
         };
+        let mut replacing = false;
         if have > 0 && response.status() == StatusCode::PARTIAL_CONTENT {
             let starts = format!("bytes {have}-");
             let range = response.headers().get(CONTENT_RANGE);
@@ -221,21 +231,55 @@ impl Fetcher<'_> {
             }
         } else {
             // The server sends the whole file.
+            replacing = have > 0;
             have = 0;
         }
         if response
             .content_length()
             .is_some_and(|length| length > file.size - have)
         {
-            fs::remove_file(part).or_else(absent).map_err(saving)?;
+            if !replacing {
+                fs::remove_file(part).or_else(absent).map_err(saving)?;
+            }
             return Err(Missed::Failed("model.size".to_owned()));
         }
+        if !replacing {
+            return self
+                .receive(response, file, part, have, shown, before)
+                .await;
+        }
+        let new = beside(part);
+        let mut got = self.receive(response, file, &new, 0, shown, before).await;
+        if got.is_ok() {
+            got = match self.checked(file, &new, shown) {
+                Ok(Some(hash)) if hash == file.sha256 => fs::rename(&new, part).map_err(saving),
+                Ok(Some(_)) => Err(Missed::Failed("model.checksum".to_owned())),
+                Ok(None) => Err(Missed::Interrupted),
+                Err(error) => Err(saving(error)),
+            };
+        }
+        if got.is_err() {
+            fs::remove_file(&new).or_else(absent).map_err(saving)?;
+        }
+        got
+    }
+
+    /// Writes the body into a file, after the `have` bytes it keeps.
+    async fn receive(
+        &mut self,
+        response: Response,
+        file: &ModelFile,
+        into: &Path,
+        mut have: u64,
+        shown: &mut Shown,
+        before: u64,
+    ) -> Result<(), Missed> {
         // Not `append`: Windows does not let such a file be shortened.
         let mut out = File::options()
             .create(true)
             .truncate(false)
             .write(true)
-            .open(part)
+            .open(into)
             .map_err(saving)?;
         out.set_len(have).map_err(saving)?;
         out.seek(SeekFrom::Start(have)).map_err(saving)?;
@@ -261,7 +305,7 @@ impl Fetcher<'_> {
             have += chunk.len() as u64;
             if have > file.size {
                 drop(out);
-                fs::remove_file(part).map_err(saving)?;
+                fs::remove_file(into).map_err(saving)?;
                 return Err(Missed::Failed("model.size".to_owned()));
             }
             out.write_all(&chunk).map_err(saving)?;
@@ -286,6 +330,20 @@ impl Fetcher<'_> {
         Ok(())
     }
 
+    /// The SHA-256 of a fetched file, showing how far the reading is. `None` if interrupted.
+    fn checked(&self, file: &ModelFile, at: &Path, shown: &Shown) -> io::Result<Option<String>> {
+        let (path, total) = (&file.path, file.size.div_ceil(MIB));
+        let mut read = 0;
+        shown.progress.begin(&format!("checking {path} (MiB)"));
+        hash_file(at, self.interrupt, |count| {
+            read += count;
+            let done = read.div_ceil(MIB);
+            shown
+                .progress
+                .begin(&format!("checking {path} (MiB, {done} of {total})"));
+        })
+    }
+
     /// Fetches what is missing of one file, checks it and renames it into place. `Err` holds the
     /// step it stopped at and why.
     async fn fetch(
@@ -307,6 +365,10 @@ impl Fetcher<'_> {
         if let Some(folder) = target.parent() {
             fs::create_dir_all(folder).map_err(failed)?;
         }
+        // Left by a run that was stopped while a whole file replaced the partial one.
+        fs::remove_file(beside(&part))
+            .or_else(absent)
+            .map_err(failed)?;
         if length(&part) > file.size {
             fs::remove_file(&part).map_err(failed)?;
         }
@@ -337,8 +399,7 @@ impl Fetcher<'_> {
                 Err(missed) => return Err(stop(&fetching, missed)),
             }
         }
-        shown.progress.begin(&format!("{checking} (MiB)"));
-        let hash = hash_file(&part, self.interrupt, |_| {}).map_err(failed)?;
+        let hash = self.checked(file, &part, shown).map_err(failed)?;
         let Some(hash) = hash else {
             return Err(Stop::Interrupted(checking));
         };
@@ -353,7 +414,7 @@ impl Fetcher<'_> {
 }
 
 /// Hashes the files already under their final names, and returns those that are the pinned ones.
-fn check_present(config: &Config, interrupt: &Interrupt) -> Result<Vec<bool>, Stop> {
+fn check_present(config: &Config, run: &mut Run, interrupt: &Interrupt) -> Result<Vec<bool>, Stop> {
     let folder = config.manifest.folder(&config.model);
     let files = &config.manifest.files;
     let present = |file: &ModelFile| length(&folder.join(&file.path)) == file.size;
@@ -371,6 +432,9 @@ fn check_present(config: &Config, interrupt: &Interrupt) -> Result<Vec<bool>, St
         }
         let step = format!("checking {}", file.path);
         shown.progress.begin(&format!("{step} (MiB)"));
+        // A finished run is not finished while its files are read again, however this ends.
+        run.start(&file.path)
+            .map_err(|e| Stop::Failed(format!("saving the state ({})", e.kind())))?;
         let hash = hash_file(&folder.join(&file.path), interrupt, |count| {
             read += count;
             shown.reach(read / MIB);
@@ -395,7 +459,7 @@ async fn files(config: &Config, run: &mut Run, interrupt: &Interrupt) -> Result<
     let manifest = &config.manifest;
     let folder = manifest.folder(&config.model);
     run.set_total(manifest.files.len() as u64).map_err(state)?;
-    let good = check_present(config, interrupt)?;
+    let good = check_present(config, run, interrupt)?;
     for (file, good) in manifest.files.iter().zip(&good) {
         if *good {
             run.finish(&file.path, BTreeMap::new()).map_err(state)?;
@@ -419,7 +483,7 @@ async fn files(config: &Config, run: &mut Run, interrupt: &Interrupt) -> Result<
         .map_err(|_| Stop::Failed("preparing the connection (model.client)".to_owned()))?;
     let calls = Resilient::new(Policy {
         total_timeout: config.idle_timeout,
-        max_attempts: ATTEMPTS,
+        max_attempts: 1,
         first_wait: config.retry_wait,
         breaker_threshold: ATTEMPTS + 1,
         breaker_open: config.idle_timeout,
@@ -452,6 +516,25 @@ async fn files(config: &Config, run: &mut Run, interrupt: &Interrupt) -> Result<
     Ok(fetched)
 }
 
+/// Holds the model folder until the file it returns is dropped.
+fn lock_model(model: &Path) -> Result<File, Stop> {
+    let failed = |e: io::Error| Stop::Failed(format!("locking the model folder ({})", e.kind()));
+    fs::create_dir_all(model).map_err(failed)?;
+    let lock = File::options()
+        .create(true)
+        .truncate(false)
+        .write(true)
+        .open(model.join("lock"))
+        .map_err(failed)?;
+    if lock.try_lock().is_err() {
+        return Err(Stop::Failed(
+            "another run is using the model folder; run the same command again when it ends"
+                .to_owned(),
+        ));
+    }
+    Ok(lock)
+}
+
 /// Downloads the model, or continues doing so. Returns what to print at the end.
 pub async fn download(config: &Config, interrupt: &Interrupt) -> Result<String, Stop> {
     let manifest = &config.manifest;
@@ -464,6 +547,8 @@ pub async fn download(config: &Config, interrupt: &Interrupt) -> Result<String, 
         versions: BTreeMap::from([("revision".to_owned(), manifest.revision.clone())]),
         settings: BTreeMap::new(),
     };
+    // Another run with another `--data` must not write the same files.
+    let _model = lock_model(&config.model)?;
     let mut run = Run::open(&config.state, identity, config.restart)
         .map_err(|error| Stop::Failed(format!("opening the saved progress: {error}")))?;
     if let Some(number) = run.restart_continued() {

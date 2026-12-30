@@ -82,6 +82,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 ### TASK-026 — Spike local embeddings
 
 - [x] **Done**
+- **Note:** the check of the run with the network switched off was not run; `docs/spikes/local-embeddings.md` gives the command.
 - **Work Item:** WI-008
 - **Depends on:** TASK-025
 - **Acceptance criteria:** AC-FR020-01

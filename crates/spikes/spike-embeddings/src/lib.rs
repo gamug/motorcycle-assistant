@@ -1,6 +1,6 @@
 //! Spike: local embeddings with `multilingual-e5-small` through ONNX Runtime.
 //!
-//! `download` is the only part that uses the network.
+//! `download` is the only part of this code that uses the network.
 
 pub mod download;
 pub mod embed;

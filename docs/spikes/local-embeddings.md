@@ -10,7 +10,7 @@ Does it run offline after the download? Are the vectors the same on every run? H
 
 | Question | Answer |
 | :--- | :--- |
-| Offline after the download? | By design and by test, yes; **not yet tried with the network off** (see Offline). |
+| Offline after the download? | **Not shown**: the network was never switched off. The run makes no HTTP client of its own (see Offline). |
 | Same vectors on every run? | Yes on this machine, byte for byte, and with 1, 4, 8 and 16 threads. |
 | Passages per second | 22.8 to 24.7 with 8 threads, passages of 925 characters on average. 5.3 to 6.0 ms for one question. |
 | Memory | 1317 MiB peak working set. |
@@ -25,7 +25,9 @@ cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-e
 ```
 
 - `download` fetches five files into `vendor/multilingual-e5-small/<revision>/`. It continues a partial file, checks each SHA-256 and only then renames the file into place. A second run checks the files and fetches nothing. `status` shows how far it is, and `--restart` starts a new saved run after a changed revision or checksum. It reads no key and sends none.
-- Its calls go through `ecta-resilience`. The limit is 30 s without an answer or new bytes, not on the whole download. A request is tried up to 4 times, and a transfer that breaks or ends short is continued from where it stopped until 4 attempts in a row bring nothing new. A body that is too long, or a whole file with the wrong SHA-256, is refused.
+- Its calls go through `ecta-resilience`. The limit is 30 s without an answer or new bytes, not on the whole download. A request that fails for the moment, or a transfer that breaks or ends short, is asked again from where it stopped, until 4 requests in a row bring nothing new (waits of 1, 2 and 4 s). A body that is too long, or a whole file with the wrong SHA-256, is refused. A whole file sent in answer to a request for the rest is written beside the partial file, and replaces it only once its SHA-256 matches.
+- One run at a time uses a model folder, whatever its `--data` folder. A manifest path or revision that would leave the model folder is refused.
+- Checking the files, before and after fetching them, shows how far it is. A check that is stopped does not leave the run shown as finished.
 - The run loads the files with `fastembed` (`try_new_from_user_defined`), which needs no model hub, and embeds 8 passages of one topic each (4 Spanish, 4 English), 256 longer passages for the timing, and 16 questions (each topic in both languages). Mean pooling, vectors of length one, 512 tokens at most, batches of 32, the prefixes `passage: ` and `query: ` that the model was trained with.
 - The vectors, scores and settings go to `data/spike-embeddings/results.json`, which holds no timing. The run measured here: 2,179,390 bytes, SHA-256 `d26f94f73630ea3f1158b588a991d970ba1299f4ac7f8786fec66cb83a82f75b`.
 
@@ -52,8 +54,8 @@ ONNX Runtime 1.31.0 is a prebuilt static library that the build of `ort-sys` tak
 
 ## Offline
 
-- The run builds no HTTP client, and `fastembed` is compiled without its model hub.
-- The tests run it with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to a closed port.
+- The code of the run makes no HTTP client, and `fastembed` is compiled without its model hub. The program still links one, for `download`.
+- The tests run it with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` set to a closed port. That would only stop code that uses those settings.
 - While it ran, the process was polled for TCP and UDP sockets and none was seen (2 to 11 polls a run, so a very short connection could be missed).
 - **The run with the network of the machine switched off was not done**: the session that built the spike could not switch it off without ending itself. To do it, build first, turn Wi-Fi off and unplug any cable, then run this in PowerShell from the repository root:
 
@@ -90,8 +92,9 @@ Measured on this connection: 7.3 s up to a stop after 150,000,000 bytes, 9.9 s f
 ## Installer
 
 - **Model**: 487,352,503 bytes. With gzip level 9, `model.onnx` is 271,616,672 bytes and `tokenizer.json` 3,842,375.
-- **ONNX Runtime**: linked into the program. The spike program is 29,188,608 bytes, the download code included.
+- **ONNX Runtime**: linked into the program. The spike program is 29,200,384 bytes, the download code included.
 - **DirectML**: the prebuilt library is the DirectML build, so the program imports `DirectML.dll` although it only uses the CPU. No copy is put beside the program, so it loads the one of Windows (10,239,288 bytes here). The installer must either rely on that or carry the 18.5 MB one, which has its own licence to check.
+- **Processor**: pyke builds its x86-64 libraries for x86-64-v3, which includes AVX2 (its `ort` documentation, page "Prebuilt binaries"). A processor without it was not tried.
 - **Visual C++ runtime**: the program imports `MSVCP140.dll`, `MSVCP140_1.dll`, `VCRUNTIME140.dll` and `VCRUNTIME140_1.dll`. The installer must carry them (`adr-011`).
 
 ## Retrieval, as a check that the vectors mean something
@@ -102,11 +105,13 @@ This does not compare models (WI-012 does), and 16 invented questions prove litt
 | :--- | :--- |
 | Same language | 8 of 8 |
 | Different language | 3 of 8 |
+| Different language, counting only the passages in the answer's language | 7 of 8, the eighth second |
 
-Across languages the right passage was second or third in four of the five misses and fifth in one (the English question about the spark plug gap, whose passage is Spanish). No reference implementation was run to tell the model's own weakness from a mistake in how it is used.
+Across languages the right passage was second or third in four of the five misses and fifth in one (the English question about the spark plug gap, whose passage is Spanish). Among the passages of its own language it was first in 7 of 8, so most misses are the model preferring passages in the language of the question. No reference implementation was run to tell the model's own weakness from a mistake in how it is used.
 
 ## What the next Work Items should do
 
 - **WI-012**: measure retrieval from Spanish questions to English passages and back on real material before choosing the model. Catalog manuals in one language and questions in another is where this model did worst here.
-- **Product (WI-010 onwards)**: turn off ONNX Runtime's telemetry. `ort` enables telemetry events by default and `fastembed` creates its environment that way. Turning it off needs `ort` as a direct dependency, which this spike did not add. Whether this prebuilt library sends anything was not checked.
+- **Product (WI-010 onwards)**: turn off ONNX Runtime's telemetry. `ort` asks for it by default and `fastembed` creates its environment that way. Turning it off needs `ort` as a direct dependency, which this spike did not add. A text search of the cached `onnxruntime.lib` and of the program found the provider name `Microsoft.ML.ONNXRuntime` and Windows event functions, and no collector address or upload library of its own. That is not proof that nothing is sent: no traffic was captured.
+- **Product**: a passage longer than 512 tokens loses its end without an error.
 - Adopting the model, `fastembed` or ONNX Runtime needs its own ADR (`adr-013`). The spike's code is not reused without its own task.

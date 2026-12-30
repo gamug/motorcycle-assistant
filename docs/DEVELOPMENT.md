@@ -143,7 +143,7 @@ cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings
 cargo audit --file crates/spikes/Cargo.lock
 ```
 
-The embeddings spike downloads its model once (about 490 MB, into the Git-ignored `vendor/`), then embeds invented text without the network and saves the vectors in `data/spike-embeddings/`:
+The embeddings spike downloads its model once (about 490 MB, into the Git-ignored `vendor/`), then embeds invented text, without a connection of its own, and saves the vectors in `data/spike-embeddings/`:
 
 ```bash
 cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings -- download  # fetch or continue

@@ -30,6 +30,8 @@ pub enum Fault {
     Short(usize),
     /// The same without saying any length.
     ShortUnannounced(usize),
+    /// Answers 200 with these bytes, whatever was asked.
+    Whole(Vec<u8>),
     /// Never answers.
     Silent,
     /// Sends the body in eight pieces with this wait before each.
@@ -151,6 +153,15 @@ fn answer(mut stream: TcpStream, plan: &Mutex<Plan>, prefix: &str) {
     }
     if let Some(Fault::Status(code)) = fault {
         return status(&mut stream, code);
+    }
+    if let Some(Fault::Whole(body)) = &fault {
+        let _ = write!(
+            stream,
+            "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+            body.len()
+        );
+        let _ = stream.write_all(body);
+        return;
     }
     let from = match fault {
         Some(Fault::IgnoreRange) => None,

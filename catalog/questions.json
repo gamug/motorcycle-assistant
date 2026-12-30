@@ -1,0 +1,1236 @@
+{
+  "schema": 1,
+  "version": 1,
+  "note": "Silver data: all questions are invented and labelled by an agent, not by mechanics. Provisional until real questions from mechanics replace or confirm them.",
+  "questions": [
+    {
+      "id": "q001",
+      "category": "full_name",
+      "author": "agent",
+      "message": "buenas, tengo una AKT TTR 200 que se me apaga en minimo cuando ya esta caliente, ya le cambie la bujia y sigue igual, que mas reviso?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "akt-ttr-200"
+        ]
+      }
+    },
+    {
+      "id": "q002",
+      "category": "full_name",
+      "author": "agent",
+      "message": "torque de la culata evo r3 150",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "akt-evo-r3-150"
+        ]
+      }
+    },
+    {
+      "id": "q003",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Me llego una Aprilia RXV 550 con consumo de aceite, necesito las tolerancias del piston y los anillos",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "aprilia-rxv-550"
+        ]
+      }
+    },
+    {
+      "id": "q004",
+      "category": "full_name",
+      "author": "agent",
+      "message": "parce la pulsar ns200 fi me esta tirando testigo de inyeccion y se jalonea entre 4000 y 5000 rpm, como leo los codigos de falla?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "bajaj-pulsar-ns200-fi"
+        ]
+      }
+    },
+    {
+      "id": "q005",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Calibración de válvulas Dominar 250",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "bajaj-dominar-250"
+        ]
+      }
+    },
+    {
+      "id": "q006",
+      "category": "full_name",
+      "author": "agent",
+      "message": "boxer ct100b no carga la bateria, q valores debe dar el estator",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "bajaj-boxer-ct100b"
+        ]
+      }
+    },
+    {
+      "id": "q007",
+      "category": "full_name",
+      "author": "agent",
+      "message": "What is the engine oil capacity of the Benelli TNT 135?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "benelli-tnt-135"
+        ]
+      }
+    },
+    {
+      "id": "q008",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Buen día. A una BMW F650GS Dakar le estoy cambiando el kit de arrastre, ¿cuánto es la holgura correcta de la cadena y el apriete de la tuerca trasera?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "bmw-f650gs-dakar"
+        ]
+      }
+    },
+    {
+      "id": "q009",
+      "category": "full_name",
+      "author": "agent",
+      "message": "r1100rt clutch is slipping under load on the highway, how do I check the clutch disc wear limit",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "bmw-r1100rt"
+        ]
+      }
+    },
+    {
+      "id": "q010",
+      "category": "full_name",
+      "author": "agent",
+      "message": "cfmoto nk650 cf650-7b presion de gasolina",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "cfmoto-nk650-cf650-7b"
+        ]
+      }
+    },
+    {
+      "id": "q011",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Customer says the reverse on his Can-Am Spyder RT engages with a loud clunk, is there an adjustment for that?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "can-am-spyder-rt"
+        ]
+      }
+    },
+    {
+      "id": "q012",
+      "category": "full_name",
+      "author": "agent",
+      "message": "necesito la distribucion de la ducati monster 821, como pongo las marcas para cambiar correas",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "ducati-monster-821"
+        ]
+      }
+    },
+    {
+      "id": "q013",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Harley Electra Glide: fuga de aceite por la tapa de la primaria, que torque llevan los tornillos",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "harley-davidson-electra-glide"
+        ]
+      }
+    },
+    {
+      "id": "q014",
+      "category": "full_name",
+      "author": "agent",
+      "message": "karizma zmr sobrecalienta en trancon",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "hero-karizma-zmr"
+        ]
+      }
+    },
+    {
+      "id": "q015",
+      "category": "full_name",
+      "author": "agent",
+      "message": "hermano la honda XR150L hace un cascabeleo arriba en la culata cuando acelero en subida, ya calibre valvulas. puede ser el tensor de la cadenilla?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "honda-xr150l"
+        ]
+      }
+    },
+    {
+      "id": "q016",
+      "category": "full_name",
+      "author": "agent",
+      "message": "cg125 titan carburador, altura del flotador",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "honda-cg125-titan"
+        ]
+      }
+    },
+    {
+      "id": "q017",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Tengo desarmado el tren delantero de una Africa Twin CRF1000L, me das la cantidad de aceite por barra y el nivel",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "honda-africa-twin-crf1000l"
+        ]
+      }
+    },
+    {
+      "id": "q018",
+      "category": "full_name",
+      "author": "agent",
+      "message": "cb190r freno delantero esponjoso despues de purgar",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "honda-cb190r"
+        ]
+      }
+    },
+    {
+      "id": "q019",
+      "category": "full_name",
+      "author": "agent",
+      "message": "husqvarna fe350 valve clearance intake and exhaust",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "husqvarna-fe350"
+        ]
+      }
+    },
+    {
+      "id": "q020",
+      "category": "full_name",
+      "author": "agent",
+      "message": "una italika ft150 que no da chispa, por donde empiezo? ya probe con otra bobina y nada",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "italika-ft150"
+        ]
+      }
+    },
+    {
+      "id": "q021",
+      "category": "full_name",
+      "author": "agent",
+      "message": "KLR650 doohickey / balancer chain adjustment procedure",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "kawasaki-klr650"
+        ]
+      }
+    },
+    {
+      "id": "q022",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Kawasaki Vulcan S: ¿qué refrigerante usa y cuánto le cabe?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "kawasaki-vulcan-s"
+        ]
+      }
+    },
+    {
+      "id": "q023",
+      "category": "full_name",
+      "author": "agent",
+      "message": "tengo una zr800 en el elevador, necesito el torque del eje trasero",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "kawasaki-z800"
+        ]
+      }
+    },
+    {
+      "id": "q024",
+      "category": "full_name",
+      "author": "agent",
+      "message": "la duke 390 bota el refrigerante por el vaso cuando se calienta y el electro no prende, como pruebo el termoswitch",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "ktm-duke-390"
+        ]
+      }
+    },
+    {
+      "id": "q025",
+      "category": "full_name",
+      "author": "agent",
+      "message": "kymco agility digital 3 correa de transmision, cada cuanto se cambia y que medida minima tiene",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "kymco-agility-digital-3"
+        ]
+      }
+    },
+    {
+      "id": "q026",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Royal Enfield Interceptor 650 spark plug gap",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "royal-enfield-interceptor-650"
+        ]
+      }
+    },
+    {
+      "id": "q027",
+      "category": "full_name",
+      "author": "agent",
+      "message": "suzuki gn125f se ahoga al acelerar de golpe, q chicler trae de fabrica",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "suzuki-gn125f"
+        ]
+      }
+    },
+    {
+      "id": "q028",
+      "category": "full_name",
+      "author": "agent",
+      "message": "V-Strom DL650A K7: el testigo del ABS queda encendido, como saco el codigo",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "suzuki-v-strom-dl650a-k7"
+        ]
+      }
+    },
+    {
+      "id": "q029",
+      "category": "full_name",
+      "author": "agent",
+      "message": "SYM Joyride 200i Evo no arranca en frio, hay que darle mucho al boton. que presion debe tener la bomba?",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "sym-joyride-200i-evo"
+        ]
+      }
+    },
+    {
+      "id": "q030",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Tiger Explorer 1200 shaft drive oil change quantity",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "triumph-tiger-explorer-1200"
+        ]
+      }
+    },
+    {
+      "id": "q031",
+      "category": "full_name",
+      "author": "agent",
+      "message": "ntorq 125 vibra mucho al arrancar, reviso el clutch centrifugo? medidas porfa",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "tvs-ntorq-125"
+        ]
+      }
+    },
+    {
+      "id": "q032",
+      "category": "full_name",
+      "author": "agent",
+      "message": "Buenas tardes, diagrama electrico de la victory mrx 150, no le funcionan las direccionales ni el pito",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "victory-mrx-150"
+        ]
+      }
+    },
+    {
+      "id": "q033",
+      "category": "full_name",
+      "author": "agent",
+      "message": "xtz125e (41b4) relacion de piñones original",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "yamaha-xtz125e-41b4"
+        ]
+      }
+    },
+    {
+      "id": "q034",
+      "category": "full_name",
+      "author": "agent",
+      "message": "A la Yamaha FZS10X (3C3L) le voy a hacer sincronizacion de cuerpos de aceleracion, cual es el procedimiento",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "yamaha-fzs10x-3c3l"
+        ]
+      }
+    },
+    {
+      "id": "q035",
+      "category": "full_name",
+      "author": "agent",
+      "message": "keeway silverblade 125 fi codigo de falla de inyeccion como se borra",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "keeway-silverblade-125-fi"
+        ]
+      }
+    },
+    {
+      "id": "q036",
+      "category": "full_name",
+      "author": "agent",
+      "message": "ybr125e kickstart se pasa y no engancha",
+      "expected": {
+        "result": "match",
+        "entries": [
+          "yamaha-ybr125e"
+        ]
+      }
+    },
+    {
+      "id": "q037",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "se me quemo el cdi de una pulsar 200, cual es la ubicacion y como lo pruebo",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-pulsar-200",
+          "bajaj-pulsar-200-ug",
+          "bajaj-pulsar-as200",
+          "bajaj-pulsar-ns200",
+          "bajaj-pulsar-ns200-fi",
+          "bajaj-pulsar-rs200",
+          "bajaj-pulsar-rs200-fi"
+        ]
+      }
+    },
+    {
+      "id": "q038",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "discover 125 luz de carga y bateria descargada",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-discover-125",
+          "bajaj-discover-125-ug",
+          "bajaj-discover-125st",
+          "bajaj-discover-125st-r"
+        ]
+      }
+    },
+    {
+      "id": "q039",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "I have a KTM Super Duke in the shop with a rough idle, where do I start?",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "ktm-super-duke-1290",
+          "ktm-super-duke-990"
+        ]
+      }
+    },
+    {
+      "id": "q040",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "versys 650 torque de tapa de valvulas",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-versys-650",
+          "kawasaki-versys-650-kle650a7f"
+        ]
+      }
+    },
+    {
+      "id": "q041",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "llego una himalayan que se apaga sola en carretera y despues de 10 minutos vuelve a prender, sera la bobina?",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "royal-enfield-himalayan",
+          "royal-enfield-himalayan-bs-3",
+          "royal-enfield-himalayan-fi"
+        ]
+      }
+    },
+    {
+      "id": "q042",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "klx 150 aceite de suspension",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-klx150",
+          "kawasaki-klx150l",
+          "kawasaki-klx150s"
+        ]
+      }
+    },
+    {
+      "id": "q043",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "el scooter es un kymco agility 125, hace un chillido en la transmision al salir",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kymco-agility-125",
+          "kymco-agility-125-ldf7",
+          "kymco-agility-125-naked",
+          "kymco-agility-125-xtreme"
+        ]
+      }
+    },
+    {
+      "id": "q044",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "super tenere 1200 final drive oil",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-super-tenere-xt1200z",
+          "yamaha-xt1200z-23p1",
+          "yamaha-xt1200z-23pb",
+          "yamaha-xt1200z-z-super-tenere",
+          "yamaha-xt1200ze-super-tenere"
+        ]
+      }
+    },
+    {
+      "id": "q045",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "AKT dynamic 125, no prende con el electrico pero con pedal si",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "akt-dynamic-125",
+          "akt-ak-125-sc-dynamic"
+        ]
+      }
+    },
+    {
+      "id": "q046",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "flex 125 akt calibracion de valvulas",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "akt-flex-125",
+          "akt-flex-cyclone"
+        ]
+      }
+    },
+    {
+      "id": "q047",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "buenas, una eco deluxe que humea blanco al prender en la mañana, que medida de guias y sellos de valvula",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "hero-eco-deluxe",
+          "honda-eco-deluxe-100",
+          "honda-eco-deluxe-cd-deluxe",
+          "honda-eco-deluxe-cd100-hero"
+        ]
+      }
+    },
+    {
+      "id": "q048",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "vstrom regulador de voltaje, como lo mido",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "suzuki-v-strom-dl1000-k2",
+          "suzuki-v-strom-dl650",
+          "suzuki-v-strom-dl650-k4-k5",
+          "suzuki-v-strom-dl650a",
+          "suzuki-v-strom-dl650a-k7"
+        ]
+      }
+    },
+    {
+      "id": "q049",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "yamaha xtz 250 presion de llantas y holgura de cadena",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-xtz-250",
+          "yamaha-xtz250-20c1",
+          "yamaha-xtz250-56d2",
+          "yamaha-xtz250-lander",
+          "yamaha-xtz250-tenere"
+        ]
+      }
+    },
+    {
+      "id": "q050",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "cbr 600 fan not kicking in, how to test the thermo switch",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-cbr600-k00",
+          "honda-cbr600f",
+          "honda-cbr600f2",
+          "honda-cbr600f3",
+          "honda-cbr600rr"
+        ]
+      }
+    },
+    {
+      "id": "q051",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "Estoy con una Honda Shadow 1100 que tiene los carburadores desincronizados y se siente dispareja en minimo, como los sincronizo?",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-shadow-vt1100",
+          "honda-shadow-vt1100c",
+          "honda-shadow-vt1100t"
+        ]
+      }
+    },
+    {
+      "id": "q052",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "mt07 torque bujias",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-mt-07-mtn690a",
+          "yamaha-mt07a-1xb1"
+        ]
+      }
+    },
+    {
+      "id": "q053",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "Yamaha FZ6-SR front fork oil level",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-fz6-sr-5vx8"
+        ]
+      }
+    },
+    {
+      "id": "q054",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "dominar 400 cambio de pastillas traseras y purga",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-dominar-400",
+          "bajaj-dominar-400-ud-all-new",
+          "bajaj-dominar-400-ug",
+          "bajaj-dominar-400-ug-all-new"
+        ]
+      }
+    },
+    {
+      "id": "q055",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "apache 160 se queda acelerada",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "tvs-apache-160",
+          "tvs-apache-rtr160",
+          "tvs-apache-rtr160-4v",
+          "tvs-apache-rtr160-4v-fi"
+        ]
+      }
+    },
+    {
+      "id": "q056",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "Triumph Tiger 1200, necesito el intervalo de mantenimiento del cardan",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "triumph-tiger-1200",
+          "triumph-tiger-explorer-1200"
+        ]
+      }
+    },
+    {
+      "id": "q057",
+      "category": "incomplete_or_shared",
+      "author": "agent",
+      "message": "ninja 650 no pasa de 6000 rpm y explota por el escape",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-ninja-650r-ex650a6f",
+          "kawasaki-ninja-650r-ex650b7f",
+          "kawasaki-ninja-650r-ex650c9f"
+        ]
+      }
+    },
+    {
+      "id": "q058",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "pulzar ns 160 se le moja la bujia",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-pulsar-ns160",
+          "bajaj-pulsar-ns160-fi"
+        ]
+      }
+    },
+    {
+      "id": "q059",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "boxxer bm150 caja de cambios se salta la segunda",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-boxer-bm150"
+        ]
+      }
+    },
+    {
+      "id": "q060",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "buenas necesito el torque del volante de la discver 135",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-discover-135"
+        ]
+      }
+    },
+    {
+      "id": "q061",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "domniar 250 recalienta mucho en el trancon y prende el testigo",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-dominar-250"
+        ]
+      }
+    },
+    {
+      "id": "q062",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "kawasaki versis-x 300 cambio de aceite cuanto le echo",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-versys-x-300"
+        ]
+      }
+    },
+    {
+      "id": "q063",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "ninaj 400 coolant bleeding procedure",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-ninja-400"
+        ]
+      }
+    },
+    {
+      "id": "q064",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "buenas, una yamaha crpyton 115 que no le entra la primera",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-t-115-crypton"
+        ]
+      }
+    },
+    {
+      "id": "q065",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "honda tornato 250 consume aceite y bota humo azul, medidas del cilindro",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-xr250-tornado"
+        ]
+      }
+    },
+    {
+      "id": "q066",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "twsiter 250 honda arranque electrico suena pero no gira el motor",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-cb250-twister",
+          "honda-cbx250-twister"
+        ]
+      }
+    },
+    {
+      "id": "q067",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "suzuki gixer fi no prende la bomba de gasolina al poner el switch",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "suzuki-gixxer-fi"
+        ]
+      }
+    },
+    {
+      "id": "q068",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "intercpetor 650 chain slack",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "royal-enfield-interceptor-650"
+        ]
+      }
+    },
+    {
+      "id": "q069",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "Good morning, I am working on a Harley Sportser and the primary chain is noisy, what is the free play spec?",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "harley-davidson-sportster"
+        ]
+      }
+    },
+    {
+      "id": "q070",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "akt mavrick regulador quemado, cual es el voltaje de carga",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "akt-maverick"
+        ]
+      }
+    },
+    {
+      "id": "q071",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "kymco downtwon 300 variador, peso de los rodillos",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kymco-downtown-300i"
+        ]
+      }
+    },
+    {
+      "id": "q072",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "hero xpluse 200 reglaje de valvulas",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "hero-xpulse-200"
+        ]
+      }
+    },
+    {
+      "id": "q073",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "tvs apahce rr310 no enciende el ventilador",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "tvs-apache-rr310"
+        ]
+      }
+    },
+    {
+      "id": "q074",
+      "category": "typing_mistake",
+      "author": "agent",
+      "message": "aprillia pegazo 650 bomba de agua gotea por abajo, como cambio el sello",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "aprilia-pegaso-650"
+        ]
+      }
+    },
+    {
+      "id": "q075",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "honda xr150r juego de valvulas",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-xr150l"
+        ]
+      }
+    },
+    {
+      "id": "q076",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "tengo una bajaj pulsar rs160 con fuga en la barra derecha, que sello lleva",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bajaj-pulsar-160",
+          "bajaj-pulsar-ns160",
+          "bajaj-pulsar-ns160-fi"
+        ]
+      }
+    },
+    {
+      "id": "q077",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "yamaha xt660x (10s9) codigo de falla en el tablero",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "yamaha-xt660x",
+          "yamaha-xt660x-10s3",
+          "yamaha-xt660x-10s5",
+          "yamaha-xt660x-s"
+        ]
+      }
+    },
+    {
+      "id": "q078",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "V-Strom DL650X rear shock preload adjustment",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "suzuki-v-strom-dl650",
+          "suzuki-v-strom-dl650-k4-k5",
+          "suzuki-v-strom-dl650a",
+          "suzuki-v-strom-dl650a-k7"
+        ]
+      }
+    },
+    {
+      "id": "q079",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "bmw f800r brake caliper bolt torque",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "bmw-f800gs"
+        ]
+      }
+    },
+    {
+      "id": "q080",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "honda crf250x no le sube la compresion, medida de asiento de valvulas",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "honda-crf250l",
+          "honda-crf250r"
+        ]
+      }
+    },
+    {
+      "id": "q081",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "kawasaki kx250x clutch plates thickness",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-kx250-kx250r7f",
+          "kawasaki-kx250f",
+          "kawasaki-kx250f-kx250t7f"
+        ]
+      }
+    },
+    {
+      "id": "q082",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "versys 1000 klz1000zz sensor de velocidad",
+      "expected": {
+        "result": "choose",
+        "entries": [
+          "kawasaki-versys-1000",
+          "kawasaki-versys-1000-klz1000bf"
+        ]
+      }
+    },
+    {
+      "id": "q083",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "buenas, me trajeron una pulsar 170 que se apaga al frenar, que puede ser?",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q084",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "ktm duke 250 relacion de compresion",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q085",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "Triumph Tiger 900 air filter replacement steps",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q086",
+      "category": "wrong_code",
+      "author": "agent",
+      "message": "suzuki gsxr 1100 carburacion, numero de chiclers",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q087",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "tengo una royal enfield classic 350 que pierde aceite por el piñon de salida, que reten lleva?",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q088",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "benelli trk 502 torque de culata",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q089",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "Vespa Primavera 150 no arranca, solo hace clic el relé",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q090",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "ducati panigale v4 valve service interval",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q091",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "me llego una suzuki hayabusa con el embrague duro, como purgo el hidraulico",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q092",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "yamaha aerox 155 cambio de correa",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q093",
+      "category": "not_covered",
+      "author": "agent",
+      "message": "Honda Gold Wing GL1800 reverse motor not working",
+      "expected": {
+        "result": "unknown",
+        "entries": []
+      }
+    },
+    {
+      "id": "q094",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "buenas tardes, como estan? una pregunta",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q095",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "como se usa correctamente un compresimetro y que lectura es normal en un motor de 4 tiempos?",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q096",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "la moto bota humo negro y huele mucho a gasolina, que reviso primero",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q097",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "there is black smoke and it backfires when I let off the throttle, any ideas?",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q098",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "que diferencia hay entre aceite 10w40 y 20w50 para un taller en clima caliente",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q099",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "gracias parce, ya quedo funcionando",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    },
+    {
+      "id": "q100",
+      "category": "no_motorcycle",
+      "author": "agent",
+      "message": "cuanto torque le pongo a un tornillo M8 grado 8.8 en aluminio",
+      "expected": {
+        "result": "not_named",
+        "entries": []
+      }
+    }
+  ]
+}

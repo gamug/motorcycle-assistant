@@ -22,7 +22,7 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
 - **PRs:** #17, #18, #19, #20, #21
 - **Completed:** 2026-12-30
-- **Evidence:** on 2026-12-30, 214 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 95 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93, 96 and, after the review fixes, 95; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions. A message of 10,000 characters is resolved within 1 second in a release build: the worst contrived message took 0.31 s, and 2.2 s in a debug build.
+- **Evidence:** on 2026-12-30, 215 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 95 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93, 96 and, after the review fixes, 95; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions. A message of 10,000 characters is resolved within 1 second in a release build: the worst contrived message took 0.31 s, and 2.2 s in a debug build. The tests build `ecta-core` with opt-level 2, because an unoptimised build took 1.24 s on CI.
 
 Five questions fail, by cause:
 

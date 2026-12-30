@@ -60,3 +60,7 @@ tracing = "0.1.45" # adr-016
 tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }
 windows-native-keyring-store = { version = "1.1.0", default-features = false } # adr-012, no `search`
 zeroize = "1.9.0" # adr-013, clears keys from memory
+
+# The 1 second limit of `resolve` is tested on this build; unoptimised it took 1.24 s on CI.
+[profile.dev.package.ecta-core]
+opt-level = 2

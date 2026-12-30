@@ -266,7 +266,7 @@ fn a_version_word_after_a_full_name_is_never_answered_at_once() {
     for entry in catalog.entries() {
         // "(Hero)" is a brand, so it stands between its name and the word, and rule 11 does not
         // reach over a brand.
-        for name in full_names(entry).filter(|name| !name.ends_with("(Hero)")) {
+        for name in full_names(entry).filter(|name| *name != "ECO Deluxe CD100 (Hero)") {
             for variant in VARIANT.split_whitespace() {
                 let longer = format!("{name} {variant}");
                 let message = format!("{} {longer}", entry.brand);

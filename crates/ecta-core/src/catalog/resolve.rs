@@ -615,6 +615,8 @@ struct Mention {
     found: Found,
     corrected: bool,
     exact: bool,
+    /// A [`VARIANT`] word follows it directly.
+    another_version: bool,
 }
 
 #[derive(Default)]
@@ -775,6 +777,7 @@ impl Resolver<'_> {
                     },
                     corrected: reading.brand_corrected,
                     exact: false,
+                    another_version: false,
                 });
                 at = end;
                 continue;
@@ -822,6 +825,7 @@ impl Resolver<'_> {
                 found,
                 corrected,
                 exact,
+                another_version,
             });
             at = end;
         }
@@ -883,7 +887,8 @@ fn next_start(groups: &[Group], at: usize, longest: usize) -> usize {
 }
 
 /// The mentions that count: not one corrected word beside a mention without a correction (rule
-/// 8), and not a part without a number of an exact mention, which repeats it (rule 9).
+/// 8), and not a part without a number of an exact mention, which repeats it, unless it names
+/// another version (rule 9).
 fn kept(mentions: &[Mention]) -> impl Iterator<Item = &Mention> {
     let uncorrected = mentions.iter().any(|mention| !mention.corrected);
     let exact: Vec<HashSet<&Group>> = mentions
@@ -894,6 +899,7 @@ fn kept(mentions: &[Mention]) -> impl Iterator<Item = &Mention> {
     mentions.iter().filter(move |mention| {
         let lone_correction = mention.corrected && mention.groups.len() == 1;
         let repeats = !mention.exact
+            && !mention.another_version
             && !mention.groups.iter().any(|g| matches!(g, Group::Number(_)))
             && exact
                 .iter()

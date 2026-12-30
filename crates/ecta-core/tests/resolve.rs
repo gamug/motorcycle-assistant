@@ -478,6 +478,18 @@ fn a_version_word_after_a_full_name_is_confirmed() {
 }
 
 #[test]
+fn a_mention_before_a_version_word_does_not_repeat_another() {
+    let catalog = of(&[("Lumo", "Cometa")]);
+    for message in [
+        "lumo cometa, la cometa adventure",
+        "lumo cometa adventure, la cometa",
+    ] {
+        check(&catalog, message, choose(Ambiguous, &["Lumo-Cometa"]));
+    }
+    check(&catalog, "lumo cometa, la cometa", found("Lumo-Cometa"));
+}
+
+#[test]
 fn a_small_last_number_is_left_out_before_the_later_steps() {
     let catalog = of(&[
         ("Honda", "XR150L"),

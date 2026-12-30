@@ -141,7 +141,7 @@ Priority: Must Have. Traceability: `UC-001`.
 
   ```gherkin
   SCENARIO: Name that is not certain
-    GIVEN a name that is incomplete, has a typing mistake or has a wrong short code
+    GIVEN a name that is incomplete, has a typing mistake or has a wrong short letter code
     WHEN the system finds motorcycles it could mean
     THEN it returns them as candidates and never picks one itself
   ```

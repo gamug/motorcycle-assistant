@@ -227,6 +227,7 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: N/A
 - **Traceability**: `FR-005`, `FR-017`, `FR-021`
 - **External Docs**: N/A
+- **Amendment (2026-12-30)**: while the first catalog is reviewed (TASK-029), web search services and the public pages opened from them receive motorcycle brand and model names, and nothing else (`adr-017`); approved by gamug
 
 ### `adr-010`: `indicatif` for Long-Process Progress
 

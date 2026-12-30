@@ -1604,12 +1604,15 @@
       ]
     },
     {
-      "kind": "keep",
+      "kind": "rename",
       "sources": [
         {"brand": "yamaha", "model": "fzs10x (3c3l) (2)"}
       ],
-      "reason": "The FZS10X is the FZ1 of 2008. The (2) may only mark a second copy of a manual, but no page says so, and the old list has no FZS10X (3C3L) without it. Nothing is changed until the owner says what it means.",
-      "decided_by": "web",
+      "entries": [
+        {"model": "FZS10X (3C3L)"}
+      ],
+      "reason": "The FZS10X is the FZ1 of 2008. No page says what the (2) means. The owner chose on 2026-12-30: it only marks a second copy of the manual, so it is dropped.",
+      "decided_by": "owner",
       "evidence": [
         "https://autochip.lv/en/fz1/5521-yamaha-fz1-fzs10x-2008-fz1.html"
       ]

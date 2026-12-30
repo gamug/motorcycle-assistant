@@ -21,19 +21,19 @@ A run takes 0.13 seconds, measured on Windows 11 with the whole list. The rules 
 | Left out | 6 |
 | **Total** | **811** |
 
-The 789 old entries have 669 different names and give 655 catalog entries. Of those names, 460 needed no decision: only their capitals change. The SHA-256 of the catalog is `ea583c43c942baa598c9c610cc96ea7669755a29b55c417e30c2d2d4bf3826fc`.
+The 789 old entries have 669 different names and give 655 catalog entries. Of those names, 460 needed no decision: only their capitals change. The SHA-256 of the catalog is `e740ce2ac5f0ee0ffac7bbc8ffbdb2bbc316bd405e121ddeeadfc65987f08457`.
 
 ## Decisions
 
 | Kind | Decisions | Old names | Meaning |
 |---|---|---|---|
-| rename | 26 | 26 | One name, written differently |
+| rename | 27 | 27 | One name, written differently |
 | merge | 42 | 86 | Several names of one motorcycle |
 | split | 44 | 52 | A name that covers two or more motorcycles |
-| keep | 14 | 45 | A name that looked doubtful and stays |
+| keep | 13 | 44 | A name that looked doubtful and stays |
 | leave out | 5 | 5 | No entry |
 
-The owner made 14 of the 130 decisions, on 2026-12-30: the two manuals with no model, and 12 names that the web could not settle. The others were checked on the web.
+The owner made 15 of the 131 decisions, on 2026-12-30: the two manuals with no model, and 13 names that the web could not settle. The others were checked on the web.
 
 `catalog/decisions.json` holds the reason for each one, who decided it, and the pages that support it. These rules were followed:
 
@@ -60,10 +60,6 @@ No page proves that these are the same motorcycle, so each name keeps its entry.
 | Yamaha | XTZ-250, XTZ250 Lander, XTZ250 Tenere | The XTZ250 is sold as Lander and as Ténéré |
 
 The two Victory Nitro motorcycles are "Nitro 125" and "Nitro 151 R", as the old list writes them. The second was not confirmed on the web.
-
-## Not settled
-
-Yamaha "FZS10X (3C3L) (2)" keeps the name of the old list. The "(2)" may only mark a second copy of a manual, but no page says so, and the list has no "FZS10X (3C3L)" to compare. The owner should decide before WI-010 makes the IDs permanent.
 
 ## Left out
 

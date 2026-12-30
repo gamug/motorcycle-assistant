@@ -1,7 +1,7 @@
 # The library spikes: a workspace of its own, which CI does not build and nothing ships from.
 # The libraries it tries are those `adr-013` lists for spikes.
 [workspace]
-members = ["spike-pdf-ocr"]
+members = ["spike-embeddings", "spike-pdf-ocr"]
 resolver = "3"
 
 [workspace.package]
@@ -11,6 +11,11 @@ rust-version = "1.100.1"
 publish = false
 
 [workspace.dependencies]
+# No model hub client and no image models: the spike downloads the model itself and embeds text.
+# ONNX Runtime is prebuilt, fetched at build time over Windows' own TLS.
+fastembed = { version = "8.1.2", default-features = false, features = ["ort-download-binaries-native-tls", "fancy-regex"] }
+# Windows' own TLS (adr-013).
+reqwest = { version = "0.13.6", default-features = false, features = ["native-tls"] }
 # `pdfium_8179` is the newest set of bindings; the DLL in vendor/ is build 8244.
 pdfium-render = { version = "0.9.8", default-features = false, features = ["pdfium_8179", "thread_safe"] }
 serde = { version = "1.0.230", features = ["derive"] }

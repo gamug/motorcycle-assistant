@@ -75,6 +75,8 @@ fn code(error: &Error<Call>) -> String {
 /// Why one file did not arrive.
 enum Missed {
     Interrupted,
+    /// Stopped while a whole replacement file was being checked.
+    InterruptedCheck,
     /// Another attempt may bring the rest.
     Again(String),
     Failed(String),
@@ -249,19 +251,31 @@ impl Fetcher<'_> {
                 .await;
         }
         let new = beside(part);
-        let mut got = self.receive(response, file, &new, 0, shown, before).await;
-        if got.is_ok() {
-            got = match self.checked(file, &new, shown) {
-                Ok(Some(hash)) if hash == file.sha256 => fs::rename(&new, part).map_err(saving),
-                Ok(Some(_)) => Err(Missed::Failed("model.checksum".to_owned())),
-                Ok(None) => Err(Missed::Interrupted),
-                Err(error) => Err(saving(error)),
-            };
-        }
+        let got = self.receive(response, file, &new, 0, shown, before).await;
         if got.is_err() {
             fs::remove_file(&new).or_else(absent).map_err(saving)?;
+            return got;
         }
-        got
+        self.promote(file, &new, part, shown)
+    }
+
+    /// Puts a whole replacement in the place of the partial file if it is the pinned file, and
+    /// removes it if it is not. Stopped or unable to tell, it leaves both as they are.
+    fn promote(
+        &self,
+        file: &ModelFile,
+        new: &Path,
+        part: &Path,
+        shown: &Shown,
+    ) -> Result<(), Missed> {
+        match self.checked(file, new, shown).map_err(saving)? {
+            Some(hash) if hash == file.sha256 => fs::rename(new, part).map_err(saving),
+            Some(_) => {
+                fs::remove_file(new).map_err(saving)?;
+                Err(Missed::Failed("model.checksum".to_owned()))
+            }
+            None => Err(Missed::InterruptedCheck),
+        }
     }
 
     /// Writes the body into a file, after the `have` bytes it keeps.
@@ -358,6 +372,7 @@ impl Fetcher<'_> {
         let checking = format!("checking {path}");
         let stop = |step: &str, missed: Missed| match missed {
             Missed::Interrupted => Stop::Interrupted(step.to_owned()),
+            Missed::InterruptedCheck => Stop::Interrupted(checking.clone()),
             Missed::Again(why) | Missed::Failed(why) => Stop::Failed(format!("{step} ({why})")),
         };
         let failed = |error: io::Error| stop(&fetching, saving(error));
@@ -365,10 +380,18 @@ impl Fetcher<'_> {
         if let Some(folder) = target.parent() {
             fs::create_dir_all(folder).map_err(failed)?;
         }
-        // Left by a run that was stopped while a whole file replaced the partial one.
-        fs::remove_file(beside(&part))
-            .or_else(absent)
-            .map_err(failed)?;
+        // Left by a run that was stopped while a whole file replaced the partial one: a complete
+        // one is checked, anything else is removed.
+        let new = beside(&part);
+        if length(&new) == file.size {
+            match self.promote(file, &new, &part, shown) {
+                // Removed; the partial file is continued.
+                Ok(()) | Err(Missed::Failed(_)) => {}
+                Err(missed) => return Err(stop(&checking, missed)),
+            }
+        } else {
+            fs::remove_file(&new).or_else(absent).map_err(failed)?;
+        }
         if length(&part) > file.size {
             fs::remove_file(&part).map_err(failed)?;
         }

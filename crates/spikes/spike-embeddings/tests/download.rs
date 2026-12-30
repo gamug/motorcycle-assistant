@@ -758,6 +758,92 @@ fn progress_moves_while_a_fetched_file_is_checked() {
     assert!(moved, "{said}");
 }
 
+/// The partial file of the big file, and where a whole file sent in its place goes.
+fn partial(fixture: &Fixture) -> (PathBuf, PathBuf) {
+    let name = format!("model.onnx.{}.part", &sha256(&files()[0].1)[..8]);
+    let part = fixture.file("onnx").join(name);
+    let mut new = part.clone().into_os_string();
+    new.push(".new");
+    (part, new.into())
+}
+
+#[test]
+fn a_replacement_left_behind_is_removed_unless_it_is_the_pinned_file() {
+    // Unfinished, and whole but with another content.
+    for left in [bytes(9, 100), bytes(9, 3 * MIB + 17)] {
+        let fixture = Fixture::new();
+        let (part, new) = partial(&fixture);
+        fs::create_dir_all(fixture.file("onnx")).expect("creates");
+        fs::write(&part, &files()[0].1[..MIB]).expect("writes");
+        fs::write(&new, left).expect("writes");
+        succeed(&mut fixture.download());
+        fixture.assert_complete();
+        let range = format!("range: bytes={MIB}-");
+        let continued = &fixture.server.requests()[0];
+        assert!(
+            continued.to_ascii_lowercase().contains(&range),
+            "{continued}"
+        );
+    }
+}
+
+#[test]
+fn a_stop_while_a_whole_replacement_is_checked_keeps_it_for_the_next_run() {
+    let fixture = Fixture::new();
+    fixture.server.fault(BIG, Fault::Cut(MIB));
+    fixture.server.fault(BIG, Fault::IgnoreRange);
+    let all = (4 * MIB + 17).to_string();
+    let output = fixture
+        .download()
+        .args(["--stop-after-bytes", &all])
+        .output()
+        .expect("runs");
+    let stopped = text(&output);
+    assert_eq!(output.status.code(), Some(130), "{stopped}");
+    assert!(
+        stopped.contains("stopped while checking onnx/model.onnx"),
+        "{stopped}"
+    );
+    let (part, new) = partial(&fixture);
+    assert_eq!(fs::metadata(&part).expect("kept").len(), MIB as u64);
+    assert_eq!(fs::read(&new).expect("kept"), files()[0].1);
+    let done = succeed(&mut fixture.download());
+    assert!(done.contains("fetched 2 of 3 files"), "{done}");
+    fixture.assert_complete();
+    // Two for the big file before the stop, none for it after.
+    assert_eq!(fixture.server.requests().len(), 4);
+}
+
+#[test]
+fn a_second_run_is_refused_while_the_first_one_downloads() {
+    let fixture = Fixture::new();
+    fixture.server.fault(BIG, Fault::Stall(MIB));
+    let mut first = fixture
+        .download()
+        .args(["--idle-timeout-ms", "60000"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .expect("starts");
+    let started = Instant::now();
+    while fixture.server.requests().is_empty() {
+        assert!(started.elapsed() < Duration::from_secs(30), "no request");
+        thread::sleep(Duration::from_millis(20));
+    }
+    let mut second = fixture.download();
+    second.arg("--data").arg(fixture.path("other-data"));
+    let output = second.output().expect("runs");
+    first.kill().expect("kills");
+    first.wait().expect("ends");
+    let message = text(&output);
+    assert!(!output.status.success(), "{message}");
+    assert!(
+        message.contains("another run is using the model folder"),
+        "{message}"
+    );
+    assert_eq!(fixture.server.requests().len(), 1);
+}
+
 #[test]
 fn an_unknown_argument_is_refused_without_repeating_it() {
     let fixture = Fixture::new();

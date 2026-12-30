@@ -92,7 +92,7 @@ Measured on this connection: 7.3 s up to a stop after 150,000,000 bytes, 9.9 s f
 ## Installer
 
 - **Model**: 487,352,503 bytes. With gzip level 9, `model.onnx` is 271,616,672 bytes and `tokenizer.json` 3,842,375.
-- **ONNX Runtime**: linked into the program. The spike program is 29,200,384 bytes, the download code included.
+- **ONNX Runtime**: linked into the program. The spike program is 29,202,432 bytes, the download code included.
 - **DirectML**: the prebuilt library is the DirectML build, so the program imports `DirectML.dll` although it only uses the CPU. No copy is put beside the program, so it loads the one of Windows (10,239,288 bytes here). The installer must either rely on that or carry the 18.5 MB one, which has its own licence to check.
 - **Processor**: pyke builds its x86-64 libraries for x86-64-v3, which includes AVX2 (its `ort` documentation, page "Prebuilt binaries"). A processor without it was not tried.
 - **Visual C++ runtime**: the program imports `MSVCP140.dll`, `MSVCP140_1.dll`, `VCRUNTIME140.dll` and `VCRUNTIME140_1.dll`. The installer must carry them (`adr-011`).

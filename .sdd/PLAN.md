@@ -275,7 +275,7 @@ Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the
 - `pdfium-render` needs its own ADR before the product uses it.
 
 Input from the embeddings spike (`docs/spikes/local-embeddings.md`):
-- With `multilingual-e5-small`, a question found its passage first in 8 of 8 cases in the same language and in 3 of 8 across languages. Among the passages in the answer's language, 7 of 8 were found first: the model prefers passages in the language of the question. WI-012 measures it on real material.
+- With `multilingual-e5-small`, a question found its passage first in 8 of 8 cases in the same language and in 3 of 8 across languages. Among the passages in the answer's language, 7 of 8 were found first: the model prefers passages in the language of the question. This rests on 16 invented questions; WI-012 measures it on real material.
 - `ort` asks for ONNX Runtime's telemetry by default. The runtime file used in the spike shows no uploader of its own, only events handed to Windows, but this is not proven. Before the product uses ONNX Runtime, its ADR turns telemetry off with `ort` as a direct dependency, and a test on real network traffic confirms that nothing is sent (`adr-009` allows nothing here).
 - The prebuilt runtime needs a processor with AVX2 and makes the program import `DirectML.dll` although it uses only the CPU. Both are checked on the workshop laptop before the model is chosen.
 - The trial model reads at most 512 tokens, so a longer passage loses its end without an error. Passage size is counted in the model's own tokens. Each passage's language is stored, which needs an approved schema change.

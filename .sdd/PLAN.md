@@ -171,7 +171,7 @@ Structure
 - `crates/ecta-keys-windows`: the Windows Credential Manager adapter (`adr-012`).
 - `crates/ecta-dev-env`: reads `.env` and the process environment, for development runs only.
 - `crates/ecta-progress`: the shared helper for long processes, with `indicatif` (`adr-010`).
-- `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`.
+- `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`, built with `tauri-build` (`adr-016`).
 - The skeleton's content security policy has no `connect-src ipc: http://ipc.localhost`, so IPC falls back to `postMessage`; the first task that adds a Tauri command adds it. Nothing stops the window from navigating away; the first task that shows content adds a navigation guard.
 - `crates/spikes/`: a separate Cargo workspace with its own `Cargo.lock`, excluded from the main one. CI does not build it, and nothing in it ships. WI-010 creates the ingestion tool.
 

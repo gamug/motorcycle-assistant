@@ -1,7 +1,12 @@
 //! Runs a call to something outside the program with a time limit, bounded retries with growing
 //! waits, and a circuit breaker. Every adapter that makes such a call uses it.
+//!
+//! It logs a warning for each retry, an error for each operation that ends without a result, and
+//! the opening and closing of the breaker (`adr-016`). An error is never written, only what its
+//! [`Verdict`] says.
 
 use std::future::{Future, ready};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard};
 use std::time::Duration;
 
@@ -30,6 +35,104 @@ pub enum Failure {
     Unavailable,
     /// It answered and refused this operation.
     Refused,
+}
+
+/// What a classifier says about an error. Nothing in it can carry text of the input: a log gets
+/// these, never the error.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Verdict {
+    pub failure: Failure,
+    /// A stable name of the error, such as `storage.busy`.
+    pub code: &'static str,
+    /// The result code of what was called, such as SQLite's, if it gave one.
+    pub result_code: Option<u32>,
+}
+
+impl From<Failure> for Verdict {
+    fn from(failure: Failure) -> Self {
+        let code = match failure {
+            Failure::Busy => "busy",
+            Failure::Unavailable => "unavailable",
+            Failure::Refused => "refused",
+        };
+        Self {
+            failure,
+            code,
+            result_code: None,
+        }
+    }
+}
+
+/// Logs an operation that was refused before anything was called.
+pub fn log_refusal(operation: &'static str, code: &'static str) {
+    Call::new(operation).failed(code, None, 0);
+}
+
+/// Tells the operations of one run of the program apart in its log.
+static OPERATIONS: AtomicU64 = AtomicU64::new(1);
+
+/// What every event of one operation says about it.
+struct Call {
+    operation: &'static str,
+    number: u64,
+    started: Instant,
+}
+
+impl Call {
+    fn new(operation: &'static str) -> Self {
+        Self {
+            operation,
+            number: OPERATIONS.fetch_add(1, Ordering::Relaxed),
+            started: Instant::now(),
+        }
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        u64::try_from(self.started.elapsed().as_millis()).unwrap_or(u64::MAX)
+    }
+
+    fn retrying(&self, verdict: Verdict, attempt: u32) {
+        tracing::warn!(
+            operation = self.operation,
+            code = verdict.code,
+            result_code = verdict.result_code,
+            attempt,
+            elapsed_ms = self.elapsed_ms(),
+            operation_number = self.number,
+            "retrying"
+        );
+    }
+
+    fn failed(&self, code: &'static str, result_code: Option<u32>, attempt: u32) {
+        tracing::error!(
+            operation = self.operation,
+            code,
+            result_code,
+            attempt,
+            elapsed_ms = self.elapsed_ms(),
+            operation_number = self.number,
+            "operation failed"
+        );
+    }
+
+    fn breaker(&self, change: Change) {
+        let (operation, operation_number) = (self.operation, self.number);
+        match change {
+            Change::Opened => {
+                tracing::warn!(operation, operation_number, "circuit breaker opened");
+            }
+            Change::Closed => {
+                tracing::info!(operation, operation_number, "circuit breaker closed");
+            }
+        }
+    }
+}
+
+/// What the end of an operation did to the breaker.
+#[derive(Clone, Copy)]
+enum Change {
+    Opened,
+    Closed,
 }
 
 /// Why a call gave no result.
@@ -81,24 +184,26 @@ impl Resilient {
     }
 
     /// Runs the operation, again from its start after a busy failure.
-    pub async fn run<T, E, Fut>(
+    pub async fn run<T, E, V: Into<Verdict>, Fut>(
         &self,
-        classify: impl Fn(&E) -> Failure,
+        name: &'static str,
+        classify: impl Fn(&E) -> V,
         operation: impl FnMut() -> Fut,
     ) -> Result<T, Error<E>>
     where
         Fut: Future<Output = Result<T, E>>,
     {
-        self.run_then(classify, operation, |value| ready(Ok(value)))
+        self.run_then(name, classify, operation, |value| ready(Ok(value)))
             .await
     }
 
     /// Like [`Resilient::run`], for an operation that ends in a step that must not be cut off,
     /// such as a commit: a time limit there would not say whether it happened. That step needs a
     /// limit of its own.
-    pub async fn run_then<P, T, E, Prepare, Finish>(
+    pub async fn run_then<P, T, E, V: Into<Verdict>, Prepare, Finish>(
         &self,
-        classify: impl Fn(&E) -> Failure,
+        name: &'static str,
+        classify: impl Fn(&E) -> V,
         mut prepare: impl FnMut() -> Prepare,
         mut finish: impl FnMut(P) -> Finish,
     ) -> Result<T, Error<E>>
@@ -106,31 +211,43 @@ impl Resilient {
         Prepare: Future<Output = Result<P, E>>,
         Finish: Future<Output = Result<T, E>>,
     {
-        let admission = self.admit().ok_or(Error::Open)?;
-        let deadline = Instant::now() + self.policy.total_timeout;
+        let call = Call::new(name);
+        let Some(admission) = self.admit() else {
+            call.failed("resilience.breaker_open", None, 0);
+            return Err(Error::Open);
+        };
+        let deadline = call.started + self.policy.total_timeout;
         let mut wait = self.policy.first_wait;
         let mut attempt = 1;
         let (result, unavailable) = loop {
             let error = match timeout_at(deadline, prepare()).await {
-                Err(_) => break (Err(Error::TimedOut), true),
+                Err(_) => {
+                    call.failed("resilience.timed_out", None, attempt);
+                    break (Err(Error::TimedOut), true);
+                }
                 Ok(Err(error)) => error,
                 Ok(Ok(prepared)) => match finish(prepared).await {
                     Ok(value) => break (Ok(value), false),
                     Err(error) => error,
                 },
             };
-            let failure = classify(&error);
-            let again = failure == Failure::Busy
+            let verdict: Verdict = classify(&error).into();
+            let again = verdict.failure == Failure::Busy
                 && attempt < self.policy.max_attempts
                 && Instant::now() + wait < deadline;
             if !again {
-                break (Err(Error::Failed(error)), failure != Failure::Refused);
+                call.failed(verdict.code, verdict.result_code, attempt);
+                let unavailable = verdict.failure != Failure::Refused;
+                break (Err(Error::Failed(error)), unavailable);
             }
+            call.retrying(verdict, attempt);
             sleep(wait).await;
             wait = wait.saturating_mul(2);
             attempt += 1;
         };
-        self.record(&admission, unavailable);
+        if let Some(change) = self.record(&admission, unavailable) {
+            call.breaker(change);
+        }
         result
     }
 
@@ -149,24 +266,26 @@ impl Resilient {
         })
     }
 
-    fn record(&self, admission: &Admission<'_>, unavailable: bool) {
+    fn record(&self, admission: &Admission<'_>, unavailable: bool) -> Option<Change> {
         let mut breaker = self.breaker();
         // An open breaker is closed by its trial alone: an answer to an operation let through
         // before it opened says nothing about now.
         if !unavailable {
-            if admission.trial || breaker.open_until.is_none() {
-                breaker.failures = 0;
-                breaker.open_until = None;
+            if !admission.trial && breaker.open_until.is_some() {
+                return None;
             }
-            return;
+            breaker.failures = 0;
+            return breaker.open_until.take().map(|_| Change::Closed);
         }
         breaker.failures = breaker.failures.saturating_add(1);
         // An operation let through before the breaker opened does not extend its time.
         let opens =
             breaker.open_until.is_none() && breaker.failures >= self.policy.breaker_threshold;
-        if admission.trial || opens {
-            breaker.open_until = Some(Instant::now() + self.policy.breaker_open);
+        if !admission.trial && !opens {
+            return None;
         }
+        breaker.open_until = Some(Instant::now() + self.policy.breaker_open);
+        Some(Change::Opened)
     }
 
     // No code that can panic runs while the lock is held.

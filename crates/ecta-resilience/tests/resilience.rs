@@ -35,7 +35,7 @@ type Outcome = Result<u32, Error<Failure>>;
 /// One call that gets the given answer every time, and counts how often it was asked.
 async fn call(resilient: &Resilient, calls: &Cell<u32>, answer: Result<u32, Failure>) -> Outcome {
     resilient
-        .run(classify, || {
+        .run("test.call", classify, || {
             calls.set(calls.get() + 1);
             ready(answer)
         })
@@ -77,7 +77,7 @@ async fn a_busy_failure_is_tried_three_times_with_growing_waits() {
     let mut at = Vec::new();
     let started = Instant::now();
     let result: Outcome = resilient
-        .run(classify, || {
+        .run("test.call", classify, || {
             at.push(started.elapsed());
             ready(Err(Failure::Busy))
         })
@@ -91,7 +91,7 @@ async fn a_later_attempt_may_succeed() {
     let resilient = resilient();
     let mut calls = 0;
     let result: Outcome = resilient
-        .run(classify, || {
+        .run("test.call", classify, || {
             calls += 1;
             ready(if calls < 3 {
                 Err(Failure::Busy)
@@ -119,7 +119,7 @@ async fn the_total_limit_covers_every_attempt_and_wait() {
     let mut calls = 0;
     let started = Instant::now();
     let result: Outcome = resilient
-        .run(classify, || {
+        .run("test.call", classify, || {
             calls += 1;
             async {
                 sleep(seconds(4)).await;
@@ -137,7 +137,7 @@ async fn a_hanging_operation_times_out_and_is_not_retried() {
     let mut calls = 0;
     let started = Instant::now();
     let result: Outcome = resilient
-        .run(classify, || {
+        .run("test.call", classify, || {
             calls += 1;
             pending()
         })
@@ -151,7 +151,7 @@ async fn no_wait_starts_that_would_pass_the_limit() {
     let resilient = resilient();
     let started = Instant::now();
     let result: Outcome = resilient
-        .run(classify, || async {
+        .run("test.call", classify, || async {
             sleep(millis(9_950)).await;
             Err(Failure::Busy)
         })
@@ -164,6 +164,7 @@ async fn no_wait_starts_that_would_pass_the_limit() {
 async fn the_last_step_is_never_cut_off() {
     let result: Outcome = resilient()
         .run_then(
+            "test.call",
             classify,
             || ready(Ok(1)),
             |prepared| async move {
@@ -180,6 +181,7 @@ async fn a_busy_last_step_runs_the_whole_operation_again() {
     let prepared = Cell::new(0);
     let result: Outcome = resilient()
         .run_then(
+            "test.call",
             classify,
             || {
                 prepared.set(prepared.get() + 1);
@@ -217,7 +219,7 @@ async fn five_unavailable_operations_in_a_row_open_the_breaker_for_thirty_second
 async fn timeouts_open_the_breaker() {
     let resilient = resilient();
     for _ in 0..5 {
-        let result: Outcome = resilient.run(classify, pending).await;
+        let result: Outcome = resilient.run("test.call", classify, pending).await;
         assert_eq!(result, Err(Error::TimedOut));
     }
     assert!(!lets_through(&resilient).await);
@@ -254,7 +256,7 @@ async fn only_one_trial_runs_and_a_cancelled_one_gives_up_its_place() {
     fail(&resilient, 5, Failure::Unavailable).await;
     advance(seconds(30)).await;
 
-    let trial = resilient.run(classify, pending::<Result<u32, Failure>>);
+    let trial = resilient.run("test.call", classify, pending::<Result<u32, Failure>>);
     let meanwhile = async {
         assert!(!lets_through(&resilient).await);
     };
@@ -270,6 +272,7 @@ async fn only_one_trial_runs_and_a_cancelled_one_gives_up_its_place() {
 async fn late(resilient: &Resilient, after: Duration, answer: Result<u32, Failure>) -> Outcome {
     resilient
         .run_then(
+            "test.call",
             classify,
             || ready(Ok(())),
             |()| async move {

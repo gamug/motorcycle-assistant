@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use ecta_core::{IndexSettings, Manual, ManualId, NewPassage, PassageStore};
 use ecta_storage_sqlite::SqliteStore;
-use sqlx::{Connection, SqliteConnection, sqlite::SqliteConnectOptions};
+use sqlx::{AssertSqlSafe, Connection, SqliteConnection, sqlite::SqliteConnectOptions};
 
 fn manual(digit: &str) -> Manual {
     Manual {
@@ -30,8 +30,50 @@ fn manual(digit: &str) -> Manual {
     }
 }
 
-/// Makes a database in the current folder, by a relative path, and returns its bytes.
-async fn build(folder: &Path) -> Vec<u8> {
+/// Every table with its definition, and every row of it, as text. Left out are the two columns
+/// of the exception to the rerun rule that `.sdd/PLAN.md` records.
+async fn contents(path: &Path) -> Vec<String> {
+    let mut connection = connect(path).await;
+    let tables: Vec<(String, String)> =
+        sqlx::query_as("SELECT name, coalesce(sql, '') FROM sqlite_schema ORDER BY name")
+            .fetch_all(&mut connection)
+            .await
+            .expect("lists the schema");
+    let mut lines = Vec::new();
+    for (table, definition) in tables {
+        lines.push(format!("{table}: {definition}"));
+        let columns: Vec<String> = sqlx::query_scalar(
+            "SELECT name FROM pragma_table_info(?)
+             WHERE NOT (? = '_sqlx_migrations' AND name IN ('installed_on', 'execution_time'))",
+        )
+        .bind(&table)
+        .bind(&table)
+        .fetch_all(&mut connection)
+        .await
+        .expect("lists the columns");
+        // An index has no columns of its own to read.
+        if columns.is_empty() {
+            continue;
+        }
+        let row: Vec<String> = columns
+            .iter()
+            .map(|column| format!("quote(\"{column}\")"))
+            .collect();
+        let sql = format!(
+            "SELECT {} FROM \"{table}\" ORDER BY 1",
+            row.join(" || ',' || ")
+        );
+        let rows: Vec<String> = sqlx::query_scalar(AssertSqlSafe(sql))
+            .fetch_all(&mut connection)
+            .await
+            .expect("reads the rows");
+        lines.extend(rows.into_iter().map(|row| format!("{table}({row})")));
+    }
+    lines
+}
+
+/// Makes a database in the current folder, by a relative path, and returns what it holds.
+async fn build(folder: &Path) -> Vec<String> {
     env::set_current_dir(folder).expect("changes the working folder");
     let settings = IndexSettings {
         embedding_model: "invented-model".to_owned(),
@@ -55,11 +97,11 @@ async fn build(folder: &Path) -> Vec<u8> {
         .expect("opens");
     store.close().await;
     assert_eq!(fs::read("ecta.db").expect("reads the database"), bytes);
-    bytes
+    contents(Path::new("ecta.db")).await
 }
 
 #[tokio::test]
-async fn the_same_writes_give_a_byte_identical_database_in_another_folder() {
+async fn the_same_writes_give_the_same_database_in_another_folder() {
     let home = env::current_dir().expect("a working folder");
     let first = tempfile::tempdir().expect("a temporary folder");
     let second = tempfile::tempdir().expect("a temporary folder");
@@ -70,14 +112,9 @@ async fn the_same_writes_give_a_byte_identical_database_in_another_folder() {
     let two = build(second.path()).await;
     env::set_current_dir(home).expect("restores the working folder");
 
-    assert!(!one.is_empty());
-    let differing = one.iter().zip(&two).filter(|(a, b)| a != b).count();
-    assert!(
-        one == two,
-        "{differing} bytes differ; sizes {} and {}",
-        one.len(),
-        two.len()
-    );
+    // Both manuals, their motorcycles, passages and vectors, and the settings were compared.
+    assert!(one.len() > 160, "{} lines", one.len());
+    assert_eq!(one, two);
 }
 
 /// Git on this computer, without the settings a hook passes on to what it starts.
@@ -139,30 +176,32 @@ fn migrations_check_out_with_lf_whatever_the_line_ending_setting() {
     }
 }
 
-/// sqlx stores how long a migration took, in as many bytes as the number needs. Whatever it
-/// was, opening the database leaves the same file.
-#[tokio::test]
-async fn the_time_a_migration_took_leaves_no_trace() {
-    let folder = tempfile::tempdir().expect("a temporary folder");
-    let mut files = Vec::new();
-    for (name, nanoseconds) in [("quick.db", 1_000_i64), ("slow.db", 1 << 40)] {
-        let path = folder.path().join(name);
-        SqliteStore::open(&path).await.expect("opens").close().await;
-        let options = SqliteConnectOptions::new()
-            .filename(&path)
-            .pragma("secure_delete", "ON");
-        let mut connection = SqliteConnection::connect_with(&options)
-            .await
-            .expect("the database opens");
-        sqlx::query("UPDATE _sqlx_migrations SET execution_time = ?")
-            .bind(nanoseconds)
-            .execute(&mut connection)
-            .await
-            .expect("stores a time");
-        connection.close().await.expect("closes");
+async fn connect(path: &Path) -> SqliteConnection {
+    let options = SqliteConnectOptions::new().filename(path);
+    SqliteConnection::connect_with(&options)
+        .await
+        .expect("the database opens")
+}
 
-        SqliteStore::open(&path).await.expect("opens").close().await;
-        files.push(fs::read(&path).expect("reads the database"));
-    }
-    assert!(files[0] == files[1], "the files differ");
+/// The record of when a migration ran and how long it took is sqlx's: it is left as written.
+#[tokio::test]
+async fn opening_leaves_the_record_of_the_migrations_as_it_is() {
+    let folder = tempfile::tempdir().expect("a temporary folder");
+    let path = folder.path().join("ecta.db");
+    SqliteStore::open(&path).await.expect("opens").close().await;
+    let mut connection = connect(&path).await;
+    sqlx::query(
+        "UPDATE _sqlx_migrations SET installed_on = '2001-02-03 04:05:06', execution_time = 7",
+    )
+    .execute(&mut connection)
+    .await
+    .expect("changes the record");
+
+    SqliteStore::open(&path).await.expect("opens").close().await;
+    let record: (String, i64) =
+        sqlx::query_as("SELECT CAST(installed_on AS TEXT), execution_time FROM _sqlx_migrations")
+            .fetch_one(&mut connection)
+            .await
+            .expect("reads the record");
+    assert_eq!(record, ("2001-02-03 04:05:06".to_owned(), 7));
 }

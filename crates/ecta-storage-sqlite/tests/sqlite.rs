@@ -588,3 +588,22 @@ async fn opening_waits_for_another_opening_as_long_as_its_own_limit() {
     assert!(matches!(read, Err(StoreError::Timeout)), "{read:?}");
     assert!(started.elapsed() < Duration::from_secs(30));
 }
+
+#[tokio::test]
+async fn removed_text_does_not_stay_in_the_file() {
+    let (store, _folder, path) = new_store().await;
+    let text = "Invented: the word zebrawood marks this passage.";
+    store
+        .replace_manual(&settings(), &manual(text))
+        .await
+        .expect("writes");
+    let holds = || {
+        let bytes = std::fs::read(&path).expect("reads the file");
+        bytes.windows(9).any(|window| window == b"zebrawood")
+    };
+    assert!(holds());
+
+    assert!(store.remove_manual(&manual("").id).await.expect("removes"));
+    store.close().await;
+    assert!(!holds());
+}

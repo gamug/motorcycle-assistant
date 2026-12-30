@@ -6,9 +6,14 @@
 //! write, so that an error never stands for a write that happened; the busy wait bounds the
 //! commit's wait for a lock. A query given up at the limit stops at its next row; one that has no
 //! row to give yet goes on to its end, and its connection stays busy until then. The same writes
-//! to a new database give a byte-identical file.
+//! to a new database give the same rows in every table; only the two columns where `sqlx` notes
+//! when each migration ran and how long it took differ.
+//!
+//! Failures are logged (`adr-016`) as the name of the operation and a stable code, never an
+//! error's own text, which can hold what was stored. `sqlx` logs no statements.
 
 use std::error::Error;
+use std::fmt;
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
@@ -17,21 +22,24 @@ use ecta_core::{
     IndexSettings, Manual, ManualId, Match, Passage, PassageId, PassageStore, Scope, StoreError,
     VectorSearch, rank,
 };
-use ecta_resilience::{Error as CallError, Failure, Policy, Resilient};
+use ecta_resilience::{Error as CallError, Failure, Policy, Resilient, Verdict, log_refusal};
 use sqlx::migrate::{MigrateError, Migrator};
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePool, SqlitePoolOptions, SqliteRow};
-use sqlx::{AssertSqlSafe, Row, Sqlite, SqliteConnection, Transaction};
+use sqlx::{ConnectOptions, Row, Sqlite, SqliteConnection, Transaction};
 
 static MIGRATOR: Migrator = sqlx::migrate!("./migrations");
 
-/// SQLite's codes for a database or table that another connection has locked.
-const BUSY: [u8; 2] = [5, 6];
-/// Its codes for a database that cannot serve: no permission, read only, read or write error,
-/// damaged file, full disk, cannot open and not a database.
-const UNAVAILABLE: [u8; 7] = [3, 8, 10, 11, 13, 14, 26];
+/// A stored vector that cannot take part in a search.
+#[derive(Debug)]
+struct DamagedVector;
 
-/// Whether sqlx's record of a migration still holds when it ran or how long it took.
-const UNFIXED: &str = "installed_on <> '1970-01-01 00:00:00' OR execution_time <> 0";
+impl fmt::Display for DamagedVector {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str("a stored vector cannot be used")
+    }
+}
+
+impl Error for DamagedVector {}
 
 /// The limits of the adapter.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -86,9 +94,10 @@ impl SqliteStore {
             .foreign_keys(true)
             // While another connection holds a lock, SQLite retries with growing pauses.
             .busy_timeout(limits.busy_wait)
-            // Removed bytes are overwritten: removed text does not stay in the file, and what
-            // varied between two runs, such as the time a migration took, leaves no trace.
-            .pragma("secure_delete", "ON");
+            // Removed text and vectors are overwritten, so they do not stay in the file.
+            .pragma("secure_delete", "ON")
+            // Statements hold nothing the log needs, and `sqlx` would log them by itself.
+            .disable_statement_logging();
         let pool_options = SqlitePoolOptions::new()
             .max_connections(limits.connections)
             .acquire_timeout(limits.policy.total_timeout);
@@ -104,6 +113,7 @@ impl SqliteStore {
         });
         let pool = opening
             .run_then(
+                "storage.open",
                 classify,
                 || async {
                     let migrator = waiting_options
@@ -154,20 +164,10 @@ async fn migrate(pool: &SqlitePool) -> Result<Option<Transaction<'static, Sqlite
         .run(&mut *transaction)
         .await
         .map_err(migration_failure)?;
-    // sqlx notes when each migration ran and how long it took. Nothing reads either, and they
-    // would make two databases of the same writes differ.
-    let fix = format!(
-        "UPDATE _sqlx_migrations
-         SET installed_on = '1970-01-01 00:00:00', execution_time = 0 WHERE {UNFIXED}"
-    );
-    sqlx::query(AssertSqlSafe(fix))
-        .execute(&mut *transaction)
-        .await
-        .map_err(failure)?;
     Ok(Some(transaction))
 }
 
-/// Whether a migration is missing or its record has yet to be fixed.
+/// Whether a migration is missing.
 async fn needs_migration(pool: &SqlitePool) -> Result<bool, StoreError> {
     let table: i64 =
         sqlx::query_scalar("SELECT count(*) FROM sqlite_schema WHERE name = '_sqlx_migrations'")
@@ -177,17 +177,13 @@ async fn needs_migration(pool: &SqlitePool) -> Result<bool, StoreError> {
     if table == 0 {
         return Ok(true);
     }
-    let query = format!("SELECT version, {UNFIXED} FROM _sqlx_migrations");
-    let applied: Vec<(i64, bool)> = sqlx::query_as(AssertSqlSafe(query))
+    let applied: Vec<i64> = sqlx::query_scalar("SELECT version FROM _sqlx_migrations")
         .fetch_all(pool)
         .await
         .map_err(failure)?;
-    let missing = MIGRATOR.iter().any(|migration| {
-        applied
-            .iter()
-            .all(|(version, _)| *version != migration.version)
-    });
-    Ok(missing || applied.iter().any(|(_, unfixed)| *unfixed))
+    Ok(MIGRATOR
+        .iter()
+        .any(|migration| !applied.contains(&migration.version)))
 }
 
 /// A transaction that takes the write lock at once, so it cannot fail halfway for want of it.
@@ -201,10 +197,13 @@ impl PassageStore for SqliteStore {
         settings: &IndexSettings,
         manual: &Manual,
     ) -> Result<(), StoreError> {
-        settings.check_manual(manual)?;
+        settings
+            .check_manual(manual)
+            .inspect_err(|_| log_refusal("storage.replace_manual", "storage.invalid_input"))?;
         // Writing the same manual again changes nothing, so the whole transaction may run again.
         self.calls
             .run_then(
+                "storage.replace_manual",
                 classify,
                 || async {
                     let mut transaction = writer(&self.pool).await?;
@@ -221,6 +220,7 @@ impl PassageStore for SqliteStore {
     async fn remove_manual(&self, id: &ManualId) -> Result<bool, StoreError> {
         self.calls
             .run_then(
+                "storage.remove_manual",
                 classify,
                 || async {
                     let mut transaction = writer(&self.pool).await?;
@@ -238,7 +238,7 @@ impl PassageStore for SqliteStore {
 
     async fn passage(&self, id: &PassageId) -> Result<Option<Passage>, StoreError> {
         self.calls
-            .run(classify, || async {
+            .run("storage.passage", classify, || async {
                 let row = sqlx::query(
                     "SELECT text, ocr FROM passage
                      WHERE manual_id = ? AND page = ? AND chunk = ?",
@@ -271,20 +271,22 @@ impl VectorSearch for SqliteStore {
         scope: &Scope,
         limit: usize,
     ) -> Result<Vec<Match>, StoreError> {
-        settings.check_vector(vector)?;
+        settings
+            .check_vector(vector)
+            .inspect_err(|_| log_refusal("storage.search", "storage.invalid_input"))?;
         let entry = match scope {
             Scope::General => None,
             Scope::CatalogEntry(entry) => Some(entry.as_str()),
         };
-        let rows = self
+        let candidates = self
             .calls
-            .run(classify, || async {
+            .run("storage.search", classify, || async {
                 // One transaction, so the settings and the vectors are of the same moment.
                 let mut transaction = self.pool.begin().await.map_err(failure)?;
                 if let Some(stored) = stored_settings(&mut transaction).await? {
                     settings.check_stored(&stored)?;
                 }
-                sqlx::query(
+                let rows = sqlx::query(
                     "SELECT v.manual_id, v.page, v.chunk, v.data
                      FROM passage_vector AS v JOIN manual AS m ON m.id = v.manual_id
                      WHERE m.general = 1 OR EXISTS (
@@ -294,14 +296,13 @@ impl VectorSearch for SqliteStore {
                 .bind(entry)
                 .fetch_all(&mut *transaction)
                 .await
-                .map_err(failure)
+                .map_err(failure)?;
+                rows.iter()
+                    .map(|row| candidate(row, settings))
+                    .collect::<Result<Vec<_>, _>>()
             })
             .await
             .map_err(outcome)?;
-        let candidates = rows
-            .iter()
-            .map(|row| candidate(row, settings))
-            .collect::<Result<Vec<_>, _>>()?;
         Ok(rank(vector, candidates, limit))
     }
 }
@@ -422,7 +423,7 @@ fn candidate(
         .collect();
     // A damaged row would otherwise score as no number and take a place in the answer.
     if !rest.is_empty() || settings.check_vector(&vector).is_err() {
-        return Err(StoreError::Backend("a stored vector cannot be used".into()));
+        return Err(StoreError::Backend(Box::new(DamagedVector)));
     }
     Ok((id, vector))
 }
@@ -431,32 +432,54 @@ fn failure(error: sqlx::Error) -> StoreError {
     StoreError::Backend(Box::new(error) as Box<dyn Error + Send + Sync>)
 }
 
-/// What an error says about the database, for the retries and the breaker.
-fn classify(error: &StoreError) -> Failure {
-    let StoreError::Backend(source) = error else {
-        return Failure::Refused;
+/// What an error says about the database, for the retries, the breaker and the log.
+fn classify(error: &StoreError) -> Verdict {
+    let refused = |code| Verdict {
+        failure: Failure::Refused,
+        code,
+        result_code: None,
     };
+    let source = match error {
+        StoreError::Backend(source) => source,
+        StoreError::SettingsMismatch { .. } => return refused("storage.settings_mismatch"),
+        StoreError::DuplicatePassage => return refused("storage.duplicate_passage"),
+        StoreError::InvalidInput(_) => return refused("storage.invalid_input"),
+        _ => return refused("storage.failed"),
+    };
+    if source.is::<DamagedVector>() {
+        return refused("storage.damaged_vector");
+    }
+    if source.is::<MigrateError>() {
+        return refused("storage.migration");
+    }
     let Some(error) = source.downcast_ref::<sqlx::Error>() else {
-        return Failure::Refused;
+        return refused("storage.failed");
     };
-    match error {
-        sqlx::Error::PoolTimedOut
-        | sqlx::Error::PoolClosed
-        | sqlx::Error::WorkerCrashed
-        | sqlx::Error::Io(_) => Failure::Unavailable,
-        _ => {
-            let code = error
-                .as_database_error()
-                .and_then(|error| error.code())
-                .and_then(|code| code.parse::<u32>().ok())
-                // An extended code holds the primary one in its lowest byte.
-                .map(|code| code.to_le_bytes()[0]);
-            match code {
-                Some(code) if BUSY.contains(&code) => Failure::Busy,
-                Some(code) if UNAVAILABLE.contains(&code) => Failure::Unavailable,
-                _ => Failure::Refused,
-            }
+    let result_code = error
+        .as_database_error()
+        .and_then(|error| error.code())
+        .and_then(|code| code.parse::<u32>().ok());
+    // An extended code holds the primary one in its lowest byte.
+    let primary = result_code.map(|code| code.to_le_bytes()[0]);
+    let (failure, code) = match (error, primary) {
+        (sqlx::Error::PoolTimedOut | sqlx::Error::PoolClosed, _) => {
+            (Failure::Unavailable, "storage.no_connection")
         }
+        (sqlx::Error::WorkerCrashed, _) => (Failure::Unavailable, "storage.worker_crashed"),
+        (sqlx::Error::Io(_), _) | (_, Some(10)) => (Failure::Unavailable, "storage.io"),
+        (_, Some(5 | 6)) => (Failure::Busy, "storage.busy"),
+        (_, Some(3)) => (Failure::Unavailable, "storage.permission"),
+        (_, Some(8)) => (Failure::Unavailable, "storage.read_only"),
+        (_, Some(11 | 26)) => (Failure::Unavailable, "storage.damaged"),
+        (_, Some(13)) => (Failure::Unavailable, "storage.disk_full"),
+        (_, Some(14)) => (Failure::Unavailable, "storage.cannot_open"),
+        (_, Some(19)) => (Failure::Refused, "storage.constraint"),
+        _ => (Failure::Refused, "storage.failed"),
+    };
+    Verdict {
+        failure,
+        code,
+        result_code,
     }
 }
 
@@ -471,7 +494,7 @@ fn outcome(error: CallError<StoreError>) -> StoreError {
                 source.downcast_ref::<sqlx::Error>(),
                 Some(sqlx::Error::PoolTimedOut)
             ));
-            if waited || classify(&error) == Failure::Busy {
+            if waited || classify(&error).failure == Failure::Busy {
                 StoreError::Timeout
             } else {
                 error
@@ -531,7 +554,7 @@ mod tests {
         }));
         let result = store
             .calls
-            .run(classify, || async {
+            .run("storage.test", classify, || async {
                 sqlx::query(query)
                     .fetch_all(&store.pool)
                     .await

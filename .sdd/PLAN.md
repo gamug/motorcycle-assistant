@@ -197,6 +197,7 @@ Contracts
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
 - Every adapter that calls a database, a network service or another program runs the call through `ecta-resilience` and limits how many run at once. For SQLite: 10 s in total, 4 connections, at most 3 attempts with waits of 100 and 200 ms, and only for a busy or locked database. After 5 operations in a row fail because the database is unavailable, calls fail at once with `Unavailable` for 30 s, then one trial is allowed. Opening and migrating has its own limit of 60 s. Waits for a lock run longer than their nominal time, and the commit is outside the 10 s limit, so a write can exceed it by the wait on a locked database; the same holds for opening and its 60 s.
+- Logging (`adr-016`): libraries emit `tracing` events, and only programs and tests write them. `ecta-resilience` and the adapters log each retry, each failure and the breaker, with the operation, a stable code and no text of an error. The app writes its log file in TASK-024; ingestion does in WI-010.
 
 First schema: `adr-015`, which the owner accepts before TASK-023 starts.
 
@@ -216,8 +217,9 @@ Risks
 - Credential Manager does not work in the CI session. Mitigation: TASK-024 shows it early; the test is never skipped, and the owner decides if it cannot run.
 - A library falls short (`RSK-010`). Mitigation: the report names the fallback.
 
-Rerun exception, approved by gamug on 2026-12-29
-- TASK-027's real run calls a provider whose answers are not deterministic, so a fresh run on the same inputs may give different answers, token counts and cost in its result files and report. Everything else there, and every run against the local test server, is byte-identical. Timings stay in the state file.
+Rerun exceptions
+- TASK-027's real run calls a provider whose answers are not deterministic, so a fresh run on the same inputs may give different answers, token counts and cost in its result files and report. Everything else there, and every run against the local test server, is byte-identical. Timings stay in the state file. Approved by gamug on 2026-12-29.
+- `sqlx` records when each migration ran and how long it took, in `installed_on` and `execution_time` of its table `_sqlx_migrations`. These two columns, and so the bytes of the database file, may differ between runs. Every other value in every table is identical. Approved by gamug on 2026-12-29.
 
 Verification
 - `bash scripts/check.sh --ci` passes with no `SKIPPED` line.

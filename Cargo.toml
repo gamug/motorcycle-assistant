@@ -34,3 +34,6 @@ tauri-build = "2.8.1" # adr-016, Tauri's build script
 tempfile = "3.27.0" # tests only
 thiserror = "2.0.27"
 tokio = "1.55.1" # adr-013
+tracing = "0.1.45" # adr-016
+# adr-016. Only programs and tests use it; here, only tests.
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }

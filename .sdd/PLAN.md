@@ -261,7 +261,7 @@ Catalog file
 - `catalog/catalog.json` has `schema` (1), `version` (starts at 1) and `entries` sorted by `id`. Each entry has `id`, `brand`, `model`, `aliases` and `sources`. It is UTF-8 with LF line endings.
 - `id` is readable, such as `bajaj-pulsar-ns200`, and stays a plain string, as in `Scope` and `Manual`.
 - `sources` holds the brand and model names of the old list, as `{"brand": ..., "model": ...}` objects. WI-010 links manuals to entries through them, so no manual file name is committed.
-- Loading refuses an unknown field or schema, an empty text, a repeated `id` or source within an entry, and two entries whose names or aliases are equal after rule 1 and rule 3. Errors name the entry and follow the `thiserror` pattern.
+- Loading refuses an unknown field or schema, an empty text, a repeated `id` or source within an entry, and two entries whose names or aliases are equal after rule 1 and rule 3. Errors name the entry, or the line and column when the JSON cannot be read, and follow the `thiserror` pattern.
 - Two motorcycles in one old name become two entries with the same source.
 - The 16 general-course entries are not motorcycles. They stay out of the catalog and are counted in the report; WI-010 marks their manuals as `general`.
 

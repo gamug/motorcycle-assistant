@@ -90,6 +90,16 @@ fn an_unknown_field_is_refused() {
 }
 
 #[test]
+fn a_format_error_says_its_cause_and_place_once() {
+    let error = refusal("{\n  \"schema\": ,");
+
+    let message = error.to_string();
+    assert!(message.contains("expected value"), "{message}");
+    assert!(message.contains("line 2 column 13"), "{message}");
+    assert!(std::error::Error::source(&error).is_none());
+}
+
+#[test]
 fn an_unknown_schema_is_refused() {
     let next = changed(r#""schema":1"#, r#""schema":2"#);
     assert!(matches!(refusal(&next), CatalogError::Schema(2)));

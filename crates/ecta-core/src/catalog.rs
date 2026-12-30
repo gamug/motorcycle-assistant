@@ -53,12 +53,13 @@ pub struct Catalog {
 #[derive(Debug, thiserror::Error)]
 pub enum CatalogError {
     #[error(
-        "the catalog is not in its format{}: {source}",
+        "the catalog is not in its format{}: {cause}",
         .entry.as_ref().map(|entry| format!(" at entry {entry}")).unwrap_or_default()
     )]
     Format {
         entry: Option<String>,
-        source: serde_json::Error,
+        /// Says the line and column. It is part of the message and not a `source()`.
+        cause: serde_json::Error,
     },
     #[error("the catalog has schema {0}, and only schema {SCHEMA} can be read")]
     Schema(u64),
@@ -124,18 +125,15 @@ fn objects<'de, D: Deserializer<'de>, T: Deserialize<'de>>(
 impl Catalog {
     /// Loads the text of a catalog file, refusing it as a whole if any part of it is wrong.
     pub fn from_json(text: &str) -> Result<Self, CatalogError> {
-        let format = |source| CatalogError::Format {
-            entry: None,
-            source,
-        };
+        let format = |cause| CatalogError::Format { entry: None, cause };
         let Object(header) = serde_json::from_str::<Object<Header>>(text).map_err(format)?;
         if header.schema != SCHEMA {
             return Err(CatalogError::Schema(header.schema));
         }
         let Object(file) =
-            serde_json::from_str::<Object<File>>(text).map_err(|source| CatalogError::Format {
+            serde_json::from_str::<Object<File>>(text).map_err(|cause| CatalogError::Format {
                 entry: entry_out_of_format(text),
-                source,
+                cause,
             })?;
 
         let mut positions = HashMap::new();

@@ -196,6 +196,7 @@ Contracts
 - `VectorSearch`: `search(settings, vector, scope, limit)` returns passage IDs with cosine scores, highest first, ties by passage ID. The scope is one catalog entry plus general course material, or general material only. A different embedding model, dimension count or quantization returns `SettingsMismatch` and no results.
 - WI-008 stores full-precision vectors and searches them exactly in Rust. WI-013 chooses the index and quantization.
 - `KeyStore`: `get` returns the key or none; `set`; `remove` says whether one existed. Errors are `ReadOnly`, `Invalid` and `Backend`. The key type hides its value in `Debug` and clears its memory on drop. `KeyName` starts with the LLM key; WI-012 adds the AWS ones if Titan is evaluated.
+- Windows Credential Manager can bring back a removed key when another write runs at the same moment. `ecta-keys-windows` therefore runs one operation at a time in the whole program, and holds that turn until Windows answers, even after a timeout. This does not cover two programs at once, so only the app saves or removes keys, the ingestion tool only reads them, and WI-018 lets one copy of the app run at a time.
 - Every adapter that calls a database, a network service or another program runs the call through `ecta-resilience` and limits how many run at once. For SQLite: 10 s in total, 4 connections, at most 3 attempts with waits of 100 and 200 ms, and only for a busy or locked database. After 5 operations in a row fail because the database is unavailable, calls fail at once with `Unavailable` for 30 s, then one trial is allowed. Opening and migrating has its own limit of 60 s. Waits for a lock run longer than their nominal time, and the commit is outside the 10 s limit, so a write can exceed it by the wait on a locked database; the same holds for opening and its 60 s.
 - Logging (`adr-016`): libraries emit `tracing` events, and only programs and tests write them. `ecta-resilience` and the adapters log each retry, each failure and the breaker, with the operation, a stable code and no text of an error. The app writes its log file in TASK-024; ingestion does in WI-010.
 
@@ -261,6 +262,8 @@ Also delivers: the cost per ingested manual is measured and reported.
 Also delivers: a corrected manual is a new file with a new `id`, so ingesting it removes the old `id` (`adr-015`).
 
 Also delivers: the ingestion log keeps only events from `ecta` crates, because the warnings of the `sqlx` pool include error text (`adr-016`).
+
+Also delivers: the ingestion tool only reads the saved provider key and never saves or removes one (see the WI-008 design record). If no key is saved, it stops and says to save one in the app.
 
 ### WI-011 — Evaluation set and retrieval harness
 
@@ -385,6 +388,8 @@ Also delivers: each conversation's "Eliminar" button has an accessible name that
 Also delivers: a check that the blurred panels stay smooth on the workshop laptop while an answer is arriving; the approved opaque panels are the fallback.
 
 Also delivers: Ajustes shows when the built-in key is in use, and the chat shows when the provider account has no balance. The first task asks the owner about both and gets the changed pages approved again.
+
+Also delivers, before any screen can save or remove a key: only one copy of the app runs at a time, enforced with a locked file in its local data folder through Rust's standard library. This protects saved keys and the size limit of the log. The planning pull request asks the owner what a second start shows; bringing the open window to the front may need a library, and so an ADR.
 
 ### WI-019 — Reports, coverage and Windows installer
 

@@ -134,4 +134,51 @@ printf 'ZZ\0%s\0' "$key" >binary.bin
 git add binary.bin
 expect "reads binary files" 1 binary.bin
 
+# A file in UTF-16 cannot be searched for the key, so it fails the check, named.
+utf16() {
+  case "$1" in
+    little) printf '\xff\xfe'; printf 'invented text\r\n' | iconv -f UTF-8 -t UTF-16LE ;;
+    big) printf '\xfe\xff'; printf 'invented text\r\n' | iconv -f UTF-8 -t UTF-16BE ;;
+  esac
+}
+
+repo
+# `git add .` below must not add the file with the key.
+echo .env >>.git/info/exclude
+mkdir folder
+utf16 little >"folder/little endian.txt"
+utf16 big >big.txt
+git add .
+expect "passes on UTF-16 files without .env" 0
+printf 'LLM_API_KEY=\n' >.env
+expect "passes on UTF-16 files with an empty key" 0
+printf 'LLM_API_KEY=%s\n' "$key" >.env
+expect "names tracked files in UTF-16, in either byte order" 1 "folder/little endian.txt" big.txt
+
+# Only staged: the working files are now clean.
+echo clean >"folder/little endian.txt"
+echo clean >big.txt
+expect "reads the byte order mark of staged content" 1 "folder/little endian.txt" big.txt
+git add .
+expect "passes when neither holds UTF-16 any more" 0
+
+# Only in the working copy of a tracked file.
+utf16 little >big.txt
+expect "reads the byte order mark of a tracked file" 1 big.txt
+git add big.txt
+echo clean >big.txt
+git add big.txt
+utf16 big >untracked.txt
+expect "leaves untracked files in UTF-16 alone" 0
+
+# The two bytes anywhere but at the start of a file are not a byte order mark.
+printf 'text \xff\xfe\n\xff\xfe\n\xfe\xff\n' >later.bin
+git add later.bin
+expect "passes when the bytes are not at the start" 0
+
+holding staged.txt
+utf16 little >big.txt
+git add .
+expect "names a file with the key and a file in UTF-16 together" 1 staged.txt big.txt
+
 [ "$failures" = 0 ] || { echo "$failures test(s) failed" >&2; exit 1; }

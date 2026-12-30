@@ -44,7 +44,7 @@ Beyond the gates in `config.yaml`, `check.sh` runs `cargo clippy --workspace --a
 
 Two more checks keep the keys out of the public repository:
 
-- `scripts/check_env_key.sh` fails, naming the files, when the value of `LLM_API_KEY` in `.env` is in a tracked or staged file. It does nothing without `.env` or with the key empty there, as in CI. `bash scripts/test_check_env_key.sh` tests it in temporary repositories with invented keys.
+- `scripts/check_env_key.sh` fails, naming the files, when the value of `LLM_API_KEY` in `.env` is in a tracked or staged file. It does nothing without `.env` or with the key empty there, as in CI. With a key there, it also fails, naming the file, when a tracked or staged file starts with a UTF-16 byte order mark, because it cannot search that file. The key check compares against the `.env` of the current working tree, so a second worktree needs its own copy for the check to work. `bash scripts/test_check_env_key.sh` tests it in temporary repositories with invented keys.
 - `check.sh` fails when a program or installer (`.exe`, `.msi`, `.msix`, `.appx`) is tracked, because the owner's release build holds a key (`adr-014`). `.gitignore` leaves them out.
 
 CI keeps the downloaded crates and the `target/` folder in a cache (`actions/cache`), keyed on `rust-toolchain.toml` and `Cargo.lock`.

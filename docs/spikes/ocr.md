@@ -31,7 +31,7 @@ Characters right, then numbers found, on the fair scans with `spa+eng`:
 
 - **Text is read well, tables less so.** Even on a fair scan, 3 to 6 of the 36 numbers of the torque table are wrong or missing.
 - **The language set decides the accents.** Of the 25 accented letters of the fair Spanish scan, `spa` reads all 25 at 150 to 300 dpi, `spa+eng` 13 to 20, and `eng` 4. On English, `eng` and `spa+eng` are alike and `spa` is a little worse.
-- **On weak scans no setting is good.** With `spa+eng`, characters are 76 to 80 % on the Spanish text, 61 to 96 % on the English text and 1 to 15 % on the table, where at most 2 of 36 numbers survive. `spa` alone does worse than `spa+eng` there.
+- **On weak scans no setting is good.** With `spa+eng`, characters are 73 to 79 % on the Spanish text, 61 to 96 % on the English text and 1 to 15 % on the table, where at most 2 of 36 numbers survive. `spa` alone does worse than `spa+eng` there.
 - **Poor scans give nothing usable**: no words at all, or a few words of noise.
 - Two columns come out column after column, except at 400 dpi, where they are read across the page.
 
@@ -73,13 +73,14 @@ A page with no words may also be blank or only a drawing. Whether the real pages
 
 ## Seconds a page
 
-Rendering at 200 dpi and reading with `spa+eng`, on the 65 manual pages, in three runs of the same work on the same machine:
+Rendering at 200 dpi and reading with `spa+eng`, on the 65 manual pages, in four runs of the same work on the same machine:
 
 | Run | Mean | Median | At most |
 | :--- | ---: | ---: | ---: |
 | Resumed after the crash | 2.9 s | 2.5 s | 10.0 s |
 | Fresh, from another folder | 2.8 s | 2.5 s | 9.8 s |
 | Fresh, later | 1.4 s | 1.3 s | 5.3 s |
+| Final code, stopped and resumed | 1.4 s | 1.2 s | 5.3 s |
 
 Rendering is 0.03 to 0.05 s of it. **Plan with 1.4 to 2.9 s a page.** Text extraction differed by the same factor, so the difference is in the speed of the machine at the time; its cause was not looked into.
 

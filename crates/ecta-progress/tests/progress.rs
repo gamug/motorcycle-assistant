@@ -141,6 +141,90 @@ fn a_changed_setting_stops_the_run_and_only_restart_begins_a_new_folder() {
     assert!(first.join("state.json").is_file(), "finished work is kept");
 }
 
+/// The command that was interrupted, `--restart` included, continues when run again.
+#[test]
+fn restart_given_again_continues_the_unfinished_run_it_began() {
+    let root = tempdir().expect("a folder");
+    let mut run = Run::open(root.path(), identity("300"), false).expect("opens");
+    run.finish("a", BTreeMap::new()).expect("finishes");
+    run.complete().expect("completes");
+    drop(run);
+
+    let mut run = Run::open(root.path(), identity("300"), true).expect("starts over");
+    assert_eq!(run.done_count(), 0, "a finished run is left alone");
+    run.finish("a", BTreeMap::new()).expect("finishes");
+    let second = run.folder().to_owned();
+    drop(run);
+
+    let run = Run::open(root.path(), identity("300"), true).expect("continues");
+    assert_eq!(run.folder(), second);
+    assert!(run.is_done("a"), "finished work is not repeated");
+}
+
+#[test]
+fn a_unit_can_be_marked_to_be_done_again() {
+    let root = tempdir().expect("a folder");
+    let mut run = Run::open(root.path(), identity("300"), false).expect("opens");
+    run.finish("a", BTreeMap::new()).expect("finishes");
+    run.finish("b", BTreeMap::new()).expect("finishes");
+    run.redo("a").expect("forgets");
+    drop(run);
+    let run = Run::open(root.path(), identity("300"), false).expect("resumes");
+    assert!(!run.is_done("a"));
+    assert!(run.is_done("b"));
+}
+
+#[test]
+fn a_state_that_cannot_be_read_is_not_said_to_be_unwritable() {
+    let root = tempdir().expect("a folder");
+    drop(Run::open(root.path(), identity("300"), false).expect("opens"));
+    let state = root.path().join("run-001/state.json");
+    fs::remove_file(&state).expect("removes");
+    fs::create_dir(&state).expect("a folder where the file was");
+    let message = match Run::open(root.path(), identity("300"), false) {
+        Err(error) => error.to_string(),
+        Ok(_) => panic!("opened"),
+    };
+    assert!(message.contains("cannot be read"), "{message}");
+    assert!(message.contains("--restart"), "{message}");
+    Run::open(root.path(), identity("300"), true).expect("restart begins a new folder");
+}
+
+/// Windows refuses to rename over a file that another program holds without sharing deletion.
+#[cfg(windows)]
+#[test]
+fn an_atomic_write_waits_for_a_program_that_is_reading_the_file() {
+    use std::os::windows::fs::OpenOptionsExt;
+    const SHARE_READ: u32 = 1;
+    let folder = tempdir().expect("a folder");
+    let file = folder.path().join("out.json");
+    write_atomic(&file, b"first").expect("writes");
+    let reader = fs::OpenOptions::new()
+        .read(true)
+        .share_mode(SHARE_READ)
+        .open(&file)
+        .expect("opens");
+    let reading = std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(200));
+        drop(reader);
+    });
+    let written = write_atomic(&file, b"second");
+    reading.join().expect("ends");
+    written.expect("writes once the reader has finished");
+    assert_eq!(fs::read(&file).expect("reads"), b"second");
+}
+
+#[test]
+fn a_bar_keeps_the_time_moving_during_a_long_item() {
+    let out = Shared::default();
+    let progress = Progress::bar_to(Some(2), 0, out.clone());
+    progress.begin("M02 page 1");
+    std::thread::sleep(Duration::from_millis(2300));
+    let text = out.text();
+    progress.finish();
+    assert!(text.contains("elapsed 00:00:02"), "{text}");
+}
+
 #[test]
 fn two_runs_cannot_share_a_folder() {
     let root = tempdir().expect("a folder");

@@ -220,6 +220,27 @@ async fn run(exe: &Path, args: &[&str], input: &[u8], most: u64) -> Result<Strin
 mod tests {
     use super::*;
 
+    /// A call given up, as by its time limit, kills the program it started.
+    #[tokio::test]
+    async fn a_call_given_up_leaves_no_program_running() {
+        let folder = std::env::temp_dir().join(format!("spike-kill-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).expect("creates");
+        let marker = folder.join("still-running");
+        // Writes the marker about three seconds after it starts, unless it is killed.
+        let script = format!(
+            "ping -n 4 127.0.0.1 >nul & echo x>{}",
+            marker.to_str().expect("a UTF-8 path")
+        );
+        let args = ["/c", script.as_str()];
+        let call = run(Path::new("cmd.exe"), &args, &[], 1024);
+        let given_up = tokio::time::timeout(Duration::from_millis(500), call).await;
+        assert!(given_up.is_err(), "it ended before it was given up");
+        tokio::time::sleep(Duration::from_secs(6)).await;
+        let written = marker.exists();
+        std::fs::remove_dir_all(&folder).expect("removes");
+        assert!(!written, "the program went on");
+    }
+
     /// A program that writes far more than the limit, and more than a pipe holds.
     #[tokio::test]
     async fn too_much_output_is_refused_and_not_left_to_the_time_limit() {

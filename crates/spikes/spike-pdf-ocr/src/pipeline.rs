@@ -200,8 +200,24 @@ struct Manuals {
     duplicates: u32,
 }
 
-fn manuals(folder: &Path) -> Result<Manuals, String> {
-    let failed = |error: io::Error| format!("listing the manuals ({})", error.kind());
+/// A failure before the run is opened, when there is no saved state to record the step in.
+fn early(step: String) -> Stop {
+    Stop::Failed(format!("{step}; run the same command again to resume"))
+}
+
+/// Stops between two manuals, while there is no run yet, if the user has asked to.
+fn go_on(interrupt: &Interrupt, step: &str) -> Result<(), Stop> {
+    if interrupt.is_set() {
+        return Err(Stop::Interrupted(format!(
+            "stopped while {step}; run the same command again to resume"
+        )));
+    }
+    Ok(())
+}
+
+fn manuals(folder: &Path, bars: Bars, interrupt: &Interrupt) -> Result<Manuals, Stop> {
+    let failed = |error: io::Error| early(format!("listing the manuals ({})", error.kind()));
+    let mut files = Vec::new();
     let mut found = Manuals {
         by_hash: BTreeMap::new(),
         skipped: 0,
@@ -216,11 +232,19 @@ fn manuals(folder: &Path) -> Result<Manuals, String> {
             found.skipped += 1;
             continue;
         }
-        let hash = file_hash(&path, "a manual")?;
+        files.push(path);
+    }
+    let progress = Progress::stderr(bars, Some(files.len() as u64), 0);
+    for path in files {
+        go_on(interrupt, "hashing the manuals")?;
+        progress.begin("hashing a manual");
+        let hash = file_hash(&path, "a manual").map_err(early)?;
         if found.by_hash.insert(hash, path).is_some() {
             found.duplicates += 1;
         }
+        progress.advance();
     }
+    progress.finish();
     Ok(found)
 }
 
@@ -288,7 +312,7 @@ impl Spike<'_> {
         })
     }
 
-    fn sources(&self, found: &Manuals) -> Result<Vec<Source>, String> {
+    fn sources(&self, found: &Manuals, interrupt: &Interrupt) -> Result<Vec<Source>, Stop> {
         let all = self.invented.pages.len() as u32;
         let mut sources = vec![Source {
             name: INVENTED.to_owned(),
@@ -297,14 +321,18 @@ impl Spike<'_> {
             pages_total: all,
             sample: (0..all).collect(),
         }];
+        let manuals = found.by_hash.len() as u64;
+        let progress = Progress::stderr(self.config.bars, Some(manuals), 0);
         for (number, (hash, path)) in found.by_hash.iter().enumerate() {
             let name = format!("M{:02}", number + 1);
+            go_on(interrupt, &format!("opening {name}"))?;
+            progress.begin(&format!("opening {name}"));
             let bytes = fs::read(path)
-                .map_err(|error| format!("opening {name} (file: {})", error.kind()))?;
+                .map_err(|error| early(format!("opening {name} (file: {})", error.kind())))?;
             let document = self
                 .pdfium
                 .load_pdf_from_byte_slice(&bytes, None)
-                .map_err(|_| format!("opening {name} (pdfium.open)"))?;
+                .map_err(|_| early(format!("opening {name} (pdfium.open)")))?;
             let pages_total = document.pages().len().max(0) as u32;
             sources.push(Source {
                 name,
@@ -313,7 +341,9 @@ impl Spike<'_> {
                 pages_total,
                 sample: sample_pages(pages_total, self.config.pages),
             });
+            progress.advance();
         }
+        progress.finish();
         Ok(sources)
     }
 
@@ -398,7 +428,7 @@ impl Spike<'_> {
         progress: &Progress,
         interrupt: &Interrupt,
     ) -> Result<(), Stop> {
-        let folder = run.folder().join("units");
+        let folder = run.folder().to_owned();
         let mut finished_here = 0;
         for source in sources {
             let pending: Vec<u32> = source
@@ -453,7 +483,7 @@ impl Spike<'_> {
                 };
                 let bytes = serde_json::to_vec_pretty(&unit)
                     .map_err(|_| failed(format!("{step} (encoding)")))?;
-                write_atomic(&folder.join(format!("{id}.json")), &bytes).map_err(saving)?;
+                write_atomic(&unit_file(&folder, &id), &bytes).map_err(saving)?;
                 run.finish(&id, timings).map_err(saving)?;
                 progress.advance();
                 finished_here += 1;
@@ -470,18 +500,23 @@ fn unit_id(name: &str, page: u32) -> String {
     format!("{name}-p{:03}", page + 1)
 }
 
+fn unit_file(folder: &Path, id: &str) -> PathBuf {
+    folder.join("units").join(format!("{id}.json"))
+}
+
+fn read_unit(folder: &Path, id: &str) -> Result<Unit, String> {
+    let bytes =
+        fs::read(unit_file(folder, id)).map_err(|e| format!("gathering {id} ({})", e.kind()))?;
+    serde_json::from_slice(&bytes).map_err(|_| format!("gathering {id} (unreadable)"))
+}
+
 /// Gathers the units into `results.json`, which holds counts and confidence only.
 fn results(folder: &Path, sources: &[Source], found: &Manuals) -> Result<String, String> {
     let mut documents = BTreeMap::new();
     for source in sources {
         let mut pages = Vec::new();
         for page in &source.sample {
-            let id = unit_id(&source.name, *page);
-            let bytes = fs::read(folder.join("units").join(format!("{id}.json")))
-                .map_err(|e| format!("gathering {id} ({})", e.kind()))?;
-            let unit: Unit = serde_json::from_slice(&bytes)
-                .map_err(|_| format!("gathering {id} (unreadable)"))?;
-            pages.push(unit);
+            pages.push(read_unit(folder, &unit_id(&source.name, *page))?);
         }
         documents.insert(
             source.name.as_str(),
@@ -562,9 +597,6 @@ fn timing_summary(run: &Run) -> String {
 pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop> {
     let started = Instant::now();
     let failed = Stop::Failed;
-    // Before the run is opened there is no saved state to record the step in.
-    let early =
-        |step: String| Stop::Failed(format!("{step}; run the same command again to resume"));
     let pdfium = bind(&config.pdfium).map_err(|code| early(format!("loading PDFium ({code})")))?;
     let invented = invented::generate(&pdfium)
         .map_err(|code| early(format!("making the invented PDF ({code})")))?;
@@ -574,8 +606,8 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
         tesseract: Tesseract::new(config.tesseract.clone(), config.ocr_timeout),
         invented,
     };
-    let found = manuals(&config.input).map_err(early)?;
-    let sources = spike.sources(&found).map_err(early)?;
+    let found = manuals(&config.input, config.bars, interrupt)?;
+    let sources = spike.sources(&found, interrupt)?;
     let identity = spike.identity(&sources).await.map_err(early)?;
     let versions = identity
         .versions
@@ -595,6 +627,13 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
         write_atomic(&folder.join("invented.pdf"), &spike.invented.pdf)
     };
     prepare().map_err(|e| failed(run.stop(&format!("preparing the run folder ({})", e.kind()))))?;
+    // A finished unit whose file is gone or spoiled is done again.
+    for id in &distinct {
+        if run.is_done(id) && read_unit(&folder, id).is_err() {
+            run.redo(id)
+                .map_err(|e| failed(run.stop(&format!("saving the state ({})", e.kind()))))?;
+        }
+    }
     run.set_total(distinct.len() as u64)
         .map_err(|e| failed(run.stop(&format!("saving the state ({})", e.kind()))))?;
     let progress = Progress::stderr(config.bars, Some(distinct.len() as u64), run.done_count());
@@ -612,4 +651,35 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
         timing_summary(&run),
         started.elapsed().as_secs_f64()
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn an_interruption_stops_the_hashing_of_the_manuals() {
+        let folder = std::env::temp_dir().join(format!("spike-hash-{}", std::process::id()));
+        fs::create_dir_all(&folder).expect("creates");
+        fs::write(folder.join("invented.pdf"), "not read").expect("writes");
+        let interrupt = Interrupt::listen();
+        interrupt.trigger();
+        let found = manuals(&folder, Bars::Off, &interrupt);
+        fs::remove_dir_all(&folder).expect("removes");
+        assert!(matches!(found, Err(Stop::Interrupted(_))));
+    }
+
+    /// The recorded version of `pdfium-render` is typed by hand: it must be the locked one.
+    #[test]
+    fn the_recorded_pdfium_render_is_the_one_in_use() {
+        let after = |text: &str, mark: &str, end: char| {
+            let start = text.find(mark).expect("the mark") + mark.len();
+            text[start..].split(end).next().expect("a value").to_owned()
+        };
+        let lock = include_str!("../../Cargo.lock").replace('\r', "");
+        let version = after(&lock, "name = \"pdfium-render\"\nversion = \"", '"');
+        let manifest = include_str!("../../Cargo.toml");
+        let bindings = after(manifest, "\"pdfium_", '"');
+        assert_eq!(PDFIUM_RENDER, format!("{version}, bindings {bindings}"));
+    }
 }

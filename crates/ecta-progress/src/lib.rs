@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
-use indicatif::{ProgressBar, ProgressDrawTarget, ProgressStyle, TermLike};
+use indicatif::{ProgressBar, ProgressDrawTarget, ProgressState, ProgressStyle, TermLike};
 use serde::{Deserialize, Serialize};
 use tokio::sync::watch;
 
@@ -127,6 +127,7 @@ pub enum OpenError {
     /// Another process is running on the same folder.
     Busy,
     BadState,
+    Read(io::Error),
     Io(io::Error),
 }
 
@@ -143,7 +144,12 @@ impl fmt::Display for OpenError {
             Self::BadState => f.write_str(
                 "the saved state cannot be read; use --restart to start over in a new folder",
             ),
-            // The error of the system may name a path.
+            // The errors of the system may name a path.
+            Self::Read(error) => write!(
+                f,
+                "the saved state cannot be read ({}); use --restart to start over in a new folder",
+                error.kind()
+            ),
             Self::Io(error) => write!(f, "the saved state cannot be written ({})", error.kind()),
         }
     }
@@ -180,7 +186,7 @@ fn read_state(folder: &Path) -> Result<Option<State>, OpenError> {
             .map(Some)
             .map_err(|_| OpenError::BadState),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
-        Err(error) => Err(error.into()),
+        Err(error) => Err(OpenError::Read(error)),
     }
 }
 
@@ -201,23 +207,29 @@ pub struct Run {
 
 impl Run {
     /// Continues the newest run under `root`, or begins the first one. With `restart` it begins
-    /// a new one and leaves the earlier ones as they are.
+    /// a new one and leaves the earlier ones as they are, unless the newest is unfinished and was
+    /// made with this same identity: then it is continued, so that a command with `--restart`
+    /// resumes like any other when it is run again.
     pub fn open(root: &Path, identity: Identity, restart: bool) -> Result<Self, OpenError> {
         fs::create_dir_all(root)?;
         let lock = lock_file(root)?;
         if lock.try_lock().is_err() {
             return Err(OpenError::Busy);
         }
-        let newest = run_folders(root)?.pop();
-        let (folder, saved) = match newest {
+        let new_folder = |number: u32| root.join(format!("{RUN_PREFIX}{number:03}"));
+        let (folder, saved) = match run_folders(root)?.pop() {
+            None => (new_folder(1), None),
             Some((_, folder)) if !restart => {
                 let saved = read_state(&folder)?;
                 (folder, saved)
             }
-            newest => {
-                let number = newest.map_or(0, |(number, _)| number) + 1;
-                (root.join(format!("{RUN_PREFIX}{number:03}")), None)
-            }
+            Some((number, folder)) => match read_state(&folder) {
+                Ok(None) => (folder, None),
+                Ok(Some(state)) if !state.finished && state.identity == identity => {
+                    (folder, Some(state))
+                }
+                _ => (new_folder(number + 1), None),
+            },
         };
         fs::create_dir_all(&folder)?;
         let mut state = match saved {
@@ -280,6 +292,15 @@ impl Run {
     pub fn finish(&mut self, unit: &str, timings: BTreeMap<String, u64>) -> io::Result<()> {
         self.state.done.insert(unit.to_owned(), timings);
         self.state.running = None;
+        self.save()
+    }
+
+    /// Marks a finished unit as still to be done, because its output is no longer usable.
+    pub fn redo(&mut self, unit: &str) -> io::Result<()> {
+        if self.state.done.remove(unit).is_none() {
+            return Ok(());
+        }
+        self.state.finished = false;
         self.save()
     }
 
@@ -532,17 +553,25 @@ impl Progress {
 
     fn bar(total: Option<u64>, already_done: u64, target: ProgressDrawTarget) -> Self {
         let bar = ProgressBar::with_draw_target(total, target);
+        let count = Arc::new(Mutex::new(Count::new(total, already_done)));
         let template = if total.is_some() {
-            "{bar:30} {msg}"
+            "{bar:30} {line}"
         } else {
-            "{spinner} {msg}"
+            "{spinner} {line}"
         };
         if let Ok(style) = ProgressStyle::with_template(template) {
-            bar.set_style(style);
+            // Written at each draw, so that the times move while one item takes long.
+            let shown = count.clone();
+            let line = move |_: &ProgressState, out: &mut dyn fmt::Write| {
+                let line = locked(&shown).line();
+                // A draw that cannot be written does not stop the work.
+                let _ = out.write_str(line.trim_start_matches("progress: "));
+            };
+            bar.set_style(style.with_key("line", line));
         }
         bar.set_position(already_done);
         let progress = Self {
-            count: Arc::new(Mutex::new(Count::new(total, already_done))),
+            count,
             shown: Shown::Bar(bar),
         };
         progress.redraw();
@@ -554,10 +583,10 @@ impl Progress {
 
     fn redraw(&self) {
         if let Shown::Bar(bar) = &self.shown {
-            let count = locked(&self.count);
-            bar.set_position(count.done);
-            // The elapsed time is that of the last change of item.
-            bar.set_message(count.line().replacen("progress: ", "", 1));
+            // The lock is given back before the bar draws, which takes it again.
+            let done = locked(&self.count).done;
+            bar.set_position(done);
+            bar.tick();
         }
     }
 

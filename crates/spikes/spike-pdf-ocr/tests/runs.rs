@@ -89,6 +89,9 @@ fn a_stopped_run_resumes_to_the_results_of_an_uninterrupted_one() {
     let fixture = Fixture::new();
     let whole = succeed(&mut fixture.spike("whole", &[]));
     let expected = fixture.results("whole", "run-001");
+    // Hashing and opening the manuals shows progress of its own.
+    assert!(whole.contains("now hashing a manual"), "{whole}");
+    assert!(whole.contains("now opening M02"), "{whole}");
 
     // Stopped by an interruption after some pages.
     let stopped = refused(&mut fixture.spike("stopped", &["--stop-after", "9"]));
@@ -103,8 +106,12 @@ fn a_stopped_run_resumes_to_the_results_of_an_uninterrupted_one() {
             .arg(fixture.folder.path().join("stopped")),
     );
     assert!(status.contains("done: 9 of 23"), "{status}");
+    // A finished unit whose file is lost or spoiled is done again.
+    let units = fixture.folder.path().join("stopped/run-001/units");
+    fs::remove_file(units.join("invented-p001.json")).expect("removes");
+    fs::write(units.join("invented-p002.json"), "{").expect("spoils");
     let resumed = succeed(&mut fixture.spike("stopped", &[]));
-    assert!(resumed.contains("9/23 done"), "{resumed}");
+    assert!(resumed.contains("7/23 done"), "{resumed}");
     assert_eq!(fixture.results("stopped", "run-001"), expected);
 
     // Killed outright, at whatever it was doing.
@@ -211,6 +218,89 @@ fn a_changed_setting_or_input_is_refused_until_restart() {
     let data = fixture.folder.path().join("data");
     assert!(data.join("run-001/state.json").is_file());
     assert!(data.join("run-002/state.json").is_file());
+
+    // The same command again continues the run it began.
+    let again = refused(&mut fixture.spike("data", &["--restart", "--stop-after", "1"]));
+    assert!(again.contains("1/20 done"), "{again}");
+    assert!(!data.join("run-003").exists(), "{again}");
+    assert_eq!(done(&data.join("run-002")).len(), 2);
+}
+
+/// The finished units of a run, as its state file has them.
+fn done(run: &Path) -> Vec<String> {
+    let state: Value =
+        serde_json::from_slice(&fs::read(run.join("state.json")).expect("the state"))
+            .expect("JSON");
+    let done = state["done"].as_object().expect("the finished units");
+    done.keys().cloned().collect()
+}
+
+#[test]
+fn a_unit_whose_file_cannot_be_written_is_not_marked_done() {
+    let fixture = Fixture::new();
+    refused(&mut fixture.spike("data", &["--stop-after", "1"]));
+    let run = fixture.folder.path().join("data/run-001");
+    // A folder where the temporary file of the second unit goes.
+    fs::create_dir(run.join("units/invented-p002.json.tmp")).expect("creates");
+    let message = refused(&mut fixture.spike("data", &[]));
+    assert!(message.contains("invented page 2 (saving"), "{message}");
+    assert_eq!(done(&run), ["invented-p001"]);
+}
+
+#[test]
+fn a_changed_pdfium_library_is_refused() {
+    let fixture = Fixture::new();
+    refused(&mut fixture.spike("data", &["--stop-after", "1"]));
+    // The same tag, another file: bytes after the program do not stop it loading.
+    let folder = tempdir().expect("a folder");
+    let library = crlf_pdfium(folder.path());
+    let mut bytes = fs::read(&library).expect("reads");
+    bytes.push(0);
+    fs::write(&library, bytes).expect("writes");
+    let message = refused(fixture.spike("data", &[]).arg("--pdfium").arg(&library));
+    assert!(message.contains("version pdfium.dll"), "{message}");
+}
+
+/// One page of 30 characters that the font maps to the private use area, so they mean nothing.
+fn unmapped_pdf() -> Vec<u8> {
+    let cmap = "/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n\
+                /CMapName /Invented def /CMapType 2 def\n\
+                1 begincodespacerange <00> <FF> endcodespacerange\n\
+                1 beginbfchar <61> <E000> endbfchar\n\
+                endcmap CMapName currentdict /CMap defineresource pop end end";
+    let text = format!("BT /F1 11 Tf 40 500 Td ({}) Tj ET", "a".repeat(30));
+    let stream = |data: &str| format!("<< /Length {} >>\nstream\n{data}\nendstream", data.len());
+    let objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>".to_owned(),
+        "<< /Type /Pages /Count 1 /Kids [3 0 R] >>".to_owned(),
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Contents 4 0 R \
+         /Resources << /Font << /F1 5 0 R >> >> >>"
+            .to_owned(),
+        stream(&text),
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 6 0 R >>".to_owned(),
+        stream(cmap),
+    ];
+    let mut pdf = "%PDF-1.4\n".to_owned();
+    for (index, object) in objects.iter().enumerate() {
+        pdf += &format!("{} 0 obj\n{object}\nendobj\n", index + 1);
+    }
+    pdf += "trailer\n<< /Root 1 0 R >>\n%%EOF\n";
+    pdf.into_bytes()
+}
+
+#[test]
+fn a_page_of_characters_without_meaning_is_read_with_ocr() {
+    let fixture = Fixture::new();
+    for entry in fs::read_dir(fixture.input()).expect("lists") {
+        fs::remove_file(entry.expect("an entry").path()).expect("removes");
+    }
+    fs::write(fixture.input().join("unmapped.pdf"), unmapped_pdf()).expect("writes");
+    succeed(&mut fixture.spike("data", &[]));
+    let results: Value = serde_json::from_slice(&fixture.results("data", "run-001")).expect("JSON");
+    let page = &results["documents"]["M01"]["pages"][0];
+    assert_eq!(page["text"]["chars"], 30, "{page}");
+    assert_eq!(page["text"]["unmapped"], 30, "{page}");
+    assert_eq!(page["needs_ocr"], true, "{page}");
 }
 
 #[test]

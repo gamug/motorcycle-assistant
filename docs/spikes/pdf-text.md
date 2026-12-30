@@ -95,19 +95,19 @@ The invented pages use a standard font with a known encoding. A manual with its 
 
 ### A page without text
 
-A page has no usable text when it has fewer than 25 meaningful characters (all characters but white space and unmapped ones). In the sample the separation is wide: 63 pages had 0, 2 pages had 1 to 24, and none had 25 to 99. Any limit in that gap gives the same answer on this sample. 65 pages (32 %) need OCR.
+A page has no usable text when it has fewer than 25 meaningful characters (all characters but white space and unmapped ones). In the sample the separation is wide: 62 pages had 0, 3 pages had 1 to 24, and none had 25 to 99. Any limit in that gap gives the same answer on this sample. 65 pages (32 %) need OCR.
 
-The share of the page under images does not work as the test: on M01, and on 2 of the 20 pages of M11, the scanned pages do not report images that cover the page.
+The share of the page under images does not work as the test. If "scanned" meant images over at least 90 % of the page, it would miss all 20 sampled pages of M01 (their median is 68 %) and 2 of the 20 of M11 (the lowest has 87 %).
 
 ### Speed
 
-Text extraction took 0.3 to 0.7 s for the 203 manual pages and the 17 invented ones, in three runs: 1.5 to 3 ms a page, 47 ms at most. This does not include opening and hashing the documents. Extraction is not what limits ingestion; OCR is ([ocr.md](ocr.md)).
+Text extraction took 0.3 to 0.7 s for the 203 manual pages and the 17 invented ones, in four runs: 1.5 to 3 ms a page, 47 ms at most. This does not include opening and hashing the documents. Extraction is not what limits ingestion; OCR is ([ocr.md](ocr.md)).
 
 ## Result
 
 PDFium through `pdfium-render` 0.9.8 is fit for the text layer: exact characters and accents, fast, and a reliable test for pages without text. It does not give reading order.
 
-The result file of the run, which was stopped by a crash of Windows after 8 of 220 pages and resumed with the same command, is byte-identical to that of a second, uninterrupted run from another working folder (SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`). The uninterrupted run took 8.2 minutes. A later one, with the final code, took 4.0 minutes and gave the same file.
+With the final code, a run started from a folder outside the repository, stopped by `--stop-after` after 100 of 220 pages and resumed with the same command, gave the result file with SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`. Earlier versions of the program gave the same file: in a run that a crash of Windows stopped after 8 pages and that was then resumed, and in two uninterrupted runs from other working folders, which took 8.2 and 4.0 minutes.
 
 The program reads no line-ending setting: the manuals and PDFium are binary, and it writes its files with LF. So the runs on the sample varied only the working folder. The tests also end the one text file it reads, PDFium's tag file, with CR and LF, and get the same results.
 
@@ -118,4 +118,5 @@ The program reads no line-ending setting: the manuals and PDFium are binary, and
 3. Look at what M07's extra characters are, and filter them.
 4. Decide whether text under a full-page image (M10) is kept or read again.
 5. Report unmapped characters per page (M09 and M08 have some).
-6. Adopting `pdfium-render` in the product needs its own ADR (`adr-013` lists it for trial only).
+6. Record a page that always fails, with its reason, and go on with the others. The spike stops at such a page, and every run after it stops there too. No page of the sample failed.
+7. Adopting `pdfium-render` in the product needs its own ADR (`adr-013` lists it for trial only).

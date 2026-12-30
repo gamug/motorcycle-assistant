@@ -282,34 +282,40 @@ impl Spike<'_> {
         };
         let library = &config.pdfium;
         let tag = fs::read_to_string(library.with_file_name(".tag")).unwrap_or_default();
-        let version = version(&self.tesseract, interrupt).await?;
         let hash = |path: &Path, what: &str| file_hash(path, what).map_err(early);
         let data = self.tesseract.exe().with_file_name("tessdata");
         let dpis: Vec<String> = config.invented_dpis.iter().map(u32::to_string).collect();
+        let files = pairs(vec![
+            ("pdfium.dll", hash(library, "pdfium.dll")?),
+            (
+                "tesseract.exe",
+                hash(self.tesseract.exe(), "tesseract.exe")?,
+            ),
+            (
+                "spa.traineddata",
+                hash(&data.join("spa.traineddata"), "spa.traineddata")?,
+            ),
+            (
+                "eng.traineddata",
+                hash(&data.join("eng.traineddata"), "eng.traineddata")?,
+            ),
+        ]);
+        // Asked after the files are hashed: its checks of the interrupt then cover that time too,
+        // and no later step before the run is opened looks at the interrupt.
+        let version = version(&self.tesseract, interrupt).await?;
+        let mut versions = pairs(vec![
+            ("pipeline", PIPELINE.to_owned()),
+            ("pdfium-render", PDFIUM_RENDER.to_owned()),
+            ("pdfium", tag.trim().to_owned()),
+            ("tesseract", version),
+        ]);
+        versions.extend(files);
         Ok(Identity {
             inputs: sources
                 .iter()
                 .map(|source| (source.name.clone(), source.hash.clone()))
                 .collect(),
-            versions: pairs(vec![
-                ("pipeline", PIPELINE.to_owned()),
-                ("pdfium-render", PDFIUM_RENDER.to_owned()),
-                ("pdfium", tag.trim().to_owned()),
-                ("pdfium.dll", hash(library, "pdfium.dll")?),
-                ("tesseract", version),
-                (
-                    "tesseract.exe",
-                    hash(self.tesseract.exe(), "tesseract.exe")?,
-                ),
-                (
-                    "spa.traineddata",
-                    hash(&data.join("spa.traineddata"), "spa.traineddata")?,
-                ),
-                (
-                    "eng.traineddata",
-                    hash(&data.join("eng.traineddata"), "eng.traineddata")?,
-                ),
-            ]),
+            versions,
             settings: pairs(vec![
                 ("pages", config.pages.to_string()),
                 ("dpi", config.dpi.to_string()),
@@ -622,8 +628,6 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
     let found = manuals(&config.input, config.bars, interrupt)?;
     let sources = spike.sources(&found, interrupt)?;
     let identity = spike.identity(&sources, interrupt).await?;
-    // The last moment before there is a run: on a finished one, no later step looks.
-    go_on(interrupt, "checking the inputs and tools")?;
     let versions = identity
         .versions
         .iter()
@@ -699,31 +703,9 @@ mod tests {
 
     #[tokio::test]
     async fn an_interruption_stops_the_opening_of_the_manuals() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
-        let pdfium = bind(&root.join("vendor/pdfium/pdfium.dll")).expect("binds");
         let nowhere = PathBuf::from("no-such-file");
-        let config = Config {
-            input: nowhere.clone(),
-            data: nowhere.clone(),
-            pdfium: nowhere.clone(),
-            tesseract: nowhere.clone(),
-            pages: 1,
-            dpi: 150,
-            invented_dpis: vec![150],
-            ocr_timeout: Duration::from_secs(1),
-            restart: false,
-            bars: Bars::Off,
-            stop_after: None,
-        };
-        let spike = Spike {
-            config: &config,
-            pdfium: &pdfium,
-            tesseract: Tesseract::new(nowhere.clone(), config.ocr_timeout),
-            invented: Invented {
-                pdf: Vec::new(),
-                pages: Vec::new(),
-            },
-        };
+        let config = config(nowhere.clone(), nowhere.clone());
+        let spike = spike(&config, bound());
         let found = Manuals {
             by_hash: BTreeMap::from([("hash".to_owned(), nowhere)]),
             skipped: 0,
@@ -736,7 +718,10 @@ mod tests {
 
     #[tokio::test]
     async fn an_interruption_is_seen_while_tesseract_gives_its_version() {
-        let exe = PathBuf::from(r"C:\Program Files\Tesseract-OCR\tesseract.exe");
+        let exe = std::env::var_os("TESSERACT_PATH").map_or_else(
+            || PathBuf::from(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+            PathBuf::from,
+        );
         let tesseract = Tesseract::new(exe, Duration::from_secs(60));
         // Before the call.
         let version = version(&tesseract, &triggered()).await;
@@ -747,6 +732,89 @@ mod tests {
         tokio::spawn(async move { later.trigger() });
         let version = super::version(&tesseract, &interrupt).await;
         assert!(stopped_while(version, "asking Tesseract"));
+    }
+
+    /// A folder with a script that stands in for `tesseract.exe`.
+    fn stand_in(name: &str, script: &str) -> (PathBuf, PathBuf) {
+        let folder = std::env::temp_dir().join(format!("spike {name} {}", std::process::id()));
+        fs::create_dir_all(&folder).expect("creates");
+        let exe = folder.join("tesseract.cmd");
+        fs::write(&exe, script).expect("writes");
+        (folder, exe)
+    }
+
+    #[tokio::test]
+    async fn an_interruption_is_seen_while_tesseract_does_not_answer() {
+        let (folder, exe) = stand_in("hangs", "@ping -n 15 127.0.0.1 >nul\r\n");
+        let tesseract = Tesseract::new(exe, Duration::from_secs(60));
+        let interrupt = Interrupt::listen();
+        let later = interrupt.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(Duration::from_millis(500)).await;
+            later.trigger();
+        });
+        let started = Instant::now();
+        let version = version(&tesseract, &interrupt).await;
+        let waited = started.elapsed();
+        fs::remove_dir_all(&folder).expect("removes");
+        assert!(stopped_while(version, "asking Tesseract"));
+        assert!(waited < Duration::from_secs(8), "waited {waited:?}");
+    }
+
+    /// The checks around `tesseract --version` cover the hashing of the files only if the files
+    /// are hashed first: no later step before the run is opened looks at the interrupt.
+    #[tokio::test]
+    async fn tesseract_is_asked_for_its_version_after_the_files_are_hashed() {
+        let (folder, exe) = stand_in("order", "@echo x>\"%~dp0asked\"\r\n");
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        let library = root.join("vendor/pdfium/pdfium.dll");
+        // No program hashes a language file that is not there.
+        let config = config(library, exe.clone());
+        let pdfium = bound();
+        let spike = spike(&config, pdfium);
+        let identity = spike.identity(&[], &Interrupt::listen()).await;
+        let asked = folder.join("asked").exists();
+        fs::remove_dir_all(&folder).expect("removes");
+        assert!(matches!(identity, Err(Stop::Failed(step)) if step.contains("spa.traineddata")));
+        assert!(!asked, "asked before the files were hashed");
+    }
+
+    /// PDFium can be bound once in a process.
+    fn bound() -> &'static Pdfium {
+        static BOUND: std::sync::OnceLock<Pdfium> = std::sync::OnceLock::new();
+        BOUND.get_or_init(|| {
+            let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+            bind(&root.join("vendor/pdfium/pdfium.dll")).expect("binds")
+        })
+    }
+
+    fn config(pdfium: PathBuf, tesseract: PathBuf) -> Config {
+        let nowhere = PathBuf::from("no-such-file");
+        Config {
+            input: nowhere.clone(),
+            data: nowhere,
+            pdfium,
+            tesseract,
+            pages: 1,
+            dpi: 150,
+            invented_dpis: vec![150],
+            ocr_timeout: Duration::from_secs(60),
+            restart: false,
+            bars: Bars::Off,
+            stop_after: None,
+        }
+    }
+
+    fn spike<'a>(config: &'a Config, pdfium: &'a Pdfium) -> Spike<'a> {
+        Spike {
+            config,
+            pdfium,
+            tesseract: Tesseract::new(config.tesseract.clone(), config.ocr_timeout),
+            invented: Invented {
+                pdf: Vec::new(),
+                pages: Vec::new(),
+            },
+        }
     }
 
     /// The recorded version of `pdfium-render` is typed by hand: it must be the locked one.

@@ -268,7 +268,7 @@ Also delivers: the ingestion tool only reads the saved provider key and never sa
 
 Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the planning pull request:
 - PDFium returns text in the order the PDF writes it, so tables and columns can come out scrambled. Ordering by position needs its own design and test before passages are made from such pages.
-- Even on fair invented scans, OCR lost or misread 3 to 6 of 36 table numbers at 150 to 300 dpi, with a confidence above 90. Confidence flags unreadable pages, never correct values.
+- Even on fair invented scans, OCR with `spa+eng` lost or misread 3 to 6 of 36 table numbers at 150 to 300 dpi, with a confidence above 90. Confidence flags unreadable pages, never correct values.
 - `spa+eng` loses Spanish accents that `spa` keeps. How a manual's language is known is open.
 - A page that always fails is recorded with its reason and ingestion goes on. A page where OCR finds no words is reported, not treated as empty.
 - One sampled manual has about 52,000 characters on a typical page, almost none of them letters or digits, and another has text under full-page images. Both are examined before they are ingested.

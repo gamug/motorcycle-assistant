@@ -181,4 +181,14 @@ utf16 little >big.txt
 git add .
 expect "names a file with the key and a file in UTF-16 together" 1 staged.txt big.txt
 
+# A search that fails must not pass for one that found nothing. git grep alone reads this
+# setting, and stops on a value that is no number.
+repo
+printf 'LLM_API_KEY=%s\n' "$key" >.env
+echo clean >clean.txt
+git add clean.txt
+expect "passes when the search finds nothing" 0
+git config grep.threads not-a-number
+expect "fails when the search fails" 2
+
 [ "$failures" = 0 ] || { echo "$failures test(s) failed" >&2; exit 1; }

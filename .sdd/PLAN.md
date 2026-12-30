@@ -235,13 +235,72 @@ Rollout and rollback
 **Parent:** FR-002  
 **Also covers:** none  
 **Depends on:** WI-008  
-**Acceptance criteria:** AC-FR002-01  
+**Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03  
 **Interface work:** none  
 **Status:** pending
 
 Build the versioned catalog from a draft generated from `brand.json`, review it, and resolve names and aliases to entries or candidates.
 
 **Exit criteria:** Resolution is at least 95% correct on a labelled set of 100 questions.
+
+**Design record**
+
+Owner's answers (2026-12-30)
+- Mechanics name a motorcycle "by their technical name"; when it is not clear, "we can ask for clarification".
+- Typing mistakes are tolerated and always confirmed with a choice: "yeah, proceed with it".
+- The list is published: "Yes, publish". Ecta answers at once for a "Full, unique name". A wrong short code: "Show choices".
+- Review of the list: "Check yourself the problematic names verifying that in web".
+- Test questions: "You 30, agent 70". The owner's 30 are published with the others.
+- A code in parentheses left out: "Confirm first". A wrong code with a brand and number: "Show brand choices".
+
+Scope
+- A `catalog` module in `ecta-core`, the catalog file, the script that made it, and the labelled questions. No screen, table, crate or library is added (`adr-017`).
+
+Catalog file
+- `catalog/catalog.json` has `schema` (1), `version` (starts at 1) and `entries` sorted by `id`. Each entry has `id`, `brand`, `model`, `aliases` and `sources`. It is UTF-8 with LF line endings.
+- `id` is readable, such as `bajaj-pulsar-ns200`, and stays a plain string, as in `Scope` and `Manual`.
+- `sources` holds the brand and model names of the old list. WI-010 links manuals to entries through them, so no manual file name is committed.
+- Loading refuses an unknown field or schema, an empty text, a repeated `id` or source within an entry, and two entries whose names or aliases are equal after rule 1 and rule 3. Errors name the entry and follow the `thiserror` pattern.
+- Two motorcycles in one old name become two entries with the same source.
+- The 16 general-course entries are not motorcycles. They stay out of the catalog and are counted in the report; WI-010 marks their manuals as `general`.
+
+Contract
+- `Catalog::from_json(text)`, `entry(id)`, `entries()` and `resolve(message)`. The module reads no files.
+- `resolve` returns one of:
+  - `Match(id)`: answer at once.
+  - `Choose { candidates, reason }`: ordered IDs; the reason is `Ambiguous`, `Incomplete` or `Corrected`. One candidate is allowed.
+  - `Unknown`: a motorcycle was named and is not covered.
+  - `NotNamed`: no motorcycle was recognized.
+
+Rules of `resolve`
+1. Normalize: lowercase; replace accented letters, ñ and ç from a fixed table; drop combining marks.
+2. Mask with a break, in the message only: oil grades such as 10w40, decimals, a year after "año" or "modelo", punctuation and new lines.
+3. Split into runs of letters and runs of digits, called groups. Delete "cc". A number followed by a unit becomes a break. Units: km kms mm cm nm kg kgf lb lbs psi bar rpm ohm ohms ml hz mil volt volts voltios amp amperios litros grados, and "v" after 5, 6, 9, 12, 14 or 24.
+4. A typed name is contained in a catalog name when its groups appear there in order; other groups may stand between them. One group may equal several consecutive groups on the other side (`vstrom`, `v strom`). Numbers are compared whole.
+5. Full names are the model and each alias, without brand words. Text in parentheses is part of the name.
+6. A brand is recognized over one or two groups (`can am`), applies to the whole message, and filters the candidates.
+7. STOP words never start a name: a y o u e de del en el la lo al es se le me un que con por sin no si su mi us on or be to of in is it para una los las. GENERIC words do not identify a family alone: access activ advance africa baja best black brute caliber cargo city classic click dash dawn deluxe digital downtown dream dynamic elite enduro evolution explorer falcon flex force glamour king komfort lead like mach magna monster motorcycle movie naked neon new next quad rocket runner scooter special sport star storm super switch tank thriller tiger titan track twin twins volta wave wind. A family word is any other catalog letter group of 4 or more letters. A code is a catalog letter group of 1 to 3.
+8. Correction applies to a typed letter group that is not a STOP word, a catalog word, joined catalog words or a brand. Its target is a catalog word or brand of 5 or more letters. Both are folded (ll to y, z to s, v to b), then may differ by one insertion, deletion, substitution or swap of neighbours. At most 8 combinations are tried, in alphabetical order. Codes and numbers are never corrected. NOT_TYPOS lists workshop words that are never corrected: sonda sondas onda ondas ronda baja bajas bajan bajar bajo platino platinos.
+9. Scan from left to right. Take the longest span of up to 9 groups contained in a name, then extend it over following numbers, letter groups of 1 or 2 letters that are not STOP words, and codes of 3. It is a mention when it has a family word; or equals a full name, is not one GENERIC word, and has letters and digits or at least 4 characters; or has a number and at least 2 letters; or a brand is named and it has a number of 50 or more, equals a full name, or has letters contained in a name. A brand with no other mention is a mention of every entry of that brand.
+10. Candidates are the entries whose names contain the mention, filtered by brand. If the filter leaves none, keep them unfiltered as corrected. If there are none, take the entries with the same family words and numbers, ignoring codes, as corrected. If there are still none and a brand and a number of 50 or more are named, take that brand's entries with that number, as corrected. If there are still none, the mention is unknown when it has a family word, a brand and a number of 50 or more, or a code of 2 or more letters and a number of 10 or more.
+11. A mention is exact when nothing was corrected, it equals a full name, and it has one candidate. Order candidates by exact full name, fewest groups, brand, then model.
+12. `Match` needs exactly one candidate overall, every mention exact and no unknown mention. Any other candidates give `Choose`. No candidates give `Unknown` when a mention is unknown, otherwise `NotNamed`.
+
+Evidence and limits
+- A prototype on the 672 old names gave no wrong `Match`. With one mistake in a long word, the right entry was offered in 93% to 97% of cases. This was before rules 5, 8, 9, 10 and 12 took their final form, so TASK-031 measures again.
+- 362 of 673 old models have no word of 4 or more letters. For them only the brand can be corrected; a wrong code gives choices or `Unknown`.
+
+Accuracy
+- A labelled question holds the message and the expected result. `Match`, `Unknown` and `NotNamed` are correct when equal. `Choose` is correct when every expected entry is offered.
+- At least 95 of the 100 are correct, and none gives a `Match` to a wrong motorcycle. The report gives the first score, before any change made because of the set, and the final one.
+
+Risks
+- The word lists are tuned to known sentences. Mitigation: the labelled questions are written before the matching code by another agent, which does not read these rules.
+- A wrong web page settles a name wrongly. Mitigation: each decision records its evidence, and one that is not clear goes to the owner.
+- A name that is not in the catalog and has no known brand, such as "vespa 150", gives `NotNamed`. In an open conversation the app could then answer for the previous motorcycle. WI-017 must settle this.
+
+Rollout and rollback
+- Nothing ships to users. A pull request is rolled back by reverting it. IDs become permanent when WI-010 ingests the first manual.
 
 ### WI-010 — Manual ingestion on a pilot subset
 
@@ -265,6 +324,8 @@ Also delivers: a corrected manual is a new file with a new `id`, so ingesting it
 Also delivers: the ingestion log keeps only events from `ecta` crates, because the warnings of the `sqlx` pool include error text (`adr-016`).
 
 Also delivers: the ingestion tool only reads the saved provider key and never saves or removes one (see the WI-008 design record). If no key is saved, it stops and says to save one in the app.
+
+Also delivers: manuals are linked to catalog entries through `sources`, and an ID that is not in the catalog is refused (`adr-017`).
 
 Input from the spikes (`docs/spikes/pdf-text.md`, `docs/spikes/ocr.md`), for the planning pull request:
 - PDFium returns text in the order the PDF writes it, so tables and columns can come out scrambled. Ordering by position needs its own design and test before passages are made from such pages.
@@ -381,6 +442,8 @@ Also delivers: answers are in the chosen language, and the cost per question is 
 
 Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 
+Open for the planning pull request: `NotNamed` also covers motorcycles the catalog does not know, such as "vespa 150". Decide how a follow-up question avoids reusing the previous motorcycle in that case.
+
 Input from the LLM spike (`docs/spikes/llm-streaming.md`), for the planning pull request:
 
 - Start with thinking off; turn it on only if the evaluation shows better answers. The measured times are for very short requests.
@@ -403,6 +466,8 @@ Open question for the owner, to settle in the planning pull request: does the so
 Tauri chat window: streaming, current step, citations, candidate choice, isolated conversations and error messages. The report part of `AC-FR026-01` is met in WI-019. Also checks keyboard-only use, WCAG AA contrast in both modes and 200% zoom.
 
 **Exit criteria:** The covered criteria pass and the screens match their approved pages.
+
+Open for the planning pull request: a corrected or incomplete name can show one motorcycle button, and a brand alone can give more than 100. The approved page sets no maximum; the owner decides.
 
 Also delivers: the interface is in Spanish and English, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
 

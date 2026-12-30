@@ -128,6 +128,31 @@ Priority: Must Have. Traceability: `UC-001`.
     THEN the system resolves it to that catalog entry
   ```
 
+- **AC-FR002-02:**
+
+  ```gherkin
+  SCENARIO: Full and unique name
+    GIVEN a catalog where one motorcycle has the full name typed and no other name contains it
+    WHEN the mechanic names it, with or without capitals, accents, spaces and hyphens
+    THEN the system resolves it to that entry without asking
+  ```
+
+- **AC-FR002-03:**
+
+  ```gherkin
+  SCENARIO: Name that is not certain
+    GIVEN a name that is incomplete, has a typing mistake or has a wrong short code
+    WHEN the system finds motorcycles it could mean
+    THEN it returns them as candidates and never picks one itself
+  ```
+
+  ```gherkin
+  SCENARIO: Engine number not in the catalog
+    GIVEN a known model family and an engine number it does not have
+    WHEN the mechanic names it
+    THEN the system does not correct the number and reports that the motorcycle is not covered
+  ```
+
 ### FR-003 — Ask when the motorcycle is ambiguous
 
 **Interface:** yes

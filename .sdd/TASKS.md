@@ -14,3 +14,55 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 - **Tier:** cheap, medium, or strong (`medium` when Trivial is yes); one-line reason
 - **Trivial:** yes or no; one-line reason
 ```
+
+## WI-009 — Motorcycle catalog and model resolution
+
+- [ ] **Done**
+
+### TASK-028 — Define, load and validate the catalog
+
+- [ ] **Done**
+- **Work Item:** WI-009
+- **Depends on:** TASK-027
+- **Acceptance criteria:** AC-FR002-01
+- **Action:** Add the `catalog` module to `ecta-core` with the types, `from_json`, `entry`, `entries`, and rules 1 and 3 of the design record as shared normalization. Add an invented catalog to `ecta-testkit`. Test every refusal in the design record. Add an LF rule for `catalog/*.json` to `.gitattributes`. Set WI-009 to `in progress`.
+- **Verification:** `cargo test --workspace --locked`; `bash scripts/check.sh --ci`.
+- **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; the format and contract are decided in `adr-017` and the design record
+- **Trivial:** no; adds a public contract and changes several files
+
+### TASK-029 — Build and review the catalog
+
+- [ ] **Done**
+- **Work Item:** WI-009
+- **Depends on:** TASK-028
+- **Acceptance criteria:** AC-FR002-01
+- **Action:** Write `scripts/catalog_draft.py` with the Python standard library only. It refuses a `brand.json` whose SHA-256 is not `a2732c6d89a2d67ae0f5490b9f9e9cb712f1e73301ffb84bf118259ab9d1abe5`, applies `catalog/decisions.json`, and writes `catalog/catalog.json` atomically. It refuses to write while a decision is pending, and never prints or writes the `manual` field. Read every name, and record a decision (rename, merge, split or leave out) for each doubtful one: every merge, every name that may cover several motorcycles, ranges, years, misspellings, "motorcycle", and the two manuals with no model. Check each on the web, sending only brand and model names, and record the reason and the source page. Never cite a page that offers a manual. Check in particular whether "yzf-r6(s)" and "yzf-r6s" are the same motorcycle. Return what the web cannot settle to the owner. Write the run report `docs/catalog.md` with the command, hash, counts, decisions by kind and entries left out. Add the script's tests, on invented data, to `scripts/check.sh --ci`.
+- **Verification:** the script's tests; two runs on the real `brand.json` from different folders and with different `PYTHONHASHSEED` values give identical bytes; a Rust test loads the real catalog; every old entry is a source, a general course or listed as left out; `gitleaks detect --no-banner`; `bash scripts/check.sh --ci`.
+- **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; clear rules, and doubtful names go to the owner
+- **Trivial:** no; creates the project's source of truth from real data
+
+### TASK-030 — Write the 100 labelled questions
+
+- [ ] **Done**
+- **Work Item:** WI-009
+- **Depends on:** TASK-029
+- **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
+- **Action:** Write `catalog/questions.json` with the owner's 30 questions, unchanged, and 70 invented ones: 25 full names, 15 incomplete or shared names, 12 typing mistakes, 8 wrong codes or engine numbers, 5 motorcycles that are not covered and 5 messages without a motorcycle. Label each from the catalog and `.sdd/SPEC.md`, and mark who wrote it. Do not read the rules of `resolve` in the plan. The owner checks all 100. A test confirms that there are 100 and that every expected ID exists. No question holds a customer's name, plate or phone number.
+- **Verification:** `cargo test --workspace --locked`; the owner's confirmation is recorded in the pull request; `bash scripts/check.sh --ci`.
+- **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; the labels decide whether the Work Item passes
+- **Trivial:** no; needs the owner's questions and confirmation
+
+### TASK-031 — Resolve names and measure the accuracy
+
+- [ ] **Done**
+- **Work Item:** WI-009
+- **Depends on:** TASK-030
+- **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
+- **Action:** Implement `resolve` with the rules of the design record, tests first, on the invented catalog. Then test on the real catalog: every full name gives a `Match` to its entry or a `Choose` that offers it; one generated mistake in each long word never gives a `Match`, unless the result is itself a full name; at least 40 new workshop sentences without a motorcycle give `NotNamed`; a message of 10,000 characters returns within 1 second. Run the labelled questions only after these pass, and record the first and final scores in `docs/catalog.md`. A needed change to a rule goes back to the Manager; adding a word to a list is reported in the pull request. Close WI-009 in the same pull request.
+- **Verification:** `cargo test --workspace --locked`, with the accuracy test failing below 95 of 100 or on any wrong `Match`; `python scripts/validate_sdd.py tracking`; `bash scripts/check.sh --ci`.
+- **Done when:** its pull request is merged after the review rounds the constitution requires, the last one with no blockers.
+- **Tier:** medium; the rules are written step by step, and a second failed fix moves it to strong
+- **Trivial:** no; new logic that decides which manual is used

@@ -46,13 +46,15 @@ async fn removing_the_saved_key_returns_to_the_default() {
     );
 }
 
+// That a rejected key does not fall back is guaranteed by the signature of `choose_llm_key`: it
+// takes no answer of the provider, so no rejection can change its choice. This test shows only
+// that asking again gives the saved key.
 #[tokio::test]
-async fn a_rejected_key_does_not_fall_back() {
+async fn a_saved_key_stays_chosen_when_asked_again() {
     let store = MemoryKeyStore::default();
     store.set(KeyName::Llm, &key(SAVED)).await.expect("saved");
     let url = "https://api.deepseek.com";
     let first = chosen(&store, url).await;
-    // The provider refuses it; asking again gives the same key.
     assert_eq!(chosen(&store, url).await, first);
     assert_eq!(first, Some((SAVED.to_owned(), KeySource::Saved)));
 }

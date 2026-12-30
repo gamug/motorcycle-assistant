@@ -1,28 +1,45 @@
 #!/usr/bin/env bash
 # Fails when the LLM key of .env is in a tracked or staged file (adr-014), naming the files.
 # The value never reaches the output or a command's arguments: it stays in this shell and goes to
-# git through a pipe. Does nothing without .env or with no LLM_API_KEY in it.
+# git through a pipe. Does nothing without .env or with no LLM_API_KEY in it. It fails, showing
+# nothing of the file, when .env cannot be read or a value cannot be taken for certain.
 #   bash scripts/check_env_key.sh
 # No trace, even if the caller asked for one: it would print the key.
 set +xv
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-[ -f .env ] || exit 0
+[ -e .env ] || exit 0
+
+refuse() {
+  echo "ERROR: the key check $1" >&2
+  exit 2
+}
+
+# Windows PowerShell writes UTF-16 with `>`: read line by line, its name would not be found.
+# Only the number of NUL bytes leaves the pipe.
+nuls="$(tr -dc '\0' <.env | wc -c)" || refuse "cannot read .env."
+[ "$nuls" -eq 0 ] || refuse "cannot read .env: it holds NUL bytes. Save it as UTF-8, not UTF-16."
+
+# A value is taken only when it is certain what the program would read (dotenvy): in single
+# quotes, as written; in double quotes or without quotes, with nothing that it would change
+# (a backslash, a $, a quote, a space). A comment may follow, after a space.
+rest='([[:space:]]*|[[:space:]]+#.*)$'
+single="^'([^']*)'$rest"
+double='^"([^"\$]*)"'"$rest"
+bare='^([^"'\''\$[:space:]]*)'"$rest"
 
 # Every value given to the name, read with shell builtins only. An empty one is left out: an
-# empty pattern would match every file.
+# empty pattern would match every file. A carriage return counts as a space.
 keys=()
 while IFS= read -r line || [ -n "$line" ]; do
   line="${line#$'\xef\xbb\xbf'}"
-  line="${line%$'\r'}"
   [[ "$line" =~ ^[[:space:]]*(export[[:space:]]+)?LLM_API_KEY[[:space:]]*=[[:space:]]*(.*)$ ]] || continue
   value="${BASH_REMATCH[2]}"
-  if [[ "$value" =~ ^\"([^\"]*)\" ]] || [[ "$value" =~ ^\'([^\']*)\' ]]; then
+  if [[ "$value" =~ $single ]] || [[ "$value" =~ $double ]] || [[ "$value" =~ $bare ]]; then
     value="${BASH_REMATCH[1]}"
   else
-    value="${value%%[[:space:]]#*}"
-    value="${value%"${value##*[![:space:]]}"}"
+    refuse "cannot take the value of LLM_API_KEY in .env for certain: write it on one line, without quotes or in single quotes, with no backslash, \$, quote or space in it."
   fi
   if [ -n "$value" ]; then keys+=("$value"); fi
 done <.env

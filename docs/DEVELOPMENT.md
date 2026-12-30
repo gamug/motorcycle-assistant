@@ -114,6 +114,8 @@ The app writes `ecta.log` in `%LOCALAPPDATA%\dev.ecta.desktop\logs`. At 5 MB it 
 
 `cargo test --workspace` saves and removes invented keys in Windows Credential Manager under names that start with `Ecta-test/`. A test run that is stopped halfway can leave one behind; `cmdkey /list` shows it, and `cmdkey /delete:<its name>` removes it.
 
+The credential libraries (`keyring-core` and its Windows store) make intermediate copies of a key in memory that the adapter cannot clear.
+
 ## Code layout
 
 The root `Cargo.toml` is a workspace; shared dependency versions are in its `[workspace.dependencies]`, and `Cargo.lock` is committed.

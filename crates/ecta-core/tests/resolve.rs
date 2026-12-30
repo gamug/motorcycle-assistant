@@ -426,6 +426,28 @@ fn a_model_that_is_not_covered_is_never_corrected() {
 }
 
 #[test]
+fn a_small_last_number_beside_another_is_left_out_and_confirmed() {
+    let catalog = of(&[
+        ("Bajaj", "Pulsar NS200"),
+        ("Bajaj", "Pulsar 200 UG"),
+        ("Yamaha", "FZ 25"),
+    ]);
+    check(
+        &catalog,
+        "la pulsar ns200 3 meses parada",
+        choose(Corrected, &["Bajaj-Pulsar NS200"]),
+    );
+    check(
+        &catalog,
+        "pulsar 200 ug 2",
+        choose(Corrected, &["Bajaj-Pulsar 200 UG"]),
+    );
+    for message in ["fz 16", "pulsar 205", "pulsar 205 3 meses parada"] {
+        check(&catalog, message, Unknown);
+    }
+}
+
+#[test]
 fn numbers_of_the_workshop_are_not_motorcycles() {
     let catalog = of(&[
         ("Lumo", "RS 40"),

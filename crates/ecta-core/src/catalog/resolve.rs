@@ -127,6 +127,13 @@ fn letters(group: &Group) -> Option<&str> {
     }
 }
 
+fn number(group: &Group) -> Option<&str> {
+    match group {
+        Group::Number(number) => Some(number),
+        _ => None,
+    }
+}
+
 fn text(group: &Group) -> &str {
     match group {
         Group::Letters(text) | Group::Number(text) => text,
@@ -390,6 +397,70 @@ impl Index {
         });
     }
 
+    /// The entries of the names that `wanted` accepts.
+    fn entries_where(&self, wanted: impl Fn(&Name) -> bool) -> BTreeSet<usize> {
+        let names = self.names.iter().filter(|name| wanted(name));
+        names.map(|name| name.entry).collect()
+    }
+
+    /// The named brands' entries with this number, if it is 50 or more.
+    fn with_number(&self, brands: &BTreeSet<String>, number: &str) -> BTreeSet<usize> {
+        if !at_least(number, 50) {
+            return BTreeSet::new();
+        }
+        self.entries_where(|name| {
+            brands.contains(&self.brand_of[name.entry])
+                && name
+                    .groups
+                    .iter()
+                    .any(|group| matches!(group, Group::Number(n) if n == number))
+        })
+    }
+
+    /// Steps a to d of rule 10, each only when the ones before give nothing, and whether the
+    /// candidates come from a step that marks them as corrected.
+    fn candidates(&self, typed: &[Group], brands: &BTreeSet<String>) -> (BTreeSet<usize>, bool) {
+        let in_brand =
+            |name: &Name| brands.is_empty() || brands.contains(&self.brand_of[name.entry]);
+        let containing = self.entries_where(|name| in_brand(name) && name.contains(typed));
+        if !containing.is_empty() {
+            return (containing, false);
+        }
+        let words = self.words_of(typed);
+        let families: Vec<&String> = words.iter().filter(|w| self.is_family(w)).collect();
+        let anywhere = || self.entries_where(|name| name.contains(typed));
+        if !families.is_empty() {
+            let found = anywhere();
+            if !found.is_empty() {
+                return (found, true);
+            }
+            let needed: Vec<Group> = families
+                .iter()
+                .map(|word| Group::Letters((*word).clone()))
+                .chain(
+                    typed
+                        .iter()
+                        .filter(|g| matches!(g, Group::Number(_)))
+                        .cloned(),
+                )
+                .collect();
+            let found = self.entries_where(|name| {
+                let has = |group| name.contains(std::slice::from_ref(group));
+                in_brand(name) && needed.iter().all(has)
+            });
+            return (found, true);
+        }
+        if !typed.iter().any(|group| letters(group).is_some()) {
+            return (BTreeSet::new(), true);
+        }
+        let mut found = anywhere();
+        let numbers: BTreeSet<&str> = typed.iter().filter_map(number).collect();
+        for number in numbers {
+            found.extend(self.with_number(brands, number));
+        }
+        (found, true)
+    }
+
     fn is_family(&self, word: &str) -> bool {
         self.words.contains(word)
             && word.chars().count() >= 4
@@ -607,13 +678,7 @@ impl Resolver<'_> {
         let index = self.index;
         let words = index.words_of(typed);
         let families: Vec<&String> = words.iter().filter(|w| index.is_family(w)).collect();
-        let numbers: BTreeSet<&str> = typed
-            .iter()
-            .filter_map(|group| match group {
-                Group::Number(number) => Some(number.as_str()),
-                _ => None,
-            })
-            .collect();
+        let numbers: BTreeSet<&str> = typed.iter().filter_map(number).collect();
         let only_letters: Vec<Group> = typed
             .iter()
             .filter(|group| letters(group).is_some())
@@ -621,34 +686,14 @@ impl Resolver<'_> {
             .collect();
         let letter_count: usize = only_letters.iter().map(|g| text(g).chars().count()).sum();
         let characters: usize = typed.iter().map(|g| text(g).chars().count()).sum();
-        let of_brand = |name: &&Name| brands.contains(&index.brand_of[name.entry]);
-        let in_brand = |name: &&Name| brands.is_empty() || of_brand(name);
-        let entries = |names: &mut dyn Iterator<Item = &Name>| -> BTreeSet<usize> {
-            names.map(|name| name.entry).collect()
-        };
-        let named = entries(&mut index.names.iter().filter(|name| name.equals(typed)));
-        let has = |name: &Name, number: &str| {
-            name.groups
-                .iter()
-                .any(|group| matches!(group, Group::Number(n) if n == number))
-        };
-        // The named brand's entries with a number of 50 or more.
-        let with_number = |number: &str| {
-            entries(
-                &mut index
-                    .names
-                    .iter()
-                    .filter(of_brand)
-                    .filter(|name| at_least(number, 50) && has(name, number)),
-            )
-        };
+        let named = index.entries_where(|name| name.equals(typed));
 
         let one_generic = matches!(typed, [Group::Letters(word)] if listed(GENERIC, word));
         let full = !named.is_empty()
             && !one_generic
             && ((letter_count > 0 && !numbers.is_empty()) || characters >= 4);
         let with_brand = !brands.is_empty()
-            && (matches!(typed, [Group::Number(number)] if !with_number(number).is_empty())
+            && (matches!(typed, [Group::Number(n)] if !index.with_number(brands, n).is_empty())
                 || (!only_letters.is_empty() && !numbers.is_empty())
                 || (!only_letters.is_empty()
                     && !beside.is_empty()
@@ -663,43 +708,21 @@ impl Resolver<'_> {
             return None;
         }
 
-        let containing = entries(
-            &mut index
-                .names
-                .iter()
-                .filter(in_brand)
-                .filter(|name| name.contains(typed)),
-        );
-        let anywhere = || entries(&mut index.names.iter().filter(|name| name.contains(typed)));
+        let (entries, fallback) = index.candidates(typed, brands);
         let mut found = Found {
-            entries: containing,
+            entries,
             named,
-            ..Found::default()
+            fallback,
+            unknown: false,
         };
-        // Steps b to d, each only when the ones before give nothing.
-        if found.entries.is_empty() {
+        // Step e: a small number after another one is left out, and the choice is confirmed.
+        if found.entries.is_empty()
+            && let Some((last, rest)) = typed.split_last()
+            && number(last).is_some_and(|n| !at_least(n, 50))
+            && rest.iter().any(|group| number(group).is_some())
+        {
+            found.entries = index.candidates(rest, brands).0;
             found.fallback = true;
-            if !families.is_empty() {
-                found.entries = anywhere();
-                if found.entries.is_empty() {
-                    let needed: Vec<Group> = families
-                        .iter()
-                        .map(|word| Group::Letters((*word).clone()))
-                        .chain(numbers.iter().map(|&n| Group::Number(n.to_owned())))
-                        .collect();
-                    found.entries =
-                        entries(&mut index.names.iter().filter(in_brand).filter(|name| {
-                            needed
-                                .iter()
-                                .all(|group| name.contains(std::slice::from_ref(group)))
-                        }));
-                }
-            } else if !only_letters.is_empty() {
-                found.entries = anywhere();
-                for number in &numbers {
-                    found.entries.extend(with_number(number));
-                }
-            }
         }
         if found.entries.is_empty() {
             let code = words.iter().any(|w| (2..=3).contains(&w.chars().count()));

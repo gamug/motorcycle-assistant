@@ -242,6 +242,15 @@ const WORKSHOP: [&str; 48] = [
 ];
 
 #[test]
+fn a_copy_number_after_a_name_is_left_out_and_confirmed() {
+    let result = catalog().resolve("yamaha fzs10x (3c3l) (2)");
+    assert!(
+        matches!(result, Resolution::Choose { .. }) && offers(&result, "yamaha-fzs10x-3c3l"),
+        "{result:?}"
+    );
+}
+
+#[test]
 fn workshop_sentences_without_a_motorcycle_name_none() {
     let catalog = catalog();
     let mut failures = Vec::new();

@@ -86,7 +86,7 @@ A question is correct when the result is the labelled one; a choice is correct w
 | Rules 4, 6, 8 and 9 changed, after reading the failed questions | 93 | 0 |
 | Well-known models that the catalog does not have added | 96 | 0 |
 
-Only the first score is uninfluenced by the questions. Each later one comes after someone read questions or failures, so it is not an independent measure.
+Only the first score is uninfluenced by the questions. Each later one comes after someone read questions or failures, so it is not an independent measure. The score of each step can be run again at its commit, in the order of the table: `93433dc`, `26a115d`, `167acdd` and `e822873`. That the writer of the list of the fourth step had not seen the questions rests on the record of the session.
 
 Four questions still fail:
 

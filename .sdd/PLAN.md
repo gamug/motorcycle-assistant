@@ -288,9 +288,10 @@ Rules of `resolve`
     b. only if the mention has a family word: the entries of any brand whose names contain the mention, as corrected;
     c. only if the mention has a family word: the entries with all its family words and numbers, ignoring codes, filtered by the named brand, as corrected;
     d. only if the mention has letters and no family word: the entries of any brand whose names contain the mention, together with the named brand's entries with the same number when it is 50 or more, as corrected.
-    If no step gives any, the mention is unknown when it has a family word, a brand and a number of 50 or more, or a code of 2 or more letters and a number of 10 or more. The brand is not part of the mention's letters.
+    e. only if the mention ends in a number under 50 and has another number: the candidates of steps a to d without that last number, as corrected.
+    If no step gives any, the mention is unknown in each of these cases: it has a family word; or a brand is named and it has a number of 50 or more; or it has a code of 2 or more letters and a number of 10 or more. The brand is not part of the mention's letters.
 11. A mention is exact when nothing was corrected, it equals a full name that has letters, and it has one candidate. A name that is only a number is therefore always confirmed. Order candidates by exact full name, fewest groups, brand, then model.
-12. `Match` needs exactly one candidate overall, every mention exact and no unknown mention. Any other candidates give `Choose`. No candidates give `Unknown` when a mention is unknown, otherwise `NotNamed`. The reason is `Corrected` if any mention is corrected; otherwise `Ambiguous` if the message has more than one mention; otherwise `Incomplete`.
+12. `Match` needs exactly one candidate overall, every mention exact and no unknown mention. Any other candidates give `Choose`. No candidates give `Unknown` when a mention is unknown, otherwise `NotNamed`. The reason is `Corrected` if any mention is corrected, or has candidates that rule 10 marks as corrected; otherwise `Ambiguous` if the message has more than one mention; otherwise `Incomplete`.
 
 Examples of rules 9 and 10
 - "pulsar nz200": step c, every Pulsar with a 200.
@@ -308,12 +309,15 @@ Evidence and limits
 - Counts come from read-only scripts on the `brand.json` whose SHA-256 is in TASK-029: 811 entries, 794 with a model, 673 different brand and model pairs, 672 without general courses, and 11 fewer when spelling variants are merged. `docs/catalog.md` replaces them with the final counts.
 - A prototype that was not kept gave no wrong `Match` on the 672 names, and offered the right entry in 93% to 97% of cases with one mistake in a long word. The rules changed after it, so it guided the design and proves nothing; TASK-031 measures the final rules.
 - 362 of the 673 pairs have no word of 4 or more letters. For them only the brand can be corrected; a wrong code gives choices, `Unknown` or, without a brand, `NotNamed`.
+- Two motorcycles written with only a brand between them, such as "pulsar ns200 honda 333", can be read as one name and give `Unknown`. With "y" or "o" between them they are read apart.
+- A GENERIC word with a number that the catalog does not have, such as "tiger 900", gives `NotNamed` when no brand is named.
+- A name in NOT_COVERED_MODELS is recognized only as one word. Written as two words, it can show the brand's motorcycles instead.
 - "pulsar" is also a Spanish verb, so "al pulsar el boton" can add the Pulsars as choices. A misspelled brand of fewer than 5 letters is not noticed; a full and unique model name then still gives a `Match`.
 - One letter with a number that is not a full name, such as "r15", gives `NotNamed` when no brand is named, because "m8" and "m10" are bolts. Real questions from mechanics will show whether they write this; if they do, the rule is reconsidered.
 
 Accuracy
 - A labelled question holds the message and the expected result. `Match`, `Unknown` and `NotNamed` are correct when equal. `Choose` is correct when every expected entry is offered.
-- At least 95 of the 100 are correct, and none gives a `Match` to a wrong motorcycle. The report gives the first score, before any change made because of the set, and the final one.
+- At least 95 of the 100 are correct, and none gives a `Match` to a wrong motorcycle, which means one that is not among the expected entries. A `Match` to an expected entry where a `Choose` was expected counts as an error, but not as a wrong motorcycle. The report gives the first score, before any change made because of the set, and the final one.
 - The 100 questions are written by an agent and are provisional. A score of 95 closes the Work Item, but does not show how real mechanics type.
 - After reading the questions about motorcycles that are not covered, and before `resolve` was written, the Manager changed rules 6 and 9. The first score is measured without those two changes. The final score is therefore not independent for that group.
 - After the first two scores, the Manager read the failed questions and changed rules 4, 6, 8 and 9. The set is therefore no longer an independent measure: the first score, 85, is the only one that no question influenced. `docs/catalog.md` gives the score after every step. WI-011 measures again with real questions.

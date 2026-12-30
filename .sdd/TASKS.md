@@ -45,7 +45,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-030 — Write the 100 labelled questions
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-009
 - **Depends on:** TASK-029
 - **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03

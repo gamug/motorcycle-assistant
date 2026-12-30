@@ -378,3 +378,28 @@ Live ADR log. Rules: the constitution's Architecture decisions section. Discover
 - **Rejected Options**: Creating every table now would fix the catalog, graph and conversation designs before they exist. Text on each passage repeats data and allows spelling differences.
 - **Traceability**: `FR-014`, `FR-020`, `FR-021`, `FR-022`, `adr-005`, WI-008
 - **External Docs**: N/A
+
+### `adr-016`: Logging, Tauri's Build Crate and Bundled SQLite
+
+- **Status**: Accepted
+- **Proposed on**: 2026-12-29
+- **Approved by**: gamug
+- **Approved on**: 2026-12-29
+- **Rejected by**: N/A
+- **Rejected on**: N/A
+- **Rejection reason**: N/A
+- **Deprecated by**: N/A
+- **Deprecated on**: N/A
+- **Deprecation reason**: N/A
+- **Supersedes**: N/A
+- **Superseded By**: N/A
+- **Context**: The constitution requires failures to be logged with structured context, and no ADR names a logging library. Two crates that come with accepted choices are also not named: Tauri's build crate and the SQLite source that `sqlx` compiles.
+- **Decision Drivers**: Structured events, no manual text or keys in logs, nothing extra for the mechanic to install.
+- **Considered Options**: (1) `tracing` with `tracing-subscriber`; (2) the `log` crate with a separate logger; (3) our own logging code.
+- **Decision**: Libraries emit events through `tracing`. Only programs and tests use `tracing-subscriber`, to write them. The app writes to a log file of limited size in its own local data folder and sends logs nowhere. A log never contains manual, passage or question text, manual file names, keys or addresses. `ecta-app` uses `tauri-build`, which every Tauri app needs to build. `sqlx` compiles SQLite into the program through `libsqlite3-sys`, using the Visual Studio Build Tools that Rust on Windows already needs. The rule on updates in `adr-013` applies to these libraries.
+- **Consequences (Positive)**: Failures can be traced on the laptop, and SQLite needs no separate installation.
+- **Consequences (Trade-offs)**: One more library in the programs and a first build that compiles C code. Log files stay on the laptop until they are replaced by newer ones.
+- **Mitigation**: N/A
+- **Rejected Options**: `log` has weaker support for structured fields and spans. Our own code would repeat what `tracing` does.
+- **Traceability**: `FR-012`, `FR-020`, `adr-005`, `adr-006`, `adr-013`, WI-008
+- **External Docs**: https://docs.rs/tracing

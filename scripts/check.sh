@@ -12,9 +12,6 @@ case "$mode" in fast|--ci) ;; *) echo "usage: bash scripts/check.sh [--ci]" >&2;
 
 gate() { echo "==> $*"; "$@"; }
 
-# A frontend gate is skipped only while its manifest does not exist (until WI-008).
-web() { if [ -f app/package.json ]; then gate "$@"; else echo "SKIPPED (no app/package.json yet): $*"; fi; }
-
 PYTHON=""
 for candidate in python python3; do
   if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
@@ -33,11 +30,11 @@ if [ "$mode" = "--ci" ]; then
 else
   gate cargo check --workspace --all-targets
 fi
-web npm --prefix app run format:check
-web npm --prefix app run lint
-web npm --prefix app run check
+gate npm --prefix app run format:check
+gate npm --prefix app run lint
+gate npm --prefix app run check
 if [ "$mode" = "--ci" ]; then
-  web npm --prefix app test
+  gate npm --prefix app test
 else
   gate gitleaks git --staged --no-banner --verbose --redact
 fi

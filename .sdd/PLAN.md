@@ -171,7 +171,8 @@ Structure
 - `crates/ecta-keys-windows`: the Windows Credential Manager adapter (`adr-012`).
 - `crates/ecta-dev-env`: reads `.env` and the process environment, for development runs only.
 - `crates/ecta-progress`: the shared helper for long processes, with `indicatif` (`adr-010`).
-- `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`.
+- `app/`: Svelte frontend; `app/src-tauri/`: the Tauri crate `ecta-app`, built with `tauri-build` (`adr-016`).
+- The skeleton's content security policy has no `connect-src ipc: http://ipc.localhost`, so IPC falls back to `postMessage`; the first task that adds a Tauri command adds it. Nothing stops the window from navigating away; the first task that shows content adds a navigation guard.
 - `crates/spikes/`: a separate Cargo workspace with its own `Cargo.lock`, excluded from the main one. CI does not build it, and nothing in it ships. WI-010 creates the ingestion tool.
 
 Development run and installed run
@@ -370,6 +371,8 @@ Tauri chat window: streaming, current step, citations, candidate choice, isolate
 Also delivers: the interface is in Spanish and English, and a settings screen where the mechanic enters the provider keys, saved through the key-store trait of WI-008. Interface code never calls Windows Credential Manager directly.
 
 Also delivers: a safety notice with answers (`RSK-001`), sanitized rendering of answer content, and Tauri permissions limited to what each window needs.
+
+Also delivers, unless an earlier task already has (see the WI-008 design record): `connect-src ipc: http://ipc.localhost` in the content security policy with the first Tauri command, and a navigation guard on the window with the first content shown.
 
 Also delivers: each conversation's "Eliminar" button has an accessible name that includes the conversation title, and the chosen option in Ajustes stays visibly selected under Windows contrast themes (forced colours), not by colour alone.
 

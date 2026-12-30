@@ -60,5 +60,5 @@ bash scripts/fetch_pdfium.sh
 [ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example: fill it in."; }
 git config core.hooksPath scripts/hooks
 cargo fetch --locked
-if [ -f app/package.json ]; then npm --prefix app ci; else echo "SKIPPED (no app/package.json yet): npm ci"; fi
+npm --prefix app ci
 echo "Environment ready."

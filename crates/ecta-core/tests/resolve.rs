@@ -1,0 +1,311 @@
+//! Resolution of the motorcycle a message names. Every brand and model here is invented.
+
+use std::time::{Duration, Instant};
+
+use ecta_core::{Catalog, ChoiceReason, Resolution};
+use ecta_testkit::CATALOG_JSON;
+
+use ChoiceReason::{Ambiguous, Corrected, Incomplete};
+use Resolution::{NotNamed, Unknown};
+
+fn invented() -> Catalog {
+    Catalog::from_json(CATALOG_JSON).expect("a valid catalog")
+}
+
+/// A catalog of these brands and models, with the ID `brand-model`.
+fn of(motorcycles: &[(&str, &str)]) -> Catalog {
+    let entries: Vec<String> = motorcycles
+        .iter()
+        .map(|(brand, model)| {
+            format!(
+                r#"{{"id":"{brand}-{model}","brand":"{brand}","model":"{model}","aliases":[],"sources":[]}}"#
+            )
+        })
+        .collect();
+    let text = format!(
+        r#"{{"schema":1,"version":1,"entries":[{}]}}"#,
+        entries.join(",")
+    );
+    Catalog::from_json(&text).expect("a valid catalog")
+}
+
+fn found(id: &str) -> Resolution {
+    Resolution::Match(id.to_owned())
+}
+
+fn choose(reason: ChoiceReason, ids: &[&str]) -> Resolution {
+    Resolution::Choose {
+        candidates: ids.iter().map(|&id| id.to_owned()).collect(),
+        reason,
+    }
+}
+
+#[track_caller]
+fn check(catalog: &Catalog, message: &str, expected: Resolution) {
+    assert_eq!(catalog.resolve(message), expected, "{message}");
+}
+
+const TRAIL: &str = "norvik-trail-250";
+const NS: &str = "norvik-trail-ns250";
+const CARGO: &str = "lumo-cargo-150";
+const CARGO_S: &str = "lumo-cargo-150s";
+const VSTRIKE: &str = "tal-vex-vstrike-400";
+const KESTREL_200: &str = "kestrel-200";
+const KESTREL_400: &str = "kestrel-sport-400";
+
+#[test]
+fn a_full_unique_name_is_answered_at_once() {
+    let catalog = invented();
+    for message in ["norvik tr 250", "no prende mi TR250", "TR-250 cc"] {
+        check(&catalog, message, found(TRAIL));
+    }
+    check(&catalog, "trail ns 250", found(NS));
+    check(&catalog, "la AGUILA 150 se apaga", found(CARGO));
+    check(&catalog, "águila-150", found(CARGO));
+    check(&catalog, "lumo cargo 150 (s)", found(CARGO_S));
+}
+
+#[test]
+fn groups_join_and_a_brand_may_have_two_words() {
+    let catalog = invented();
+    for message in ["vstrike 400", "tal vex vstrike 400", "talvex vstrike 400"] {
+        check(&catalog, message, found(VSTRIKE));
+    }
+    check(&catalog, "tal-vex", choose(Incomplete, &[VSTRIKE]));
+    // "strike" alone is no catalog word, so rule 8 corrects it, although "v strike" is one.
+    check(&catalog, "v strike 400", choose(Corrected, &[VSTRIKE]));
+
+    // One typed group equals two of a name, and two equal one.
+    let catalog = of(&[("Lumo", "V-Strike 400")]);
+    for message in ["vstrike 400", "v strike 400", "V-Strike400"] {
+        check(&catalog, message, found("Lumo-V-Strike 400"));
+    }
+}
+
+#[test]
+fn a_name_in_more_than_one_motorcycle_is_asked() {
+    let catalog = invented();
+    check(
+        &catalog,
+        "norvik trail 250",
+        choose(Incomplete, &[TRAIL, NS]),
+    );
+    check(&catalog, "cargo 150", choose(Incomplete, &[CARGO, CARGO_S]));
+    check(&catalog, "vstrike", choose(Incomplete, &[VSTRIKE]));
+}
+
+#[test]
+fn two_motorcycles_in_one_message_are_ambiguous() {
+    let catalog = invented();
+    check(
+        &catalog,
+        "kestrel ks 400 y lumo cargo 150 (s)",
+        choose(Ambiguous, &[KESTREL_400, CARGO_S]),
+    );
+    check(&catalog, "ks 400, ks 400", found(KESTREL_400));
+}
+
+#[test]
+fn a_brand_alone_offers_all_its_motorcycles() {
+    let catalog = invented();
+    for message in [
+        "kestrel",
+        "mi kestrel no prende hace 3 dias",
+        "que liquido dot 4 usa mi kestrel",
+        "aceite sae 90 para kestrel",
+        "kestrel 999",
+        // No name has "zz" or 500, so there is no mention.
+        "kestrel zz 500",
+    ] {
+        check(
+            &catalog,
+            message,
+            choose(Incomplete, &[KESTREL_200, KESTREL_400]),
+        );
+    }
+}
+
+#[test]
+fn a_name_that_is_only_a_number_needs_its_brand_and_is_confirmed() {
+    let catalog = invented();
+    check(&catalog, "200", NotNamed);
+    check(&catalog, "kestrel 200", choose(Incomplete, &[KESTREL_200]));
+}
+
+#[test]
+fn a_typing_mistake_is_confirmed() {
+    let catalog = invented();
+    for message in ["vstrik 400", "bstrike 400", "vsrtike 400", "vstrikke 400"] {
+        check(&catalog, message, choose(Corrected, &[VSTRIKE]));
+    }
+    check(&catalog, "norbik tr 250", choose(Corrected, &[TRAIL]));
+    check(
+        &catalog,
+        "kestrl",
+        choose(Corrected, &[KESTREL_200, KESTREL_400]),
+    );
+}
+
+#[test]
+fn workshop_words_are_never_corrected() {
+    let catalog = of(&[("Londa", "Wave 100")]);
+    check(&catalog, "ronda", NotNamed);
+    check(&catalog, "konda", choose(Corrected, &["Londa-Wave 100"]));
+}
+
+#[test]
+fn at_most_eight_corrections_are_offered() {
+    let models: Vec<String> = "abcdefghij".chars().map(|c| format!("Zorr{c}")).collect();
+    let motorcycles: Vec<(&str, &str)> = models.iter().map(|m| ("Lumo", m.as_str())).collect();
+    let catalog = of(&motorcycles);
+    let Resolution::Choose { candidates, reason } = catalog.resolve("zorrx") else {
+        panic!("not a choice");
+    };
+    assert_eq!(reason, Corrected);
+    assert_eq!(candidates.len(), 8);
+    assert_eq!(candidates.last().map(String::as_str), Some("Lumo-Zorrh"));
+}
+
+#[test]
+fn a_wrong_code_or_brand_offers_choices_to_confirm() {
+    let catalog = invented();
+    // Step a, after an unknown word.
+    check(
+        &catalog,
+        "lumo cbz 150",
+        choose(Incomplete, &[CARGO, CARGO_S]),
+    );
+    // Step b: another brand has the family.
+    check(
+        &catalog,
+        "kestrel trail 250",
+        choose(Corrected, &[TRAIL, NS]),
+    );
+    // Step c: the family and the number, without the code.
+    check(
+        &catalog,
+        "norvik trail nz250",
+        choose(Corrected, &[TRAIL, NS]),
+    );
+    // Step d: no family.
+    check(&catalog, "lumo tr 250", choose(Corrected, &[TRAIL]));
+    check(
+        &catalog,
+        "kestrel ks 200",
+        choose(Corrected, &[KESTREL_200]),
+    );
+}
+
+#[test]
+fn a_motorcycle_that_is_not_covered_is_unknown() {
+    let catalog = invented();
+    for message in [
+        "trail 205",
+        "norvik trail 205",
+        "kestrel sport zz 500",
+        "ks 150",
+        "kestrel sport 999",
+    ] {
+        check(&catalog, message, Unknown);
+    }
+    check(
+        &catalog,
+        "ks 400 y trail 205",
+        choose(Ambiguous, &[KESTREL_400]),
+    );
+}
+
+#[test]
+fn numbers_of_the_workshop_are_not_motorcycles() {
+    let catalog = of(&[
+        ("Lumo", "RS 40"),
+        ("Lumo", "AB 4"),
+        ("Lumo", "W 250"),
+        ("Lumo", "V 12"),
+    ]);
+    for message in [
+        "aceite rs 10w40",
+        "aceite rs 20w-40",
+        "sae 40",
+        "dot4 ab",
+        "api-4 ab",
+        "iso 4 ab",
+        "rs 0.40",
+        "rs 40,5",
+        "rs del 2015",
+        "w 250 km",
+        "v 12 v",
+        "rs, 40",
+        "rs\n40",
+        "rs. 40",
+        "rs/40",
+    ] {
+        check(&catalog, message, NotNamed);
+    }
+    check(&catalog, "rs-40", found("Lumo-RS 40"));
+    check(&catalog, "rs (40)", found("Lumo-RS 40"));
+}
+
+#[test]
+fn a_year_that_a_name_has_is_not_masked() {
+    let catalog = of(&[("Lumo", "GT 2000")]);
+    check(&catalog, "gt 2000", found("Lumo-GT 2000"));
+}
+
+#[test]
+fn a_stop_word_starts_a_name_only_when_joined() {
+    let catalog = of(&[("Lumo", "EN125"), ("Lumo", "E-Storm")]);
+    check(&catalog, "en125", found("Lumo-EN125"));
+    check(&catalog, "en-125", found("Lumo-EN125"));
+    check(&catalog, "e-storm", found("Lumo-E-Storm"));
+    check(&catalog, "en 125", NotNamed);
+    check(&catalog, "e storm", NotNamed);
+}
+
+#[test]
+fn a_generic_word_alone_is_not_a_motorcycle() {
+    let catalog = of(&[("Lumo", "Sport"), ("Lumo", "Boxer")]);
+    check(&catalog, "sport", NotNamed);
+    check(&catalog, "boxer", found("Lumo-Boxer"));
+    check(&catalog, "lumo sport", found("Lumo-Sport"));
+}
+
+#[test]
+fn brand_words_are_not_part_of_a_name() {
+    let catalog = of(&[("Lumo", "Deluxe CD100 (Kestrel)"), ("Kestrel", "200")]);
+    check(
+        &catalog,
+        "lumo deluxe cd100",
+        found("Lumo-Deluxe CD100 (Kestrel)"),
+    );
+}
+
+#[test]
+fn text_without_a_motorcycle_names_none() {
+    let catalog = invented();
+    for message in [
+        "",
+        "  ¿? ",
+        "como cambio las pastillas de freno",
+        "12345678901234567890",
+    ] {
+        check(&catalog, message, NotNamed);
+    }
+}
+
+#[test]
+fn a_very_long_message_is_resolved_within_a_second() {
+    let catalog = invented();
+    for piece in [
+        "norvik trail 250 y ",
+        "vstrik 400 bstrike ",
+        "v strike tr 1 2 3 ",
+        "trail trail ",
+        "a",
+    ] {
+        let message: String = piece.chars().cycle().take(10_000).collect();
+        let start = Instant::now();
+        catalog.resolve(&message);
+        assert!(start.elapsed() < Duration::from_secs(1), "{piece}");
+    }
+}

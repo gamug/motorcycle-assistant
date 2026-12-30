@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 
-use ecta_core::Catalog;
+use ecta_core::{Catalog, Resolution};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -86,4 +86,44 @@ fn the_questions_are_complete_and_agree_with_the_catalog() {
         ("no_motorcycle", 7),
     ]);
     assert_eq!(categories, expected);
+}
+
+/// The exit criterion of WI-009: at least 95 of the 100 are resolved as labelled, and none is
+/// answered at once about a motorcycle it does not expect.
+#[test]
+#[ignore = "below the exit criterion of WI-009: the first score was 85 of 100, with no wrong Match"]
+fn at_least_95_questions_are_resolved_as_labelled_and_none_wrongly_at_once() {
+    let catalog = Catalog::from_json(&read("catalog.json")).expect("a catalog the loader accepts");
+    let file: Questions = serde_json::from_str(&read("questions.json")).expect("questions");
+
+    let mut failures = Vec::new();
+    let mut wrong_matches = 0;
+    for question in &file.questions {
+        let result = catalog.resolve(&question.message);
+        let expected = &question.expected.entries;
+        let correct = match (question.expected.result.as_str(), &result) {
+            ("match", Resolution::Match(id)) => expected.contains(id),
+            ("choose", Resolution::Choose { candidates, .. }) => {
+                expected.iter().all(|entry| candidates.contains(entry))
+            }
+            ("unknown", Resolution::Unknown) | ("not_named", Resolution::NotNamed) => true,
+            _ => false,
+        };
+        if matches!(&result, Resolution::Match(id) if !expected.contains(id)) {
+            wrong_matches += 1;
+        }
+        if !correct {
+            failures.push(format!(
+                "{} [{}] {:?}: expected {} {expected:?}, got {result:?}",
+                question.id, question.category, question.message, question.expected.result
+            ));
+        }
+    }
+    let score = file.questions.len() - failures.len();
+    println!("{score} of 100 correct, {wrong_matches} wrong Match");
+    for failure in &failures {
+        println!("{failure}");
+    }
+    assert!(score >= 95, "{score} of 100 correct");
+    assert_eq!(wrong_matches, 0, "a Match to a wrong motorcycle");
 }

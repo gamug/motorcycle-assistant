@@ -1,0 +1,24 @@
+[package]
+name = "spike-llm"
+description = "Spike: streamed answers from the LLM provider, within a call and cost ledger."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ecta-core = { path = "../../ecta-core" }
+# The key from the environment or `.env`. It fails a release build, so this spike runs as a debug one.
+ecta-dev-env = { path = "../../ecta-dev-env" }
+ecta-progress = { path = "../../ecta-progress" }
+ecta-resilience = { path = "../../ecta-resilience" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+ecta-core = { path = "../../ecta-core" }
+tempfile.workspace = true

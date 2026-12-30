@@ -448,6 +448,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "dotenvy"
+version = "0.15.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
+
+[[package]]
+name = "ecta-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+ "zeroize",
+]
+
+[[package]]
+name = "ecta-dev-env"
+version = "0.1.0"
+dependencies = [
+ "dotenvy",
+ "ecta-core",
+]
+
+[[package]]
 name = "ecta-progress"
 version = "0.1.0"
 dependencies = [
@@ -1710,6 +1734,23 @@ dependencies = [
  "ecta-progress",
  "ecta-resilience",
  "fastembed",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tokio",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "spike-llm"
+version = "0.1.0"
+dependencies = [
+ "ecta-core",
+ "ecta-dev-env",
+ "ecta-progress",
+ "ecta-resilience",
  "reqwest",
  "serde",
  "serde_json",

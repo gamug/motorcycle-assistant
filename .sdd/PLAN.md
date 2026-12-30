@@ -149,7 +149,7 @@ Rollout and rollback
 **Depends on:** WI-006, WI-007  
 **Acceptance criteria:** AC-FR020-01, AC-FR023-01, AC-FR023-06  
 **Interface work:** code  
-**Status:** in progress
+**Status:** done
 
 Create the Cargo workspace and Svelte app skeleton, typed configuration, storage and vector-search traits with the SQLite adapter, and spikes on PDF text, OCR, local embeddings and LLM streaming.
 

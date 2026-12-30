@@ -157,8 +157,35 @@ fn restart_given_again_continues_the_unfinished_run_it_began() {
     drop(run);
 
     let run = Run::open(root.path(), identity("300"), true).expect("continues");
+    assert_eq!(run.restart_continued(), Some(2), "it can be said");
     assert_eq!(run.folder(), second);
     assert!(run.is_done("a"), "finished work is not repeated");
+}
+
+/// A run stopped between making its folder and saving its first state has done nothing.
+#[test]
+fn restart_takes_the_newest_folder_when_no_state_was_saved_in_it() {
+    let root = tempdir().expect("a folder");
+    let mut run = Run::open(root.path(), identity("300"), false).expect("opens");
+    run.complete().expect("completes");
+    drop(run);
+    let empty = root.path().join("run-002");
+    fs::create_dir(&empty).expect("creates");
+    let run = Run::open(root.path(), identity("300"), true).expect("opens");
+    assert_eq!(run.folder(), empty);
+    assert_eq!(run.restart_continued(), None, "nothing to continue");
+}
+
+#[test]
+fn a_finished_run_with_a_unit_to_redo_is_no_longer_finished() {
+    let root = tempdir().expect("a folder");
+    let mut run = Run::open(root.path(), identity("300"), false).expect("opens");
+    run.finish("a", BTreeMap::new()).expect("finishes");
+    run.complete().expect("completes");
+    run.redo("a").expect("forgets");
+    drop(run);
+    let text = status(root.path());
+    assert!(text.contains("stopped before the end"), "{text}");
 }
 
 #[test]

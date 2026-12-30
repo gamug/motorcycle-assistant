@@ -221,6 +221,7 @@ fn a_changed_setting_or_input_is_refused_until_restart() {
 
     // The same command again continues the run it began.
     let again = refused(&mut fixture.spike("data", &["--restart", "--stop-after", "1"]));
+    assert!(again.contains("continuing run-002"), "{again}");
     assert!(again.contains("1/20 done"), "{again}");
     assert!(!data.join("run-003").exists(), "{again}");
     assert_eq!(done(&data.join("run-002")).len(), 2);

@@ -202,6 +202,7 @@ fn lock_file(root: &Path) -> io::Result<File> {
 pub struct Run {
     folder: PathBuf,
     state: State,
+    restart_continued: Option<u32>,
     _lock: File,
 }
 
@@ -217,6 +218,7 @@ impl Run {
             return Err(OpenError::Busy);
         }
         let new_folder = |number: u32| root.join(format!("{RUN_PREFIX}{number:03}"));
+        let mut restart_continued = None;
         let (folder, saved) = match run_folders(root)?.pop() {
             None => (new_folder(1), None),
             Some((_, folder)) if !restart => {
@@ -226,6 +228,7 @@ impl Run {
             Some((number, folder)) => match read_state(&folder) {
                 Ok(None) => (folder, None),
                 Ok(Some(state)) if !state.finished && state.identity == identity => {
+                    restart_continued = Some(number);
                     (folder, Some(state))
                 }
                 _ => (new_folder(number + 1), None),
@@ -254,6 +257,7 @@ impl Run {
         let run = Self {
             folder,
             state,
+            restart_continued,
             _lock: lock,
         };
         run.save()?;
@@ -293,6 +297,12 @@ impl Run {
         self.state.done.insert(unit.to_owned(), timings);
         self.state.running = None;
         self.save()
+    }
+
+    /// The number of the run that was continued although a restart was asked for, so that the
+    /// program can say so.
+    pub fn restart_continued(&self) -> Option<u32> {
+        self.restart_continued
     }
 
     /// Marks a finished unit as still to be done, because its output is no longer usable.

@@ -13,7 +13,7 @@ cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-p
 cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr -- status
 ```
 
-The same command resumes a stopped run. Changed inputs, versions or settings stop it; `--restart` begins again in a new folder under `data/spike-pdf-ocr/`. The result file, `results.json`, holds counts and confidence only; timings are in `state.json`. Neither holds text or file names.
+The same command resumes a stopped run. Changed inputs, versions or settings stop it; `--restart` begins again in a new folder under `data/spike-pdf-ocr/`, unless the newest run is unfinished and has the same inputs, versions and settings; then it continues that run and says so. The result file, `results.json`, holds counts and confidence only; timings are in `state.json`. Neither holds text or file names.
 
 ## Versions and hashes
 
@@ -107,7 +107,7 @@ Text extraction took 0.3 to 0.7 s for the 203 manual pages and the 17 invented o
 
 PDFium through `pdfium-render` 0.9.8 is fit for the text layer: exact characters and accents, fast, and a reliable test for pages without text. It does not give reading order.
 
-With the final code, a run started from a folder outside the repository, stopped by `--stop-after` after 100 of 220 pages and resumed with the same command, gave the result file with SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`. Earlier versions of the program gave the same file: in a run that a crash of Windows stopped after 8 pages and that was then resumed, and in two uninterrupted runs from other working folders, which took 8.2 and 4.0 minutes.
+With the final code, a run started from a folder outside the repository, stopped by `--stop-after` after 100 of 220 pages and resumed with the same command, gave the result file with SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`. Its saved run is in the Git-ignored `data/spike-pdf-ocr-final-r3/` of the machine that ran it. Earlier versions of the program gave the same file: in a run that a crash of Windows stopped after 8 pages and that was then resumed, and in two uninterrupted runs from other working folders, which took 8.2 and 4.0 minutes.
 
 The program reads no line-ending setting: the manuals and PDFium are binary, and it writes its files with LF. So the runs on the sample varied only the working folder. The tests also end the one text file it reads, PDFium's tag file, with CR and LF, and get the same results.
 

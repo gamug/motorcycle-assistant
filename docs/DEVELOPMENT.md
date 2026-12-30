@@ -149,7 +149,7 @@ cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-p
 cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr -- status  # what is done and left
 ```
 
-`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder; given again while that run is unfinished, it continues it. It takes the path of Tesseract from `--tesseract` or the `TESSERACT_PATH` environment variable, with the default install path otherwise. Unlike `scripts/init.sh`, it does not read `.env`.
+`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder, unless the newest run is unfinished and has the same inputs, versions and settings; then it continues that run and says so. It takes the path of Tesseract from `--tesseract` or the `TESSERACT_PATH` environment variable, with the default install path otherwise. Unlike `scripts/init.sh`, it does not read `.env`.
 
 ## Settings
 

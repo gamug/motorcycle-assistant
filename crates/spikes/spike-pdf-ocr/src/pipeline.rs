@@ -200,6 +200,22 @@ struct Manuals {
     duplicates: u32,
 }
 
+/// Asks Tesseract for its version, unless the user asks to stop: before, during or because
+/// Ctrl+C reached Tesseract too.
+async fn version(tesseract: &Tesseract, interrupt: &Interrupt) -> Result<String, Stop> {
+    let step = "asking Tesseract for its version";
+    go_on(interrupt, step)?;
+    let asked = tokio::select! {
+        asked = tesseract.version() => asked,
+        () = interrupt.wait() => {
+            go_on(interrupt, step)?;
+            return Err(early(step.to_owned()));
+        }
+    };
+    go_on(interrupt, step)?;
+    asked.map_err(|code| early(format!("{step} ({code})")))
+}
+
 /// A failure before the run is opened, when there is no saved state to record the step in.
 fn early(step: String) -> Stop {
     Stop::Failed(format!("{step}; run the same command again to resume"))
@@ -256,7 +272,7 @@ struct Spike<'a> {
 }
 
 impl Spike<'_> {
-    async fn identity(&self, sources: &[Source]) -> Result<Identity, String> {
+    async fn identity(&self, sources: &[Source], interrupt: &Interrupt) -> Result<Identity, Stop> {
         let config = self.config;
         let pairs = |pairs: Vec<(&str, String)>| {
             pairs
@@ -266,11 +282,8 @@ impl Spike<'_> {
         };
         let library = &config.pdfium;
         let tag = fs::read_to_string(library.with_file_name(".tag")).unwrap_or_default();
-        let version = self
-            .tesseract
-            .version()
-            .await
-            .map_err(|code| format!("asking Tesseract for its version ({code})"))?;
+        let version = version(&self.tesseract, interrupt).await?;
+        let hash = |path: &Path, what: &str| file_hash(path, what).map_err(early);
         let data = self.tesseract.exe().with_file_name("tessdata");
         let dpis: Vec<String> = config.invented_dpis.iter().map(u32::to_string).collect();
         Ok(Identity {
@@ -282,19 +295,19 @@ impl Spike<'_> {
                 ("pipeline", PIPELINE.to_owned()),
                 ("pdfium-render", PDFIUM_RENDER.to_owned()),
                 ("pdfium", tag.trim().to_owned()),
-                ("pdfium.dll", file_hash(library, "pdfium.dll")?),
+                ("pdfium.dll", hash(library, "pdfium.dll")?),
                 ("tesseract", version),
                 (
                     "tesseract.exe",
-                    file_hash(self.tesseract.exe(), "tesseract.exe")?,
+                    hash(self.tesseract.exe(), "tesseract.exe")?,
                 ),
                 (
                     "spa.traineddata",
-                    file_hash(&data.join("spa.traineddata"), "spa.traineddata")?,
+                    hash(&data.join("spa.traineddata"), "spa.traineddata")?,
                 ),
                 (
                     "eng.traineddata",
-                    file_hash(&data.join("eng.traineddata"), "eng.traineddata")?,
+                    hash(&data.join("eng.traineddata"), "eng.traineddata")?,
                 ),
             ]),
             settings: pairs(vec![
@@ -608,7 +621,9 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
     };
     let found = manuals(&config.input, config.bars, interrupt)?;
     let sources = spike.sources(&found, interrupt)?;
-    let identity = spike.identity(&sources).await.map_err(early)?;
+    let identity = spike.identity(&sources, interrupt).await?;
+    // The last moment before there is a run: on a finished one, no later step looks.
+    go_on(interrupt, "checking the inputs and tools")?;
     let versions = identity
         .versions
         .iter()
@@ -617,6 +632,9 @@ pub async fn run(config: &Config, interrupt: &Interrupt) -> Result<String, Stop>
         .collect::<String>();
     let mut run = Run::open(&config.data, identity, config.restart)
         .map_err(|error| failed(format!("opening the saved progress: {error}")))?;
+    if let Some(number) = run.restart_continued() {
+        eprintln!("continuing run-{number:03}, which --restart began and did not finish");
+    }
     let distinct: BTreeSet<String> = sources
         .iter()
         .flat_map(|s| s.sample.iter().map(|page| unit_id(&s.name, *page)))
@@ -667,6 +685,68 @@ mod tests {
         let found = manuals(&folder, Bars::Off, &interrupt);
         fs::remove_dir_all(&folder).expect("removes");
         assert!(matches!(found, Err(Stop::Interrupted(_))));
+    }
+
+    fn triggered() -> Interrupt {
+        let interrupt = Interrupt::listen();
+        interrupt.trigger();
+        interrupt
+    }
+
+    fn stopped_while(result: Result<impl Sized, Stop>, step: &str) -> bool {
+        matches!(result, Err(Stop::Interrupted(message)) if message.contains(step))
+    }
+
+    #[tokio::test]
+    async fn an_interruption_stops_the_opening_of_the_manuals() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        let pdfium = bind(&root.join("vendor/pdfium/pdfium.dll")).expect("binds");
+        let nowhere = PathBuf::from("no-such-file");
+        let config = Config {
+            input: nowhere.clone(),
+            data: nowhere.clone(),
+            pdfium: nowhere.clone(),
+            tesseract: nowhere.clone(),
+            pages: 1,
+            dpi: 150,
+            invented_dpis: vec![150],
+            ocr_timeout: Duration::from_secs(1),
+            restart: false,
+            bars: Bars::Off,
+            stop_after: None,
+        };
+        let spike = Spike {
+            config: &config,
+            pdfium: &pdfium,
+            tesseract: Tesseract::new(nowhere.clone(), config.ocr_timeout),
+            invented: Invented {
+                pdf: Vec::new(),
+                pages: Vec::new(),
+            },
+        };
+        let found = Manuals {
+            by_hash: BTreeMap::from([("hash".to_owned(), nowhere)]),
+            skipped: 0,
+            duplicates: 0,
+        };
+        // The file is not there: opening it would end in another failure.
+        let opened = spike.sources(&found, &triggered());
+        assert!(stopped_while(opened, "opening M01"));
+    }
+
+    #[tokio::test]
+    async fn an_interruption_is_seen_while_tesseract_gives_its_version() {
+        let exe = PathBuf::from(r"C:\Program Files\Tesseract-OCR\tesseract.exe");
+        let tesseract = Tesseract::new(exe, Duration::from_secs(60));
+        // Before the call.
+        let version = version(&tesseract, &triggered()).await;
+        assert!(stopped_while(version, "asking Tesseract"));
+        // During it: the signal arrives once the call is waiting for the program.
+        let interrupt = Interrupt::listen();
+        let later = interrupt.clone();
+        tokio::spawn(async move { later.trigger() });
+        let version = super::version(&tesseract, &interrupt).await;
+        assert!(stopped_while(version, "asking Tesseract"));
     }
 
     /// The recorded version of `pdfium-render` is typed by hand: it must be the locked one.

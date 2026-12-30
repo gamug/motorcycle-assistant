@@ -1,0 +1,89 @@
+//! The labelled questions of `catalog/questions.json` (FR-002): silver data, written by an agent.
+
+use std::collections::{BTreeMap, HashSet};
+use std::path::Path;
+
+use ecta_core::Catalog;
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Questions {
+    schema: u32,
+    version: u32,
+    note: String,
+    questions: Vec<Question>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Question {
+    id: String,
+    category: String,
+    author: String,
+    message: String,
+    expected: Expected,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Expected {
+    result: String,
+    entries: Vec<String>,
+}
+
+fn read(name: &str) -> String {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../catalog")
+        .join(name);
+    std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()))
+}
+
+#[test]
+fn the_questions_are_complete_and_agree_with_the_catalog() {
+    let catalog = Catalog::from_json(&read("catalog.json")).expect("a catalog the loader accepts");
+    let file: Questions = serde_json::from_str(&read("questions.json")).expect("questions");
+    assert_eq!((file.schema, file.version), (1, 1));
+    assert!(!file.note.is_empty(), "no note on where the data is from");
+    assert_eq!(file.questions.len(), 100);
+
+    let known: HashSet<&str> = catalog.entries().iter().map(|e| e.id.as_str()).collect();
+    let mut categories = BTreeMap::new();
+    let mut ids = HashSet::new();
+    let mut messages = HashSet::new();
+    for question in &file.questions {
+        let id = question.id.as_str();
+        assert!(ids.insert(id), "{id}: the id is repeated");
+        assert!(!question.author.is_empty(), "{id}: no author");
+        assert!(!question.message.trim().is_empty(), "{id}: no message");
+        assert!(
+            messages.insert(question.message.trim().to_lowercase()),
+            "{id}: the message is repeated"
+        );
+        *categories.entry(question.category.as_str()).or_insert(0) += 1;
+
+        let entries = &question.expected.entries;
+        for entry in entries {
+            assert!(known.contains(entry.as_str()), "{id}: no entry {entry}");
+        }
+        let unique: HashSet<&String> = entries.iter().collect();
+        assert_eq!(unique.len(), entries.len(), "{id}: an entry is repeated");
+        let count_fits = match question.expected.result.as_str() {
+            "match" => entries.len() == 1,
+            "choose" => !entries.is_empty(),
+            "unknown" | "not_named" => entries.is_empty(),
+            other => panic!("{id}: no result {other}"),
+        };
+        assert!(count_fits, "{id}: the result does not fit its entries");
+    }
+
+    let expected = BTreeMap::from([
+        ("full_name", 36),
+        ("incomplete_or_shared", 21),
+        ("typing_mistake", 17),
+        ("wrong_code", 12),
+        ("not_covered", 7),
+        ("no_motorcycle", 7),
+    ]);
+    assert_eq!(categories, expected);
+}

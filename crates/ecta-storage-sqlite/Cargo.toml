@@ -1,0 +1,19 @@
+[package]
+name = "ecta-storage-sqlite"
+description = "The SQLite adapter of Ecta's storage interfaces, with its migrations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ecta-core.workspace = true
+ecta-resilience.workspace = true
+sqlx.workspace = true
+
+[dev-dependencies]
+ecta-testkit.workspace = true
+tempfile.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "time"] }

@@ -1,6 +1,8 @@
 *.md text eol=lf
 *.sh text eol=lf
 scripts/hooks/* text eol=lf
+# Built into the program byte for byte; their checksums are stored in each database
+*.sql text eol=lf
 # Prettier checks for LF line endings.
 app/**/*.css text eol=lf
 app/**/*.html text eol=lf

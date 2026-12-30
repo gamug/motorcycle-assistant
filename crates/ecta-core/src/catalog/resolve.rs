@@ -18,9 +18,12 @@ const GENERIC: &str = "access activ advance adventure africa baja best black bru
     special sport star storm super switch tank thriller tiger titan titanium track twin twins \
     volta wave wind";
 
-/// Workshop words that are never corrected (rule 8).
-const NOT_TYPOS: &str = "sonda sondas onda ondas ronda baja bajas bajan bajar bajo platino platinos \
-    patina patinan bota botan";
+/// Ordinary words that are never corrected (rule 8).
+const NOT_TYPOS: &str = "baja bajan bajar bajas bajo block bota botan bruta bruto calibre carburado \
+    carga cargos carro crack electro especial fonda guide largo libera litro move moves onda ondas \
+    patina patinan platino platinos pulsa pulsan pulsas rocker ronda short slide socket sonda \
+    sondas spot store supera supero tener tenerle tenerse timer torneado trace traces traer trick \
+    truck volt voltea volts";
 
 /// Brands the catalog does not have (rule 6). Naming one is an unknown mention.
 const NOT_COVERED: &str = "vespa piaggio peugeot guzzi agusta derbi gilera lambretta norton jawa \
@@ -38,6 +41,8 @@ const SPAN: usize = 9;
 const READINGS: usize = 8;
 /// The shortest word or brand a mistyped word can be corrected to.
 const CORRECTABLE: usize = 5;
+/// The shortest word that may stand anywhere in a name (rule 4).
+const ANYWHERE: usize = 4;
 
 /// Why the mechanic is asked to choose.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -87,6 +92,8 @@ pub(super) struct Index {
     /// The brand of each entry, as one word.
     brand_of: Vec<String>,
     brands: HashSet<String>,
+    /// Each word of a brand.
+    brand_words: HashSet<String>,
     /// The numbers in the full names of each brand's entries.
     brand_numbers: HashMap<String, HashSet<String>>,
     /// The number of groups of each model, for the order of candidates.
@@ -245,7 +252,41 @@ fn reach(typed: &[Group], name: &[Group], first: std::ops::Range<usize>, gaps: b
     reach
 }
 
+/// Rule 4 for the words of four letters or more, which may stand anywhere in the name; the codes
+/// and numbers left keep their order.
+fn holds_anywhere(typed: &[Group], name: &[Group]) -> bool {
+    let is_word = |group: &Group| letters(group).is_some_and(|w| w.chars().count() >= ANYWHERE);
+    if !typed.iter().any(is_word) {
+        return false;
+    }
+    // A quick refusal: a word of the name is a group of it, or starts with one.
+    let started = |word: &str| name.iter().filter_map(letters).any(|g| word.starts_with(g));
+    let mut words = typed
+        .iter()
+        .filter(|group| is_word(group))
+        .filter_map(letters);
+    if !words.all(started) {
+        return false;
+    }
+    // What a word has taken cannot be taken again.
+    let mut left = name.to_vec();
+    let words = typed.iter().filter(|group| is_word(group));
+    for word in words.filter_map(letters) {
+        let taken = (0..left.len()).find_map(|k| match letters(&left[k]) {
+            Some(whole) if whole == word => Some(k..k + 1),
+            _ => written_as_one(word, &left[k..]).map(|taken| k..k + taken),
+        });
+        let Some(taken) = taken else {
+            return false;
+        };
+        left[taken].fill(Group::Break);
+    }
+    let others: Vec<Group> = typed.iter().filter(|g| !is_word(g)).cloned().collect();
+    others.is_empty() || reach(&others, &left, 0..left.len(), true).typed == others.len()
+}
+
 impl Name {
+    /// Whether the name is a candidate for what was typed.
     fn contains(&self, typed: &[Group]) -> bool {
         // Numbers are compared whole, so the name must have each one: a quick refusal.
         let has_numbers = || {
@@ -255,7 +296,8 @@ impl Name {
         };
         typed.len() <= self.length
             && has_numbers()
-            && reach(typed, &self.groups, 0..self.groups.len(), true).typed == typed.len()
+            && (reach(typed, &self.groups, 0..self.groups.len(), true).typed == typed.len()
+                || holds_anywhere(typed, &self.groups))
     }
 
     fn equals(&self, typed: &[Group]) -> bool {
@@ -268,7 +310,10 @@ impl Index {
     pub(super) fn new(entries: &[Entry]) -> Self {
         let mut index = Self::default();
         for entry in entries {
-            let brand: String = split(&normalize(&entry.brand)).iter().map(text).collect();
+            let words = split(&normalize(&entry.brand));
+            let brand: String = words.iter().map(text).collect();
+            let words = words.iter().filter_map(letters).map(str::to_owned);
+            index.brand_words.extend(words);
             index.brands.insert(brand.clone());
             index.brand_of.push(brand);
         }
@@ -290,6 +335,7 @@ impl Index {
             .words
             .iter()
             .chain(&index.brands)
+            .chain(&index.brand_words)
             .filter(|word| word.chars().count() >= CORRECTABLE)
             .collect();
         index.targets = targets
@@ -381,6 +427,26 @@ impl Index {
         false
     }
 
+    /// The word of [`NOT_TYPOS`] written just before the group at `at`, if there is one.
+    fn ordinary_word_before<'a>(&self, typed: &'a [Typed], at: usize) -> Option<&'a str> {
+        let before = typed.get(at.checked_sub(1)?)?;
+        if typed[at].brand_before.is_some() {
+            return None;
+        }
+        letters(&before.group).filter(|word| listed(NOT_TYPOS, word))
+    }
+
+    /// The brands of these entries that are one mistake away from the word.
+    fn mistaken_for(&self, word: &str, entries: &BTreeSet<usize>) -> BTreeSet<String> {
+        let word = fold(word);
+        entries
+            .iter()
+            .map(|&entry| &self.brand_of[entry])
+            .filter(|brand| within_one(&word, &fold(brand)))
+            .cloned()
+            .collect()
+    }
+
     /// The words and brands a typed word can be a mistake for, in alphabetical order.
     fn corrections(&self, word: &str) -> Vec<&str> {
         if listed(STOP, word)
@@ -389,6 +455,7 @@ impl Index {
             || self.words.contains(word)
             || self.joined.contains_key(word)
             || self.brands.contains(word)
+            || self.brand_words.contains(word)
         {
             return Vec::new();
         }
@@ -408,6 +475,9 @@ struct Typed {
     /// The next group is written against this one.
     joined: bool,
     corrected: bool,
+    /// The brand written just before this group, and the one just after.
+    brand_before: Option<String>,
+    brand_after: Option<String>,
 }
 
 /// A message with one choice of correction for each mistyped word.
@@ -432,6 +502,14 @@ struct Found {
     unknown: bool,
 }
 
+/// A mention of one reading.
+struct Mention {
+    groups: Vec<Group>,
+    found: Found,
+    corrected: bool,
+    exact: bool,
+}
+
 #[derive(Default)]
 struct Outcome {
     entries: BTreeSet<usize>,
@@ -446,8 +524,11 @@ struct Outcome {
 struct Resolver<'a> {
     index: &'a Index,
     spans: HashMap<Vec<Group>, usize>,
-    mentions: HashMap<(Vec<Group>, BTreeSet<String>), Option<Found>>,
+    mentions: HashMap<Asked, Option<Found>>,
 }
+
+/// What a mention depends on: its groups, the named brands and those written next to it.
+type Asked = (Vec<Group>, BTreeSet<String>, BTreeSet<String>);
 
 /// Whether a run of digits is `least` or more, however long it is.
 fn at_least(number: &str, least: u32) -> bool {
@@ -490,17 +571,27 @@ impl Resolver<'_> {
     }
 
     /// Rules 9 and 10: what these groups are, or nothing if they are no mention.
-    fn mention(&mut self, typed: &[Group], brands: &BTreeSet<String>) -> Option<Found> {
-        let key = (typed.to_vec(), brands.clone());
+    fn mention(
+        &mut self,
+        typed: &[Group],
+        brands: &BTreeSet<String>,
+        beside: &BTreeSet<String>,
+    ) -> Option<Found> {
+        let key = (typed.to_vec(), brands.clone(), beside.clone());
         if let Some(found) = self.mentions.get(&key) {
             return found.clone();
         }
-        let found = self.look_up(typed, brands);
+        let found = self.look_up(typed, brands, beside);
         self.mentions.insert(key, found.clone());
         found
     }
 
-    fn look_up(&self, typed: &[Group], brands: &BTreeSet<String>) -> Option<Found> {
+    fn look_up(
+        &self,
+        typed: &[Group],
+        brands: &BTreeSet<String>,
+        beside: &BTreeSet<String>,
+    ) -> Option<Found> {
         let index = self.index;
         let words = index.words_of(typed);
         let families: Vec<&String> = words.iter().filter(|w| index.is_family(w)).collect();
@@ -546,9 +637,12 @@ impl Resolver<'_> {
             && ((letter_count > 0 && !numbers.is_empty()) || characters >= 4);
         let with_brand = !brands.is_empty()
             && (matches!(typed, [Group::Number(number)] if !with_number(number).is_empty())
-                || !named.is_empty()
+                || (!only_letters.is_empty() && !numbers.is_empty())
                 || (!only_letters.is_empty()
-                    && index.names.iter().any(|name| name.contains(&only_letters))));
+                    && !beside.is_empty()
+                    && index.names.iter().any(|name| {
+                        beside.contains(&index.brand_of[name.entry]) && name.contains(&only_letters)
+                    })));
         let is_mention = !families.is_empty()
             || full
             || (!numbers.is_empty() && letter_count >= 2)
@@ -616,7 +710,7 @@ impl Resolver<'_> {
                 at
             };
         }
-        let mut mentions = 0;
+        let mut found_here: Vec<Mention> = Vec::new();
         let mut at = 0;
         while at < typed.len() {
             let first = &typed[at];
@@ -628,24 +722,50 @@ impl Resolver<'_> {
             }
             let end = ends[at + span];
             let groups: Vec<Group> = typed[at..end].iter().map(|t| t.group.clone()).collect();
-            let Some(found) = self.mention(&groups, &reading.brands) else {
+            let before = typed[at].brand_before.iter();
+            let beside: BTreeSet<String> =
+                before.chain(&typed[end - 1].brand_after).cloned().collect();
+            let Some(mut found) = self.mention(&groups, &reading.brands, &beside) else {
                 at = next_start(&groups, at, self.index.longest);
                 continue;
             };
-            let corrected = reading.brand_corrected || typed[at..end].iter().any(|t| t.corrected);
+            let mut corrected =
+                reading.brand_corrected || typed[at..end].iter().any(|t| t.corrected);
+            // Rule 6: an ordinary word just before, one mistake away from the brand.
+            if let Some(word) = self.index.ordinary_word_before(typed, at) {
+                let brands = self.index.mistaken_for(word, &found.entries);
+                if !brands.is_empty() {
+                    let named = reading.brands.union(&brands).cloned().collect();
+                    if let Some(of_brand) = self.mention(&groups, &named, &brands) {
+                        found = of_brand;
+                        corrected = true;
+                    }
+                }
+            }
             // Rule 11.
             let exact = !corrected
                 && !found.fallback
                 && found.entries.len() == 1
                 && found.entries.is_subset(&found.named)
                 && groups.iter().any(|group| letters(group).is_some());
+            found_here.push(Mention {
+                groups,
+                found,
+                corrected,
+                exact,
+            });
+            at = end;
+        }
+
+        let mut mentions = 0;
+        for mention in kept(&found_here) {
+            let found = &mention.found;
             mentions += 1;
-            outcome.inexact |= !exact;
+            outcome.inexact |= !mention.exact;
             outcome.unknown |= found.unknown;
-            outcome.corrected |= corrected || (found.fallback && !found.entries.is_empty());
+            outcome.corrected |= mention.corrected || (found.fallback && !found.entries.is_empty());
             outcome.entries.extend(&found.entries);
             outcome.named.extend(&found.named);
-            at = end;
         }
         // A brand with no other mention means every motorcycle of that brand.
         if mentions == 0 {
@@ -679,7 +799,8 @@ impl Resolver<'_> {
 /// the next group, unless they are more than any name holds: then the starts that cannot be a
 /// mention either are passed over, so that a long run of numbers is not read over and over. A
 /// shorter run to the same end can only be a mention when it equals a name, is one number, or
-/// has fewer letters than the longer one.
+/// has fewer letters than the longer one. (With a brand named, a long run with letters and
+/// numbers is a mention, so the brand written next to a shorter one changes nothing.)
 fn next_start(groups: &[Group], at: usize, longest: usize) -> usize {
     if groups.len() <= longest + 1 {
         return at + 1;
@@ -690,6 +811,26 @@ fn next_start(groups: &[Group], at: usize, longest: usize) -> usize {
         Some(letter) if numbers => short.min(at + letter + 1),
         _ => short,
     }
+}
+
+/// The mentions that count: not one corrected word beside a mention without a correction (rule
+/// 8), and not a part without a number of an exact mention, which repeats it (rule 9).
+fn kept(mentions: &[Mention]) -> impl Iterator<Item = &Mention> {
+    let uncorrected = mentions.iter().any(|mention| !mention.corrected);
+    let exact: Vec<HashSet<&Group>> = mentions
+        .iter()
+        .filter(|mention| mention.exact)
+        .map(|mention| mention.groups.iter().collect())
+        .collect();
+    mentions.iter().filter(move |mention| {
+        let lone_correction = mention.corrected && mention.groups.len() == 1;
+        let repeats = !mention.exact
+            && !mention.groups.iter().any(|g| matches!(g, Group::Number(_)))
+            && exact
+                .iter()
+                .any(|of| mention.groups.iter().all(|group| of.contains(group)));
+        !(lone_correction && uncorrected) && !repeats
+    })
 }
 
 /// Every reading of the message: one, or up to [`READINGS`] when words can be corrected.
@@ -725,7 +866,7 @@ fn readings(index: &Index, message: &str) -> Vec<Reading> {
             .zip(&chosen)
             .map(|((word, corrections), &choice)| (*word, corrections[choice]))
             .collect();
-        readings.push(reading(index, &split, &groups, &replaced));
+        readings.push(reading(index, &split, &replaced));
         if readings.len() == READINGS {
             return readings;
         }
@@ -741,12 +882,9 @@ fn readings(index: &Index, message: &str) -> Vec<Reading> {
     }
 }
 
-fn reading(
-    index: &Index,
-    split: &[(Group, bool)],
-    groups: &[Group],
-    replaced: &HashMap<&str, &str>,
-) -> Reading {
+/// The message with the chosen words replaced. Brands are recognized after that, so that a brand
+/// of two words is found when one of them was mistyped.
+fn reading(index: &Index, split: &[(Group, bool)], replaced: &HashMap<&str, &str>) -> Reading {
     let mut reading = Reading {
         typed: Vec::new(),
         brands: BTreeSet::new(),
@@ -754,43 +892,48 @@ fn reading(
         lacking: BTreeSet::new(),
         not_covered: BTreeSet::new(),
     };
+    let correction = |group: &Group| letters(group).and_then(|word| replaced.get(word));
+    let groups: Vec<Group> = split
+        .iter()
+        .map(|(group, _)| {
+            correction(group).map_or_else(|| group.clone(), |&word| Group::Letters(word.to_owned()))
+        })
+        .collect();
+    let mut brand_before = None;
     let mut at = 0;
     while at < groups.len() {
-        if let Some((length, brand)) = brand_at(&index.brands, groups, at) {
+        if let Some((length, brand)) = brand_at(&index.brands, &groups, at) {
             reading.brands.insert(brand.clone());
+            reading.brand_corrected |= split[at..at + length]
+                .iter()
+                .any(|(group, _)| correction(group).is_some());
             if index.lacks_number(brand, &groups[at + length..]) {
                 reading.lacking.insert(brand.clone());
             }
-            if let Some(before) = reading.typed.last_mut() {
-                before.joined = false;
+            if brand_before.is_none()
+                && let Some(last) = reading.typed.last_mut()
+            {
+                last.joined = false;
+                last.brand_after = Some(brand.clone());
             }
+            brand_before = Some(brand.clone());
             at += length;
             continue;
         }
-        let (group, joined) = &split[at];
-        at += 1;
-        let correction = letters(group).and_then(|word| replaced.get(word));
-        if let Some(&word) = correction
-            && index.brands.contains(word)
-        {
-            reading.brands.insert(word.to_owned());
-            reading.brand_corrected = true;
-            if index.lacks_number(word, &groups[at..]) {
-                reading.lacking.insert(word.to_owned());
-            }
-            continue;
-        }
+        let group = &groups[at];
         if let Some(word) = letters(group)
             && listed(NOT_COVERED, word)
         {
             reading.not_covered.insert(word.to_owned());
         }
         reading.typed.push(Typed {
-            group: correction
-                .map_or_else(|| group.clone(), |&word| Group::Letters(word.to_owned())),
-            joined: *joined,
-            corrected: correction.is_some(),
+            group: group.clone(),
+            joined: split[at].1,
+            corrected: correction(&split[at].0).is_some(),
+            brand_before: brand_before.take(),
+            brand_after: None,
         });
+        at += 1;
     }
     reading
 }

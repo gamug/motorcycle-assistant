@@ -172,10 +172,8 @@ fn one_mistake_in_a_long_word_is_never_answered_at_once() {
     assert_none(&failures);
 }
 
-/// A brand that cannot be corrected is passed over, so the model alone may answer at once. It
-/// must never answer with another motorcycle.
 #[test]
-fn a_mistake_in_a_brand_never_answers_with_another_motorcycle() {
+fn one_mistake_in_a_long_word_of_a_brand_is_never_answered_at_once() {
     let catalog = catalog();
     let mut failures = Vec::new();
     for entry in catalog.entries() {
@@ -183,7 +181,7 @@ fn a_mistake_in_a_brand_never_answers_with_another_motorcycle() {
             for brand in mistaken(&entry.brand) {
                 let message = format!("{brand} {name}");
                 let result = catalog.resolve(&message);
-                if matches!(&result, Resolution::Match(id) if *id != entry.id) {
+                if matches!(result, Resolution::Match(_)) {
                     failures.push(format!("{message}: {result:?}"));
                 }
             }

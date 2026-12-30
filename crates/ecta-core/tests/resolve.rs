@@ -297,6 +297,109 @@ fn a_brand_that_is_not_covered_is_never_corrected() {
     check(&catalog, "vespa 150", Unknown);
 }
 
+/// The motorcycles of the examples of the later changes to rules 4, 6, 8 and 9.
+fn workshop() -> Catalog {
+    of(&[
+        ("KTM", "Duke 390"),
+        ("Bajaj", "Pulsar NS200"),
+        ("Bajaj", "Pulsar 180"),
+        ("Honda", "XR150L"),
+        ("Honda", "Wave NF100"),
+        ("Yamaha", "YZF-R15 (54C1)"),
+        ("Lumo", "Sierra 125"),
+        ("Lumo", "AK 125 SC Sierra"),
+        ("Lumo", "B15"),
+        ("Lumo", "R15 B"),
+        ("Tal-Vexon", "Cometa 90"),
+    ])
+}
+
+const DUKE: &str = "KTM-Duke 390";
+const NS200: &str = "Bajaj-Pulsar NS200";
+const P180: &str = "Bajaj-Pulsar 180";
+const XR: &str = "Honda-XR150L";
+
+#[test]
+fn words_may_stand_anywhere_when_candidates_are_looked_for() {
+    let catalog = workshop();
+    check(
+        &catalog,
+        "sierra 125",
+        choose(Incomplete, &["Lumo-Sierra 125", "Lumo-AK 125 SC Sierra"]),
+    );
+    check(&catalog, "b15", found("Lumo-B15"));
+    check(
+        &catalog,
+        "yamaha r15",
+        choose(Incomplete, &["Yamaha-YZF-R15 (54C1)"]),
+    );
+}
+
+#[test]
+fn a_word_of_a_brand_is_corrected() {
+    let catalog = workshop();
+    check(&catalog, "hondda xr150l", choose(Corrected, &[XR]));
+    check(
+        &catalog,
+        "tal vexxon cometa 90",
+        choose(Corrected, &["Tal-Vexon-Cometa 90"]),
+    );
+}
+
+#[test]
+fn an_ordinary_word_before_a_mention_can_be_its_brand() {
+    let catalog = workshop();
+    check(&catalog, "la onda xr150l", choose(Corrected, &[XR]));
+    check(&catalog, "la onda se corta en la duke 390", found(DUKE));
+    check(&catalog, "la onda duke 390", found(DUKE));
+}
+
+#[test]
+fn one_corrected_word_beside_another_mention_is_dropped() {
+    let catalog = workshop();
+    check(
+        &catalog,
+        "la duke 390 no prende, toca oprimir pulsra dos veces",
+        found(DUKE),
+    );
+    check(&catalog, "pulzar", choose(Corrected, &[P180, NS200]));
+    check(
+        &catalog,
+        "pulzar 200 o duke 390",
+        choose(Corrected, &[DUKE, NS200]),
+    );
+}
+
+#[test]
+fn a_repeated_mention_is_dropped() {
+    let catalog = workshop();
+    check(
+        &catalog,
+        "la pulsar ns200 no prende, la pulsar tiene chispa",
+        found(NS200),
+    );
+    check(
+        &catalog,
+        "pulsar ns200 o pulsar 200",
+        choose(Ambiguous, &[NS200]),
+    );
+}
+
+#[test]
+fn a_word_beside_the_brand_is_a_mention() {
+    let catalog = workshop();
+    check(
+        &catalog,
+        "honda wave",
+        choose(Incomplete, &["Honda-Wave NF100"]),
+    );
+    check(
+        &catalog,
+        "honda xr150l, revisar la wave del escape",
+        found(XR),
+    );
+}
+
 #[test]
 fn numbers_of_the_workshop_are_not_motorcycles() {
     let catalog = of(&[

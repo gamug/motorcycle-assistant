@@ -22,6 +22,16 @@ const GENERIC: &str = "access activ advance adventure africa baja best black bru
 const NOT_TYPOS: &str = "sonda sondas onda ondas ronda baja bajas bajan bajar bajo platino platinos \
     patina patinan bota botan";
 
+/// Brands the catalog does not have (rule 6). Naming one is an unknown mention.
+const NOT_COVERED: &str = "vespa piaggio peugeot guzzi agusta derbi gilera lambretta norton jawa \
+    ural gasgas sherco husaberg buell daelim hyosung lifan loncin zontes voge haojue jialing \
+    shineray";
+
+/// The numbers that, after a brand without them, stand for a motorcycle of it (rule 9).
+const MODEL_NUMBERS: std::ops::RangeInclusive<u32> = 50..=2500;
+/// The most letter groups between that brand and number.
+const BETWEEN: usize = 3;
+
 /// The longest span of rule 9, in groups.
 const SPAN: usize = 9;
 /// The most readings of a message with mistyped words (rule 8).
@@ -77,6 +87,8 @@ pub(super) struct Index {
     /// The brand of each entry, as one word.
     brand_of: Vec<String>,
     brands: HashSet<String>,
+    /// The numbers in the full names of each brand's entries.
+    brand_numbers: HashMap<String, HashSet<String>>,
     /// The number of groups of each model, for the order of candidates.
     model_length: Vec<usize>,
     /// Every letter group of a full name.
@@ -306,6 +318,8 @@ impl Index {
                 }
                 Group::Number(number) => {
                     self.numbers.insert(number.clone());
+                    let of_brand = self.brand_numbers.entry(self.brand_of[entry].clone());
+                    of_brand.or_default().insert(number.clone());
                 }
                 Group::Break => {}
             }
@@ -349,10 +363,29 @@ impl Index {
         words
     }
 
+    /// Whether the groups after a brand give it a number that none of its entries has (rule 9).
+    fn lacks_number(&self, brand: &str, after: &[Group]) -> bool {
+        for group in after.iter().take(BETWEEN + 1) {
+            match group {
+                Group::Letters(word) if !listed(STOP, word) => {}
+                Group::Number(number) => {
+                    return number.parse().is_ok_and(|n| MODEL_NUMBERS.contains(&n))
+                        && !self
+                            .brand_numbers
+                            .get(brand)
+                            .is_some_and(|numbers| numbers.contains(number));
+                }
+                _ => return false,
+            }
+        }
+        false
+    }
+
     /// The words and brands a typed word can be a mistake for, in alphabetical order.
     fn corrections(&self, word: &str) -> Vec<&str> {
         if listed(STOP, word)
             || listed(NOT_TYPOS, word)
+            || listed(NOT_COVERED, word)
             || self.words.contains(word)
             || self.joined.contains_key(word)
             || self.brands.contains(word)
@@ -382,6 +415,10 @@ struct Reading {
     typed: Vec<Typed>,
     brands: BTreeSet<String>,
     brand_corrected: bool,
+    /// The named brands followed by a number they do not have.
+    lacking: BTreeSet<String>,
+    /// The named brands of [`NOT_COVERED`].
+    not_covered: BTreeSet<String>,
 }
 
 /// What a mention of a motorcycle can be.
@@ -615,6 +652,10 @@ impl Resolver<'_> {
             for brand in &reading.brands {
                 mentions += 1;
                 outcome.inexact = true;
+                if reading.lacking.contains(brand) {
+                    outcome.unknown = true;
+                    continue;
+                }
                 outcome.corrected |= reading.brand_corrected;
                 let brand_of = self.index.brand_of.iter().enumerate();
                 outcome.entries.extend(
@@ -623,6 +664,12 @@ impl Resolver<'_> {
                         .map(|(entry, _)| entry),
                 );
             }
+        }
+        // Added after, so that a brand that is covered is still offered beside one that is not.
+        if !reading.not_covered.is_empty() {
+            mentions += reading.not_covered.len();
+            outcome.inexact = true;
+            outcome.unknown = true;
         }
         outcome.mentions = outcome.mentions.max(mentions);
     }
@@ -704,11 +751,16 @@ fn reading(
         typed: Vec::new(),
         brands: BTreeSet::new(),
         brand_corrected: false,
+        lacking: BTreeSet::new(),
+        not_covered: BTreeSet::new(),
     };
     let mut at = 0;
     while at < groups.len() {
         if let Some((length, brand)) = brand_at(&index.brands, groups, at) {
             reading.brands.insert(brand.clone());
+            if index.lacks_number(brand, &groups[at + length..]) {
+                reading.lacking.insert(brand.clone());
+            }
             if let Some(before) = reading.typed.last_mut() {
                 before.joined = false;
             }
@@ -723,7 +775,15 @@ fn reading(
         {
             reading.brands.insert(word.to_owned());
             reading.brand_corrected = true;
+            if index.lacks_number(word, &groups[at..]) {
+                reading.lacking.insert(word.to_owned());
+            }
             continue;
+        }
+        if let Some(word) = letters(group)
+            && listed(NOT_COVERED, word)
+        {
+            reading.not_covered.insert(word.to_owned());
         }
         reading.typed.push(Typed {
             group: correction
@@ -778,5 +838,27 @@ impl Catalog {
                 candidates: ids,
             },
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn no_brand_that_is_not_covered_is_in_the_catalog() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../catalog/catalog.json");
+        let text = std::fs::read_to_string(path).expect("the catalog");
+        let index = Catalog::from_json(&text).expect("a catalog").index;
+
+        let found: Vec<&str> = NOT_COVERED
+            .split_whitespace()
+            .filter(|&word| {
+                index.brands.contains(word)
+                    || index.words.contains(word)
+                    || index.joined.contains_key(word)
+            })
+            .collect();
+        assert!(found.is_empty(), "{found:?}");
     }
 }

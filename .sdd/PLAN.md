@@ -279,10 +279,10 @@ Rules of `resolve`
 3. Split into runs of letters and runs of digits, called groups. Delete "cc". A number followed by a unit becomes a break. Units: km kms mm cm nm kg kgf lb lbs psi bar rpm ohm ohms ml hz mil volt volts voltios amp amperios litros grados, and "v" after 5, 6, 9, 12, 14 or 24.
 4. A typed name is contained in a catalog name when its groups appear there in order; other groups may stand between them. One group may equal several consecutive groups on the other side (`vstrom`, `v strom`). Numbers are compared whole. So "pulsar 200" is also contained in "pulsar ns200", and Ecta asks.
 5. Full names are the model and each alias, without brand words. Text in parentheses is part of the name.
-6. A brand is recognized over one or two groups (`can am`), applies to the whole message, and filters the candidates.
+6. A brand is recognized over one or two groups (`can am`), applies to the whole message, and filters the candidates. NOT_COVERED lists brands that the catalog does not have: vespa piaggio peugeot guzzi agusta derbi gilera lambretta norton jawa ural gasgas sherco husaberg buell daelim hyosung lifan loncin zontes voge haojue jialing shineray. Each is an unknown mention and is never corrected. A test fails when one of them is a brand or a word in the catalog.
 7. STOP words never start a name, unless typed joined to the next group, directly or with a hyphen, as in "en125" and "e-storm": a y o u e de del en el la lo al es se le me un que con por sin no si su mi us on or be to of in is it para una los las ya va da ni tu te ha he. GENERIC words do not identify a family alone: access activ advance adventure africa baja best black brute caliber carburada cargo city classic click dash dawn deluxe digital downtown dream dynamic elite enduro evolution excel explorer falcon flex force glamour king komfort lead like mach magna monster motorcycle movie naked neon new next passion platino quad rocket runner scooter special sport star storm super switch tank thriller tiger titan titanium track twin twins volta wave wind. A family word is any other catalog letter group of 4 or more letters. A code is a catalog letter group of 1 to 3. A typed group that equals several consecutive groups of a catalog name counts as those groups, so "vstrom" has the family word "strom". Any other letter group, such as "cbz", is neither: it cannot start a mention, and joins one only through the extension in rule 9.
 8. Correction applies to a typed letter group that is not a STOP word, a catalog word, joined catalog words or a brand. Its target is a catalog word or brand of 5 or more letters. Both are folded (ll to y, z to s, v to b), then may differ by at most one insertion, deletion, substitution or swap of neighbours. Correction runs before rule 9: the corrected word replaces the typed one and can start a mention, so "pulzar" alone offers every Pulsar. A mention with a corrected word or a corrected brand is corrected. When several corrections are possible, rules 9 and 10 run for each, up to 8 in alphabetical order, and their candidates are joined. Codes and numbers are never corrected. NOT_TYPOS lists workshop words that are never corrected: sonda sondas onda ondas ronda baja bajas bajan bajar bajo platino platinos.
-9. Scan from left to right. Take the longest span of up to 9 groups contained in a name, then extend it over following numbers, letter groups of 1 or 2 letters that are not STOP words, and codes of 3. It is a mention when it has a family word; or equals a full name, is not one GENERIC word, and has letters and digits or at least 4 characters; or has a number and at least 2 letters; or a brand is named and it is a number of 50 or more that an entry of that brand has, equals a full name, or has letters contained in a name. A brand with no other mention is a mention of every entry of that brand.
+9. Scan from left to right. Take the longest span of up to 9 groups contained in a name, then extend it over following numbers, letter groups of 1 or 2 letters that are not STOP words, and codes of 3. It is a mention when it has a family word; or equals a full name, is not one GENERIC word, and has letters and digits or at least 4 characters; or has a number and at least 2 letters; or a brand is named and it is a number of 50 or more that an entry of that brand has, equals a full name, or has letters contained in a name. A brand with no other mention is a mention of every entry of that brand. When a named brand is followed by a number from 50 to 2500 that none of its entries has, with at most 3 letter groups between them and no STOP word, break or other number, the brand and that number are an unknown mention instead of a mention of every entry.
 10. Find the candidates of a mention with the first step that gives any:
     a. the entries whose names contain the mention, filtered by the named brand;
     b. only if the mention has a family word: the entries of any brand whose names contain the mention, as corrected;
@@ -294,7 +294,9 @@ Rules of `resolve`
 
 Examples of rules 9 and 10
 - "pulsar nz200": step c, every Pulsar with a 200.
-- "honda cbz 250": "cbz" is skipped; step a, the Hondas with a 250. If there are none, every Honda is offered.
+- "honda cbz 250": "cbz" is skipped; step a, the Hondas with a 250. If there are none, it is unknown.
+- "honda 333": unknown. "mi honda no prende hace 60 dias": every Honda, if none has a 60, because "no" stands between.
+- "vespa 150": unknown. "vespa 150 o pulsar 200 ug": a choice, because one of the two is not covered.
 - "honda xt 250": step d, the Hondas with a 250 and the Yamaha XT250.
 - "yamaha pulsar 200 ug": step b, the Bajaj Pulsar 200 UG, to confirm.
 - "honda 250": the same as "honda cbz 250"; no other brand is offered.
@@ -312,11 +314,12 @@ Accuracy
 - A labelled question holds the message and the expected result. `Match`, `Unknown` and `NotNamed` are correct when equal. `Choose` is correct when every expected entry is offered.
 - At least 95 of the 100 are correct, and none gives a `Match` to a wrong motorcycle. The report gives the first score, before any change made because of the set, and the final one.
 - The 100 questions are written by an agent and are provisional. A score of 95 closes the Work Item, but does not show how real mechanics type.
+- After reading the questions about motorcycles that are not covered, and before `resolve` was written, the Manager changed rules 6 and 9. The first score is measured without those two changes. The final score is therefore not independent for that group.
 
 Risks
 - The word lists are tuned to known sentences. Mitigation: the labelled questions are written before the matching code by another agent, which does not read these rules.
 - A wrong web page settles a name wrongly. Mitigation: each decision records its evidence, and one that is not clear goes to the owner.
-- A name that is not in the catalog and has no known brand, such as "vespa 150", or a short one such as "r15", gives `NotNamed`. In an open conversation the app could then answer for the previous motorcycle. WI-017 must settle this.
+- A name that is not in the catalog and has no brand in the catalog or in NOT_COVERED, such as "primavera 150", or a short one such as "r15", gives `NotNamed`. In an open conversation the app could then answer for the previous motorcycle. WI-017 must settle this.
 
 Rollout and rollback
 - Nothing ships to users. A pull request is rolled back by reverting it. IDs become permanent when WI-010 ingests the first manual.
@@ -465,7 +468,7 @@ Also delivers: answers are in the chosen language, and the cost per question is 
 
 Also delivers: a follow-up question reuses the motorcycle of its conversation (`UC-001-ALT1`), and the latency targets (first checked part of the answer within 5 s, full answer within 30 s, 95th percentile) are measured.
 
-Open for the planning pull request: `NotNamed` also covers motorcycles the catalog does not know, such as "vespa 150". Decide how a follow-up question avoids reusing the previous motorcycle in that case.
+Open for the planning pull request: `NotNamed` also covers motorcycles the catalog does not know when no brand is named, such as "primavera 150". Decide how a follow-up question avoids reusing the previous motorcycle in that case.
 
 Input from the LLM spike (`docs/spikes/llm-streaming.md`), for the planning pull request:
 

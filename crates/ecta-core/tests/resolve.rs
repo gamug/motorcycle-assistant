@@ -113,9 +113,6 @@ fn a_brand_alone_offers_all_its_motorcycles() {
         "mi kestrel no prende hace 3 dias",
         "que liquido dot 4 usa mi kestrel",
         "aceite sae 90 para kestrel",
-        "kestrel 999",
-        // No name has "zz" or 500, so there is no mention.
-        "kestrel zz 500",
     ] {
         check(
             &catalog,
@@ -203,6 +200,8 @@ fn a_motorcycle_that_is_not_covered_is_unknown() {
         "trail 205",
         "norvik trail 205",
         "kestrel sport zz 500",
+        "kestrel 999",
+        "kestrel zz 500",
         "ks 150",
         "kestrel sport 999",
     ] {
@@ -213,6 +212,89 @@ fn a_motorcycle_that_is_not_covered_is_unknown() {
         "ks 400 y trail 205",
         choose(Ambiguous, &[KESTREL_400]),
     );
+}
+
+/// Brands and models as in the examples of rules 9 and 10. No Honda has a 250.
+fn examples() -> Catalog {
+    of(&[
+        ("Honda", "CB190R"),
+        ("Honda", "Wave 110"),
+        ("Bajaj", "Pulsar 200 UG"),
+        ("Yamaha", "XT250"),
+    ])
+}
+
+const CB: &str = "Honda-CB190R";
+const WAVE: &str = "Honda-Wave 110";
+const PULSAR: &str = "Bajaj-Pulsar 200 UG";
+
+#[test]
+fn a_brand_and_a_number_it_does_not_have_are_unknown() {
+    let catalog = examples();
+    for message in [
+        "honda 250",
+        "honda cbz 250",
+        "honda 333",
+        "honda-333",
+        "honda 333cc",
+        "honda 50",
+        "honda 2500",
+        "honda aa bb cc dd 333",
+        "honda aa bb dd 333",
+        "hnoda 333",
+    ] {
+        check(&catalog, message, Unknown);
+    }
+    check(&catalog, "honda cbz 190", choose(Incomplete, &[CB]));
+    check(
+        &catalog,
+        "yamaha pulsar 200 ug",
+        choose(Corrected, &[PULSAR]),
+    );
+}
+
+#[test]
+fn a_number_apart_from_the_brand_leaves_it_alone() {
+    let catalog = examples();
+    for message in [
+        "mi honda no prende hace 60 dias",
+        "mi honda no prende hace 3 dias",
+        "honda 49",
+        "honda 2501",
+        "honda aa bb dd ee 333",
+        "honda, 333",
+        "honda de 333",
+        "honda 12 v 333",
+        "333 honda",
+    ] {
+        check(&catalog, message, choose(Incomplete, &[WAVE, CB]));
+    }
+}
+
+#[test]
+fn a_brand_that_is_not_covered_is_unknown() {
+    let catalog = examples();
+    for message in [
+        "vespa 150",
+        "mi vespa no prende",
+        "moto guzzi v7",
+        "gasgas 300",
+    ] {
+        check(&catalog, message, Unknown);
+    }
+    check(
+        &catalog,
+        "vespa 150 o pulsar 200 ug",
+        choose(Ambiguous, &[PULSAR]),
+    );
+    check(&catalog, "vespa o honda", choose(Ambiguous, &[WAVE, CB]));
+}
+
+#[test]
+fn a_brand_that_is_not_covered_is_never_corrected() {
+    // "vespa" is one letter from "vespx".
+    let catalog = of(&[("Lumo", "Vespx 150")]);
+    check(&catalog, "vespa 150", Unknown);
 }
 
 #[test]

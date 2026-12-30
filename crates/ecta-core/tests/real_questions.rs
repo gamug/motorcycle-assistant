@@ -91,7 +91,7 @@ fn the_questions_are_complete_and_agree_with_the_catalog() {
 /// The exit criterion of WI-009: at least 95 of the 100 are resolved as labelled, and none is
 /// answered at once about a motorcycle it does not expect.
 #[test]
-#[ignore = "below the exit criterion of WI-009: the first score was 85 of 100, with no wrong Match"]
+#[ignore = "below the exit criterion of WI-009: the first score was 85 of 100 and the score after the changes to rules 6 and 9 is 87, with no wrong Match"]
 fn at_least_95_questions_are_resolved_as_labelled_and_none_wrongly_at_once() {
     let catalog = Catalog::from_json(&read("catalog.json")).expect("a catalog the loader accepts");
     let file: Questions = serde_json::from_str(&read("questions.json")).expect("questions");

@@ -3,3 +3,10 @@
 scripts/hooks/* text eol=lf
 # Built into the program byte for byte; their checksums are stored in each database
 *.sql text eol=lf
+# Prettier checks for LF line endings.
+app/**/*.css text eol=lf
+app/**/*.html text eol=lf
+app/**/*.js text eol=lf
+app/**/*.json text eol=lf
+app/**/*.svelte text eol=lf
+app/**/*.ts text eol=lf

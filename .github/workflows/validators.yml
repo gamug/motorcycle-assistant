@@ -23,6 +23,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The downloaded crates and the compiled dependencies, so that a run does not rebuild Tauri.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+
       - name: Install gitleaks
         shell: bash
         run: |
@@ -44,11 +55,7 @@ jobs:
             https://github.com/rustsec/rustsec/releases/download/cargo-audit%2Fv0.23.0/cargo-audit-x86_64-pc-windows-msvc-v0.23.0.zip
           echo "aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4  $zip" | sha256sum -c
           7z e -bso0 -o"$(cygpath -w "$RUNNER_TEMP/bin")" "$(cygpath -w "$zip")" cargo-audit.exe -r
-          if [ -f app/package.json ]; then
-            npm --prefix app ci
-          else
-            echo "SKIPPED (no app/package.json yet): npm ci"
-          fi
+          npm --prefix app ci
 
       - name: Quality gates
         shell: bash

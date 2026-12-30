@@ -34,7 +34,7 @@ Left open:
 - LLM streaming: a real Ctrl+C was not tried (the tests interrupt with a timer); 401, 402, 429 and loss of the network were seen only against a local server or a closed port; whether DeepSeek stops billing a cancelled request, and what it billed for the run, were not checked.
 - LLM streaming: the real run was made before the last code change and not repeated, because 11 of the 30 approved calls remain and a full run needs 19.
 - CI does not build or test the spike workspace.
-- The libraries tried by the spikes need their own ADR before the product uses them.
+- The libraries tried by the spikes (ONNX Runtime, PDFium and the others) and the embedding model `multilingual-e5-small` need their own ADR before the product uses them, and their licences were not reviewed.
 
 ## WI-007 — Design the interface with the user
 

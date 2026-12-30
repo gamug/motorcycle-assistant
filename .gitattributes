@@ -3,6 +3,8 @@
 scripts/hooks/* text eol=lf
 # Built into the program byte for byte; their checksums are stored in each database
 *.sql text eol=lf
+# Built into each program: UTF-8 with LF line endings (adr-017)
+catalog/*.json text eol=lf
 # Prettier checks for LF line endings.
 app/**/*.css text eol=lf
 app/**/*.html text eol=lf

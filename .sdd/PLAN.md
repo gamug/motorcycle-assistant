@@ -237,7 +237,7 @@ Rollout and rollback
 **Depends on:** WI-008  
 **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03  
 **Interface work:** none  
-**Status:** pending
+**Status:** in progress
 
 Build the versioned catalog from a draft generated from `brand.json`, review it, and resolve names and aliases to entries or candidates.
 
@@ -260,7 +260,7 @@ Scope
 Catalog file
 - `catalog/catalog.json` has `schema` (1), `version` (starts at 1) and `entries` sorted by `id`. Each entry has `id`, `brand`, `model`, `aliases` and `sources`. It is UTF-8 with LF line endings.
 - `id` is readable, such as `bajaj-pulsar-ns200`, and stays a plain string, as in `Scope` and `Manual`.
-- `sources` holds the brand and model names of the old list. WI-010 links manuals to entries through them, so no manual file name is committed.
+- `sources` holds the brand and model names of the old list, as `{"brand": ..., "model": ...}` objects. WI-010 links manuals to entries through them, so no manual file name is committed.
 - Loading refuses an unknown field or schema, an empty text, a repeated `id` or source within an entry, and two entries whose names or aliases are equal after rule 1 and rule 3. Errors name the entry and follow the `thiserror` pattern.
 - Two motorcycles in one old name become two entries with the same source.
 - The 16 general-course entries are not motorcycles. They stay out of the catalog and are counted in the report; WI-010 marks their manuals as `general`.

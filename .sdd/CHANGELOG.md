@@ -20,7 +20,7 @@ Closed Work Items, newest first. The change that finishes a Work Item's last tas
 - **FR:** FR-002
 - **Tasks:** TASK-028, TASK-029, TASK-030, TASK-031
 - **Acceptance criteria:** AC-FR002-01, AC-FR002-02, AC-FR002-03
-- **PRs:** #17, #18, #19, #20
+- **PRs:** #17, #18, #19, #20, #21
 - **Completed:** 2026-12-30
 - **Evidence:** on 2026-12-30, 209 workspace tests pass, among them the accuracy test on `catalog/questions.json`: 96 of 100 correct, 0 `Match` to a motorcycle that is not expected. The scores were 85, 87, 93 and 96; only the first is independent, because the rules and lists changed after it, after questions or failures had been read. The questions are invented and agent-written. `docs/catalog.md` holds the catalog counts, what each step changed and the word-list additions. The pull request of TASK-031 is not yet numbered; add its number to `PRs`.
 

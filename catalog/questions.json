@@ -856,7 +856,8 @@
       "expected": {
         "result": "choose",
         "entries": [
-          "suzuki-gixxer-fi"
+          "suzuki-gixxer-fi",
+          "suzuki-gsx150-gixxer"
         ]
       }
     },
@@ -1076,17 +1077,22 @@
       "id": "q085",
       "category": "wrong_code",
       "author": "agent",
-      "message": "Triumph Tiger 900 air filter replacement steps",
+      "message": "BMW R1100RX fuel injector cleaning, what pressure should I see?",
       "expected": {
-        "result": "unknown",
-        "entries": []
+        "result": "choose",
+        "entries": [
+          "bmw-r1100gs",
+          "bmw-r1100r",
+          "bmw-r1100rs",
+          "bmw-r1100rt"
+        ]
       }
     },
     {
       "id": "q086",
       "category": "wrong_code",
       "author": "agent",
-      "message": "suzuki gsxr 1100 carburacion, numero de chiclers",
+      "message": "akt ttr 170 medida de chicler y altura de flotador",
       "expected": {
         "result": "unknown",
         "entries": []

@@ -72,3 +72,31 @@ The owner left these out. Ecta does not use their manuals until their motorcycle
 | BMW | 650 | 1 | Only a number: BMW has several 650 motorcycles |
 | Honda | none | 1 | No model |
 | Longjia | motorcycle | 2 | Not a model name |
+
+## Accuracy of name resolution
+
+`resolve` is measured on the 100 questions of `catalog/questions.json`, with the test `real_questions` of `ecta-core`. The questions are invented and were written by an agent, so they do not show how mechanics type. WI-011 measures again with real questions.
+
+A question is correct when the result is the labelled one; a choice is correct when it offers every expected motorcycle.
+
+| Step | Correct of 100 | `Match` to a motorcycle that is not expected |
+|---|---|---|
+| First score, with the rules as designed | 85 | 0 |
+| Rules 6 and 9 changed, after reading the questions about motorcycles that are not covered | 87 | 0 |
+| Rules 4, 6, 8 and 9 changed, after reading the failed questions | 93 | 0 |
+| Well-known models that the catalog does not have added | 96 | 0 |
+
+Only the first score is uninfluenced by the questions. Each later one comes after someone read questions or failures, so it is not an independent measure.
+
+Four questions still fail:
+
+- "super tenere 1200" does not offer "XT1200Z (23P1)" and "(23PB)", whose names lack "Super Tenere".
+- "flex 125" answers "Flex 125" at once, and the label also expects "Flex Cyclone", whose name has no 125. The table does not count it in its last column, because the answered motorcycle is one of the expected ones.
+- "gixer fi" does not offer "GSX150 Gixxer", whose name has no "fi".
+- "Gold Wing GL1800" is not covered, but Honda has another 1800, which is offered to confirm.
+
+### Words added to the lists
+
+- **NOT_TYPOS**, ordinary words that are never corrected: `patina`, `patinan`, `bota` and `botan` were added before the first score, because workshop sentences without a motorcycle were corrected to names. The list of rule 8 as it is now came with the third step.
+- **NOT_COVERED**, brands that the catalog does not have: the list of rule 6, added with the second step.
+- **NOT_COVERED_MODELS**, models that the catalog does not have: the fourth step, a list written by an agent that had not seen the questions. Of its 78 words, `africatwin` and `superduke` were removed, because the catalog has "Africa Twin" and "Super Duke". The other 76 are in `crates/ecta-core/src/catalog/resolve.rs`.

@@ -30,6 +30,17 @@ const NOT_COVERED: &str = "vespa piaggio peugeot guzzi agusta derbi gilera lambr
     ural gasgas sherco husaberg buell daelim hyosung lifan loncin zontes voge haojue jialing \
     shineray";
 
+/// Well-known models the catalog does not have (rule 6), listed by an agent that had not seen the
+/// labelled questions. Naming one is an unknown mention.
+const NOT_COVERED_MODELS: &str = "transalp forza goldwing supra varadero fireblade deauville fazer aerox virago \
+    cygnus dragstar fascino scorpio passol eliminator zephyr burgman hayate hayabusa katana \
+    marauder skywave vanvan avenis rouser chetak kristal destini jupiter scooty starcity radeon \
+    supermoto freeride grandink maxxer sento joymax maxsym symba leoncino imperiale \
+    ninet xcountry xchallenge softail fatboy roadking panamerica nightster fortyeight vegas \
+    highball bonneville speedmaster thruxton daytona ryker panigale multistrada diavel \
+    hypermotard streetfighter xdiavel vitpilen svartpilen norden tuono tuareg dorsoduro scarabeo \
+    caponord thunderbird supermeteor superlight";
+
 /// The numbers that, after a brand without them, stand for a motorcycle of it (rule 9).
 const MODEL_NUMBERS: std::ops::RangeInclusive<u32> = 50..=2500;
 /// The most letter groups between that brand and number.
@@ -452,6 +463,7 @@ impl Index {
         if listed(STOP, word)
             || listed(NOT_TYPOS, word)
             || listed(NOT_COVERED, word)
+            || listed(NOT_COVERED_MODELS, word)
             || self.words.contains(word)
             || self.joined.contains_key(word)
             || self.brands.contains(word)
@@ -714,6 +726,21 @@ impl Resolver<'_> {
         let mut at = 0;
         while at < typed.len() {
             let first = &typed[at];
+            // Rule 6: a model that is not covered, with the numbers and codes after it.
+            if letters(&first.group).is_some_and(|w| listed(NOT_COVERED_MODELS, w)) {
+                let end = ends[at + 1];
+                found_here.push(Mention {
+                    groups: typed[at..end].iter().map(|t| t.group.clone()).collect(),
+                    found: Found {
+                        unknown: true,
+                        ..Found::default()
+                    },
+                    corrected: reading.brand_corrected,
+                    exact: false,
+                });
+                at = end;
+                continue;
+            }
             let stopped = !first.joined && letters(&first.group).is_some_and(|w| listed(STOP, w));
             let span = if stopped { 0 } else { self.span(typed, at) };
             if span == 0 {
@@ -989,17 +1016,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn no_brand_that_is_not_covered_is_in_the_catalog() {
+    fn nothing_listed_as_not_covered_is_in_the_catalog() {
         let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../catalog/catalog.json");
         let text = std::fs::read_to_string(path).expect("the catalog");
         let index = Catalog::from_json(&text).expect("a catalog").index;
 
         let found: Vec<&str> = NOT_COVERED
             .split_whitespace()
+            .chain(NOT_COVERED_MODELS.split_whitespace())
             .filter(|&word| {
                 index.brands.contains(word)
                     || index.words.contains(word)
                     || index.joined.contains_key(word)
+                    || index.brand_words.contains(word)
             })
             .collect();
         assert!(found.is_empty(), "{found:?}");

@@ -401,6 +401,31 @@ fn a_word_beside_the_brand_is_a_mention() {
 }
 
 #[test]
+fn a_model_that_is_not_covered_is_unknown_with_what_follows_it() {
+    let catalog = of(&[("Yamaha", "NMAX155"), ("Bajaj", "Pulsar 200 UG")]);
+    for message in [
+        "yamaha aerox 155",
+        "aerox 155",
+        "mi yamaha aerox no prende",
+        "forza 300 abs",
+    ] {
+        check(&catalog, message, Unknown);
+    }
+    check(
+        &catalog,
+        "aerox 155 o pulsar 200 ug",
+        choose(Ambiguous, &["Bajaj-Pulsar 200 UG"]),
+    );
+}
+
+#[test]
+fn a_model_that_is_not_covered_is_never_corrected() {
+    // "aerox" is one letter from "aerux".
+    let catalog = of(&[("Lumo", "Aerux 150")]);
+    check(&catalog, "aerox 150", Unknown);
+}
+
+#[test]
 fn numbers_of_the_workshop_are_not_motorcycles() {
     let catalog = of(&[
         ("Lumo", "RS 40"),

@@ -135,12 +135,23 @@ The root `Cargo.toml` is a workspace; shared dependency versions are in its `[wo
 
 ## Spikes
 
-The reports are in `docs/spikes/`. The spikes need PDFium and Tesseract, and their tests run only by hand:
+The reports are in `docs/spikes/`. The tests of the spikes run only by hand. The PDF and OCR spike needs PDFium and Tesseract; the embeddings spike needs its downloaded model, and its build takes a prebuilt ONNX Runtime from the internet unless it is already cached.
 
 ```bash
 cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr
+cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings
 cargo audit --file crates/spikes/Cargo.lock
 ```
+
+The embeddings spike downloads its model once (about 490 MB, into the Git-ignored `vendor/`), then embeds invented text without the network and saves the vectors in `data/spike-embeddings/`:
+
+```bash
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings -- download  # fetch or continue
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings -- status    # how far the download is
+cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-embeddings              # embed
+```
+
+`download` takes `--restart`, `--bars` and `--no-bars`, with the same meaning as below.
 
 The PDF and OCR spike reads the manuals in `input/` and saves counts in `data/spike-pdf-ocr/`, both Git-ignored. It is a long process (4 to 8 minutes):
 

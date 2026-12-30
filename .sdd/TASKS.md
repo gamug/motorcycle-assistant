@@ -81,7 +81,7 @@ When `.sdd/constitution.md` has an "Agent tiers" section, every task added for `
 
 ### TASK-026 — Spike local embeddings
 
-- [ ] **Done**
+- [x] **Done**
 - **Work Item:** WI-008
 - **Depends on:** TASK-025
 - **Acceptance criteria:** AC-FR020-01

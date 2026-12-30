@@ -1,12 +1,14 @@
 //! The long-process rules, on the program itself. The input folder holds only copies of the
 //! invented PDF, never a manual.
 
+use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use serde_json::Value;
 use tempfile::{TempDir, tempdir};
 
 /// A file name that must appear in nothing the program writes.
@@ -126,18 +128,21 @@ fn a_stopped_run_resumes_to_the_results_of_an_uninterrupted_one() {
     succeed(&mut fixture.spike("killed", &[]));
     assert_eq!(fixture.results("killed", "run-001"), expected);
 
-    // From another working folder, with other line-ending and locale settings.
+    // From another working folder, with the other line ending in the one text file the program
+    // reads: the tag beside the PDFium library. Its other inputs are binary.
     let elsewhere = tempdir().expect("a folder");
+    let library = crlf_pdfium(elsewhere.path());
     succeed(
         fixture
             .spike("elsewhere", &["--bars"])
             .current_dir(elsewhere.path())
-            .env("GIT_CONFIG_COUNT", "1")
-            .env("GIT_CONFIG_KEY_0", "core.autocrlf")
-            .env("GIT_CONFIG_VALUE_0", "true")
-            .env("LANG", "es_ES.UTF-8"),
+            .arg("--pdfium")
+            .arg(&library),
     );
     assert_eq!(fixture.results("elsewhere", "run-001"), expected);
+    // And a run saved with one line ending continues with the other.
+    succeed(fixture.spike("whole", &[]).arg("--pdfium").arg(&library));
+    assert_eq!(fixture.results("whole", "run-001"), expected);
     assert!(!expected.contains(&b'\r'));
 
     // Nothing written or printed names a file or repeats text of a page.
@@ -149,7 +154,44 @@ fn a_stopped_run_resumes_to_the_results_of_an_uninterrupted_one() {
     for key in ["\"M01\"", "\"M02\"", "\"invented\"", "mean_confidence"] {
         assert!(written.contains(key), "{key} is missing");
     }
-    assert!(!written.contains("_ms"), "timings are not a result");
+    // Only these names are in a result, so no timing is.
+    let allowed = "accented accented_found accented_total accuracy capped char_percent chars \
+                   counts digits documents dpi duplicates files_skipped image_percent images \
+                   invented kind languages letters lines lines_kept lines_total low_words M01 \
+                   M02 mean_confidence needs_ocr numbers_found numbers_total ocr page pages \
+                   pages_total sha256 text text_accuracy unmapped words";
+    let allowed: BTreeSet<&str> = allowed.split_whitespace().collect();
+    let mut names = BTreeSet::new();
+    keys(&serde_json::from_str(&written).expect("JSON"), &mut names);
+    let unknown: Vec<&String> = names
+        .iter()
+        .filter(|name| !allowed.contains(name.as_str()))
+        .collect();
+    assert!(unknown.is_empty(), "not a result: {unknown:?}");
+}
+
+/// Every name of every object in a JSON value.
+fn keys(value: &Value, into: &mut BTreeSet<String>) {
+    match value {
+        Value::Object(object) => {
+            for (name, value) in object {
+                into.insert(name.clone());
+                keys(value, into);
+            }
+        }
+        Value::Array(items) => items.iter().for_each(|item| keys(item, into)),
+        _ => {}
+    }
+}
+
+/// A copy of the PDFium library whose tag file ends its line with CR and LF.
+fn crlf_pdfium(folder: &Path) -> PathBuf {
+    let vendor = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../vendor/pdfium");
+    let library = folder.join("pdfium.dll");
+    fs::copy(vendor.join("pdfium.dll"), &library).expect("copies");
+    let tag = fs::read_to_string(vendor.join(".tag")).expect("the tag");
+    fs::write(folder.join(".tag"), format!("{}\r\n", tag.trim())).expect("writes");
+    library
 }
 
 #[test]

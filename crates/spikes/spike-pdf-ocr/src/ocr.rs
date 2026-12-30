@@ -83,6 +83,8 @@ enum Fault {
     /// It ended without an exit code of its own, which another attempt may survive.
     Crashed,
     Pipe,
+    /// It wrote more than one page can hold.
+    TooMuch,
 }
 
 impl Fault {
@@ -92,13 +94,14 @@ impl Fault {
             Self::Refused => "ocr.refused",
             Self::Crashed => "ocr.crashed",
             Self::Pipe => "ocr.pipe",
+            Self::TooMuch => "ocr.too_much_output",
         }
     }
 
     fn verdict(&self) -> Verdict {
         let failure = match self {
             Self::NotStarted => Failure::Unavailable,
-            Self::Refused => Failure::Refused,
+            Self::Refused | Self::TooMuch => Failure::Refused,
             Self::Crashed | Self::Pipe => Failure::Busy,
         };
         Verdict {
@@ -133,7 +136,7 @@ impl Tesseract {
     }
 
     async fn call(&self, args: &[&str], input: &[u8]) -> Result<String, &'static str> {
-        let attempt = || run(&self.exe, args, input);
+        let attempt = || run(&self.exe, args, input, MAX_OUTPUT);
         self.resilient
             .run("ocr.tesseract", Fault::verdict, attempt)
             .await
@@ -175,7 +178,7 @@ impl Tesseract {
     }
 }
 
-async fn run(exe: &Path, args: &[&str], input: &[u8]) -> Result<String, Fault> {
+async fn run(exe: &Path, args: &[&str], input: &[u8], most: u64) -> Result<String, Fault> {
     let mut child = Command::new(exe)
         .args(args)
         .env("OMP_THREAD_LIMIT", THREADS)
@@ -196,13 +199,42 @@ async fn run(exe: &Path, args: &[&str], input: &[u8]) -> Result<String, Fault> {
         let _ = stdin.write_all(input).await;
     };
     let mut output = Vec::new();
-    let mut limited = stdout.take(MAX_OUTPUT);
-    let (_, read) = tokio::join!(write, limited.read_to_end(&mut output));
-    read.map_err(|_| Fault::Pipe)?;
+    let drain = async {
+        let mut stdout = stdout;
+        (&mut stdout).take(most).read_to_end(&mut output).await?;
+        // The rest is read and thrown away, so that the program can end.
+        tokio::io::copy(&mut stdout, &mut tokio::io::sink()).await
+    };
+    let (_, beyond) = tokio::join!(write, drain);
+    let beyond = beyond.map_err(|_| Fault::Pipe)?;
     let status = child.wait().await.map_err(|_| Fault::Pipe)?;
     match status.code() {
+        Some(0) if beyond > 0 => Err(Fault::TooMuch),
         Some(0) => String::from_utf8(output).map_err(|_| Fault::Refused),
         Some(1) => Err(Fault::Refused),
         _ => Err(Fault::Crashed),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A program that writes far more than the limit, and more than a pipe holds.
+    #[tokio::test]
+    async fn too_much_output_is_refused_and_not_left_to_the_time_limit() {
+        let folder = std::env::temp_dir().join(format!("spike-ocr-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).expect("creates");
+        let file = folder.join("chatty.txt");
+        std::fs::write(&file, vec![b'a'; 4 * 1024 * 1024]).expect("writes");
+        let path = file.to_str().expect("a UTF-8 path");
+        let cmd = Path::new("cmd.exe");
+        let limit = Duration::from_secs(20);
+        let args = ["/c", "type", path];
+        let call = run(cmd, &args, &[], 1024);
+        let result = tokio::time::timeout(limit, call).await;
+        std::fs::remove_dir_all(&folder).expect("removes");
+        let fault = result.expect("it ended by itself").map(|out| out.len());
+        assert_eq!(fault.map_err(Fault::code), Err("ocr.too_much_output"));
     }
 }

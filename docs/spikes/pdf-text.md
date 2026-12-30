@@ -19,10 +19,11 @@ The same command resumes a stopped run. Changed inputs, versions or settings sto
 
 | Item | Version | SHA-256 |
 | :--- | :--- | :--- |
-| `pdfium-render` | 0.9.8, `pdfium_8179` bindings | `crates/spikes/Cargo.lock` |
+| `pdfium-render` crate | 0.9.8, `pdfium_8179` bindings | `f47347da074ecde615df259c123f1c3251ba5f5b518fbf4b011e28174320efa0` |
 | `pdfium.dll` | chromium/8244 | `f8cea576810eeec19bb58c26a9119759c50d9e418d6be39057e6b1437ef7f760` |
-| Spike pipeline | 1 | |
 | Invented PDF, 17 pages | made by the spike | `d45838e62a3c89107446e61879b13a4b5c98278dfa87536ffa1cbfb6f3427dbc` |
+
+The crate's hash is its checksum in `crates/spikes/Cargo.lock`. The spike records its own pipeline version, 1, with the saved progress.
 
 Manuals, named by the order of their SHA-256:
 
@@ -100,13 +101,15 @@ The share of the page under images does not work as the test: on M01, and on 2 o
 
 ### Speed
 
-Text extraction took 0.7 s for the 203 manual pages and the 17 invented ones: about 3 ms a page, 47 ms at most. This does not include opening and hashing the documents. Extraction is not what limits ingestion; OCR is ([ocr.md](ocr.md)).
+Text extraction took 0.3 to 0.7 s for the 203 manual pages and the 17 invented ones, in three runs: 1.5 to 3 ms a page, 47 ms at most. This does not include opening and hashing the documents. Extraction is not what limits ingestion; OCR is ([ocr.md](ocr.md)).
 
 ## Result
 
 PDFium through `pdfium-render` 0.9.8 is fit for the text layer: exact characters and accents, fast, and a reliable test for pages without text. It does not give reading order.
 
-The result file of the run, which was stopped by a crash of Windows after 8 of 220 pages and resumed with the same command, is byte-identical to that of a second, uninterrupted run from another working folder with other line-ending settings (SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`). The uninterrupted run took 8.2 minutes.
+The result file of the run, which was stopped by a crash of Windows after 8 of 220 pages and resumed with the same command, is byte-identical to that of a second, uninterrupted run from another working folder (SHA-256 `3314dc966c6dbe6e8f837c666fb382a649e44cbfbda31f2356145a48943abff0`). The uninterrupted run took 8.2 minutes. A later one, with the final code, took 4.0 minutes and gave the same file.
+
+The program reads no line-ending setting: the manuals and PDFium are binary, and it writes its files with LF. So the runs on the sample varied only the working folder. The tests also end the one text file it reads, PDFium's tag file, with CR and LF, and get the same results.
 
 ## What WI-010 should do
 

@@ -58,6 +58,8 @@ fn the_tsv_of_tesseract_becomes_lines_and_confidence() {
     assert_eq!(read.text, "uno dos\ntres");
     assert_eq!((read.words, read.low_words), (3, 1));
     assert_eq!(read.mean_confidence, Some(73.5));
+    // Tesseract on Windows may end its lines either way.
+    assert_eq!(parse_tsv(&tsv.replace('\n', "\r\n")), read);
     assert_eq!(parse_tsv("").mean_confidence, None);
 }
 

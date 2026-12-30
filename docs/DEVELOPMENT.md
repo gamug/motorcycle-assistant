@@ -142,18 +142,18 @@ cargo test --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr
 cargo audit --file crates/spikes/Cargo.lock
 ```
 
-The PDF and OCR spike reads the manuals in `input/` and saves counts in `data/spike-pdf-ocr/`, both Git-ignored. It is a long process (about 8 minutes):
+The PDF and OCR spike reads the manuals in `input/` and saves counts in `data/spike-pdf-ocr/`, both Git-ignored. It is a long process (4 to 8 minutes):
 
 ```bash
 cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr            # run or resume
 cargo run --release --locked --manifest-path crates/spikes/Cargo.toml -p spike-pdf-ocr -- status  # what is done and left
 ```
 
-`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder. It takes the path of Tesseract from the `TESSERACT_PATH` environment variable or `--tesseract`, not from `.env`.
+`--bars` and `--no-bars` choose the kind of progress. After a change of inputs, versions or settings it stops; `--restart` begins again in a new folder. It takes the path of Tesseract from `--tesseract` or the `TESSERACT_PATH` environment variable, with the default install path otherwise. Unlike `scripts/init.sh`, it does not read `.env`.
 
 ## Settings
 
-Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Program Files\Tesseract-OCR\tesseract.exe`.
+Copy `.env.example` to `.env` and fill it in. Set `TESSERACT_PATH` to `C:\Program Files\Tesseract-OCR\tesseract.exe`; `scripts/init.sh` reads it from there.
 
 `ecta-core` checks these application settings when it loads them, from named values or from a `settings.json` file. No program reads them yet.
 

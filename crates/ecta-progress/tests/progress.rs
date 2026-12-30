@@ -64,6 +64,47 @@ fn an_atomic_write_replaces_the_file_and_leaves_no_temporary_one() {
     assert_eq!(fs::read_dir(folder.path()).expect("lists").count(), 1);
 }
 
+/// A second name for the old file keeps its content only when the new content arrives as another
+/// file, renamed over it. A write into the file itself would change both names.
+#[test]
+fn an_atomic_write_never_writes_into_the_file_it_replaces() {
+    let folder = tempdir().expect("a folder");
+    let file = folder.path().join("out.json");
+    let old = folder.path().join("old");
+    write_atomic(&file, b"first").expect("writes");
+    fs::hard_link(&file, &old).expect("links");
+    write_atomic(&file, b"second").expect("writes");
+    assert_eq!(fs::read(&file).expect("reads"), b"second");
+    assert_eq!(fs::read(&old).expect("reads"), b"first");
+}
+
+#[test]
+fn a_changed_tool_version_stops_the_run() {
+    let root = tempdir().expect("a folder");
+    drop(Run::open(root.path(), identity("300"), false).expect("opens"));
+    let mut newer = identity("300");
+    newer.versions.insert("tool".to_owned(), "2.0".to_owned());
+    match Run::open(root.path(), newer, false) {
+        Err(OpenError::Changed(what)) => assert_eq!(what, ["version tool"]),
+        other => panic!("not refused: {:?}", other.map(|_| ())),
+    }
+}
+
+/// One unit took one second in this process and two are left, so two seconds. The unit finished
+/// before the process started says nothing about its speed.
+#[test]
+fn the_time_left_follows_the_pace_of_this_process() {
+    let out = Shared::default();
+    let progress = Progress::plain(Some(4), 1, Duration::from_secs(60), out.clone());
+    std::thread::sleep(Duration::from_millis(1050));
+    progress.advance();
+    progress.finish();
+    let text = out.text();
+    let last = text.lines().last().expect("a line");
+    assert!(last.contains("2/4 done"), "{text}");
+    assert!(last.contains("time left 00:00:02"), "{text}");
+}
+
 #[test]
 fn a_second_run_continues_and_skips_finished_units() {
     let root = tempdir().expect("a folder");

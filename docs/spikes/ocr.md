@@ -9,7 +9,7 @@ What is the character and number accuracy in Spanish and English? Is Tesseract's
 ## Method
 
 - `tesseract.exe` runs as a child process through `ecta-resilience`: 120 s limit, one thread, one page at a time. The image goes through its standard input, its error output is discarded, and the TSV comes back through its standard output.
-- Accuracy is measured only on invented scans, because the real pages have no reference text. PDFium renders an invented text page, which is then tilted, blurred and given noise. There are three grades: **fair** (300 dpi, light noise), **weak** (150 dpi, blurred, low contrast) and **poor** (120 dpi, heavier noise, barely readable by any setting).
+- Accuracy is measured only on invented scans, because the real pages have no reference text. PDFium renders an invented text page, which is then tilted, blurred and given noise. There are three grades: **fair** (300 dpi, light noise), **weak** (150 dpi, blurred, low contrast) and **poor** (120 dpi, heavier noise, barely readable by any setting). The middle grade was added and tuned after a first look at the results: the fair scans read well and the poor ones not at all, so its noise and contrast were set until it gave something in between. It is therefore not an independent sample of bad scans.
 - Invented scans are read at 150, 200, 300 and 400 dpi with `spa+eng`, `spa` and `eng`. Manual pages without text are read once, at 200 dpi with `spa+eng`.
 
 | Item | Version | SHA-256 |
@@ -73,13 +73,21 @@ A page with no words may also be blank or only a drawing. Whether the real pages
 
 ## Seconds a page
 
-Rendering at 200 dpi and reading with `spa+eng`, on the 65 manual pages: **2.9 s on average**, 2.5 s median, 10 s at most. Rendering is about 0.05 s of it.
+Rendering at 200 dpi and reading with `spa+eng`, on the 65 manual pages, in three runs of the same work on the same machine:
 
-At that speed, and if the share of pages without text in the sample holds, the roughly 750 pages of the 11 manuals that need OCR take about 36 minutes, one page at a time. Running pages in parallel was not tried.
+| Run | Mean | Median | At most |
+| :--- | ---: | ---: | ---: |
+| Resumed after the crash | 2.9 s | 2.5 s | 10.0 s |
+| Fresh, from another folder | 2.8 s | 2.5 s | 9.8 s |
+| Fresh, later | 1.4 s | 1.3 s | 5.3 s |
+
+Rendering is 0.03 to 0.05 s of it. **Plan with 1.4 to 2.9 s a page.** Text extraction differed by the same factor, so the difference is in the speed of the machine at the time; its cause was not looked into.
+
+Estimated for all 11 manuals, one page at a time: each manual's share of sampled pages without text, times its page count, gives about **745 pages** that need OCR (630 in M01, M04 and M11, 107 in M08, 8 in M02). At each manual's own mean time they take **17 to 35 minutes**. The share of the whole sample, 65 of 203, would give 711 pages, but it counts a 3-page manual like a 715-page one. Running pages in parallel was not tried.
 
 ## What the installer must carry
 
-The installation on this machine is 108.5 MB, of which 33.4 MB is language data. The spike needs **37 files, 48.4 MB**:
+Sizes here are decimal: 1 MB is 1,000,000 bytes. The installation on this machine is 108.5 MB (103.4 MiB, which TASK-025 rounds to 104 MB), of which 33.4 MB is language data. The spike needs **37 files, 48.4 MB**:
 
 - `tesseract.exe` and the 34 DLLs it imports, directly or through one another (26.1 MB with the program): `libarchive-13`, `libb2-1`, `libbrotlicommon`, `libbrotlidec`, `libbz2-1`, `libcrypto-3-x64`, `libcurl-4`, `libdeflate`, `libexpat-1`, `libgcc_s_seh-1`, `libgif-7`, `libiconv-2`, `libidn2-0`, `libintl-8`, `libjbig-0`, `libjpeg-8`, `libleptonica-6`, `libLerc`, `liblz4`, `liblzma-5`, `libopenjp2-7`, `libpng16-16`, `libpsl-5`, `libsharpyuv-0`, `libssh2-1`, `libstdc++-6`, `libtesseract-5`, `libtiff-6`, `libunistring-5`, `libwebp-7`, `libwebpmux-3`, `libwinpthread-1`, `libzstd`, `zlib1`;
 - `tessdata/spa.traineddata` (18.3 MB) and `tessdata/eng.traineddata` (4.1 MB).
@@ -100,5 +108,5 @@ Tesseract reads fair scans of running text well enough to search them. It is not
 2. Choose the language per manual (`spa` for Spanish, `eng` or `spa+eng` for English); `spa+eng` loses accents on Spanish. How the language is known needs a decision.
 3. Flag every page read with OCR, and report those with a mean confidence under 80 or with no words.
 4. Measure the numbers in real tables by comparing a few pages by hand, which only a person may do.
-5. Expect about 40 minutes of OCR for the current manuals, so it must show progress and resume, with `ecta-progress`.
+5. Expect 17 to 35 minutes of OCR for the current manuals, so it must show progress and resume, with `ecta-progress`.
 6. Review the licences of the Tesseract files before WI-019 ships them.
